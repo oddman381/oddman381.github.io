@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VerseOne — Architecture Center</title><style>
+:root{color-scheme:dark;--bg:#080f1e;--panel:#101e31;--line:#253c59;--blue:#80baff;--muted:#9daec5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e4edf9;font:15px/1.65 system-ui,sans-serif}header{position:sticky;top:0;z-index:5;background:#0b1526;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:24px;padding:14px 4vw}a{color:var(--blue);text-decoration:none}header strong{font-size:23px;color:var(--blue)}header .spacer{flex:1}button{font:inherit;color:inherit;background:#14263e;border:1px solid #345475;border-radius:7px;padding:8px 13px;cursor:pointer}button:hover,button.active{background:#204b78;color:#fff}.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:255px minmax(0,1fr);gap:36px;padding:30px 4vw}aside{position:sticky;top:90px;align-self:start}aside button{display:block;width:100%;text-align:left;border:0;background:transparent;margin:3px 0}small,.muted{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:700}h1{font-size:clamp(28px,4vw,46px);line-height:1.15;margin:12px 0}h2{font-size:23px;margin-top:30px}h3{margin:0 0 8px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid .panel{margin:0}.notice{border-left:3px solid #c8a56b;padding:12px 16px;background:#181f2b;color:#c9c5ba;margin:20px 0}.mermaid{overflow:auto;text-align:center;white-space:pre-wrap}details{color:var(--muted);font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--blue)}.tabs{display:flex;flex-wrap:wrap;gap:8px}.page[hidden]{display:none}footer{border-top:1px solid var(--line);padding:20px;color:var(--muted)}@media(max-width:760px){.layout{grid-template-columns:1fr;gap:12px;padding:16px}aside{position:static;display:flex;overflow:auto;gap:4px}aside button{width:auto;white-space:nowrap}aside .eyebrow{display:none}header{gap:10px;padding:10px}header a:not(.brand){display:none}.grid{grid-template-columns:1fr}.panel{padding:14px}td,th{padding:7px}}
+</style></head><body><header><a class="brand" href="../index.html"><strong>VerseOne</strong></a><a href="../index.html#engineering">Engineering Notes</a><span class="spacer"></span><button id="en">EN</button><button id="ru">RU</button></header><div class="layout"><aside id="nav"><div class="eyebrow">ARCHITECTURE CENTER</div></aside><main id="main"></main></div><footer>VerseOne · Architecture Center · <span data-en="Concept prototype" data-ru="Концептуальный прототип"></span></footer><script>
+const pages=[];const bi=(en,ru)=>`<span data-en="${esc(en)}" data-ru="${esc(ru)}"></span>`;function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')};const p=(e,r)=>`<p>${bi(e,r)}</p>`;const h=(e,r)=>`<h2>${bi(e,r)}</h2>`;const diagram=s=>`<div class="panel"><pre class="mermaid">${esc(s)}</pre><details><summary>Mermaid source</summary><pre>${esc(s)}</pre></details></div>`;const table=(heads,rows)=>`<div class="panel" style="overflow:auto"><table><thead><tr>${heads.map(x=>`<th>${bi(...x)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(x=>`<td>${bi(...x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;const link=(file,e,r)=>`<p><a href="../engineering/${file}.html">${bi(e,r)} →</a></p>`;function add(id,e,r,desc,dr,body){pages.push({id,e,r,desc,dr,body})}
+add('overview','System Overview','Обзор системы','Communication, execution and inference are independent architectural concerns.','Коммуникации, исполнение и инференс — независимые архитектурные области.',diagram(`flowchart TD
+ U[Human Users] <--> C[VerseOne Core]
+ C <--> A[AI Agent]
+ C <--> G[SQL Gateway]
+ C <--> S[Service Agent]
+ A <--> I[Inference Infrastructure]
+ G <--> D[Data Platform]
+ S <--> E[ERP / API]`)+`<div class="grid">${[['Core','Communication layer','Коммуникационный слой'],['Agents','Independent application services','Независимые прикладные сервисы'],['Inference','Model execution','Выполнение моделей'],['Integration','Existing enterprise systems','Существующие корпоративные системы']].map(x=>`<div class="panel"><h3>${x[0]}</h3>${bi(x[1],x[2])}</div>`).join('')}</div>`+p('Agents are external participants, not embedded execution modules. SQL Gateway and Service Agent are illustrative integrations.','Агенты — внешние участники, а не встроенные модули исполнения. SQL Gateway и Service Agent показаны как примеры интеграции.')+link('communication','Engineering Note 01 — Communication Is Not Execution','Статья 01 — Коммуникация не равна исполнению'));
+add('context','System Context','Контекст системы','C4 · Level 1','C4 · Уровень 1',diagram(`flowchart TD
+ U[Business Users] <--> V[VerseOne Platform]
+ D[Developers] --> V
+ O[Operators] --> V
+ V <--> A[External Agent Services]
+ A <--> DB[Enterprise Data Platforms]
+ A <--> E[ERP / CRM / API]
+ V <--> M[External Model Providers]`)+p('The platform connects users and independent agents; enterprise systems retain their own execution responsibilities.','Платформа связывает пользователей и независимых агентов; корпоративные системы сохраняют собственную ответственность за исполнение.'));
+add('containers','Container View','Контейнерная архитектура','C4 · Level 2 · Logical draft','C4 · Уровень 2 · Логический набросок',diagram(`flowchart TD
+ U[User Application] <--> C[Core API]
+ subgraph V[VerseOne Infrastructure]
+ C
+ R[Inference Router] --> W[Inference Workers]
+ end
+ subgraph X[External Services]
+ A[AI Agent]
+ G[SQL Gateway]
+ S[Custom Agent]
+ end
+ C <--> A
+ C <--> G
+ C <--> S
+ A <--> R
+ G <--> DB[Data Warehouse]
+ S <--> ERP[Enterprise API]`)+table([['Component','Компонент'],['Responsibility','Ответственность']],[ [['Core','Core'],['Messages and files','Сообщения и файлы']], [['Agents','Агенты'],['Application logic','Прикладная логика']], [['Inference infrastructure','Инфраструктура инференса'],['Model execution','Выполнение моделей']]])+link('agents','Independent Services','Независимые сервисы'));
+add('components','Component Catalog','Каталог компонентов','Component documentation · C4 Level 3 requires source inspection','Документация компонентов · C4 уровня 3 требует изучения кода',table([['Component','Компонент'],['Documentation scope','Предмет документации'],['Status','Статус']],[ [['Core','Core'],['API, addressing, persistence, delivery','API, адресация, хранение, доставка'],['Internal structure unverified','Внутренняя структура не проверена']], [['Inference Router','Inference Router'],['Routing, scheduling, model locality','Маршрутизация, планирование, локальность моделей'],['Decomposition unverified','Декомпозиция не проверена']], [['Inference Worker','Inference Worker'],['Model loading, execution, memory','Загрузка моделей, исполнение, память'],['Decomposition unverified','Декомпозиция не проверена']], [['SQL Gateway','SQL Gateway'],['SQL execution and result artifacts','Выполнение SQL и файлы результатов'],['Reference integration','Референсная интеграция']]])+link('inference','Model-Aware Scheduling','Планирование инференса'));
+add('dynamic','Dynamic View','Сценарии взаимодействия','Illustrative interaction sequences','Иллюстративные сценарии взаимодействия',h('DYN-001 · Direct SQL','DYN-001 · Прямой SQL')+diagram(`sequenceDiagram
+ participant U as User
+ participant C as Core
+ participant G as SQL Gateway
+ participant D as Data Platform
+ U->>C: SQL
+ C->>G: Deliver request
+ G->>D: Execute
+ D-->>G: Result set
+ G->>C: Result file
+ C->>U: Deliver file`)+h('DYN-002 · AI-assisted analytics','DYN-002 · Аналитика с AI')+diagram(`sequenceDiagram
+ participant U as User
+ participant C as Core
+ participant A as AI Agent
+ participant I as Inference
+ participant G as SQL Gateway
+ participant D as Data Platform
+ U->>C: Business question
+ C->>A: Deliver message
+ A->>I: Generate SQL
+ I-->>A: SQL
+ A->>C: Query request
+ C->>G: Deliver request
+ G->>D: Execute SQL
+ D-->>G: Results
+ G->>C: Result file
+ C->>A: Deliver file
+ A->>I: Interpret selected results
+ I-->>A: Analysis
+ A->>C: Report
+ C->>U: Deliver report`)+link('sql-gateway','SQL Gateway','SQL Gateway'));
+add('deployment','Deployment View','Топологии развёртывания','Start with native Python processes on one host; distribute them when needed. These are illustrative layouts, not certified configurations.','Начните с Python-процессов на одной машине и распределяйте их по необходимости. Это примеры топологий, а не сертифицированные конфигурации.',p('With a prepared Python environment, startup takes about five minutes. Docker and Kubernetes are optional deployment choices, not prerequisites. GPU requirements depend on the selected inference runtime.','При подготовленном Python-окружении запуск занимает около пяти минут. Docker и Kubernetes — опциональные варианты, а не обязательные условия. Требования к GPU зависят от выбранной среды инференса.')+`<div class="tabs" id="topotabs"></div><div id="topologies"></div>`+link('deployment','Distributed Deployment Patterns','Топологии развёртывания'));
+add('data','Data Flow','Потоки данных','Messages, artifacts, SQL and inference are distinct flows.','Сообщения, артефакты, SQL и инференс — разные потоки.',diagram(`flowchart LR
+ U[User] <-->|Messages / files| C[Core]
+ C <-->|Messages / files| A[AI Agent]
+ C <-->|SQL / result file| G[SQL Gateway]
+ G <-->|SQL / result set| D[Data Platform]
+ A <-->|Prompt / response| I[Inference]`)+p('Large-scale scans, joins and aggregation belong in the data platform. Only task-relevant information needs to reach the model.','Сканирование, соединения и агрегации выполняются платформой данных. Модели передаётся только информация, необходимая для задачи.')+link('async','Asynchronous Communication','Асинхронные коммуникации'));
+add('security','Security Architecture','Архитектура безопасности','Target trust boundaries · implementation not verified','Целевые границы доверия · реализация не проверена',diagram(`flowchart TD
+ U[User] <--> C[Core]
+ C <--> A[AI Agent]
+ C <--> G[Enterprise Gateway]
+ G --> P{Authorization}
+ P -->|Allowed| D[Protected Data]
+ P -->|Denied| R[Reject]
+ A --> I[Inference Access Policy]
+ I --> L[Local Models]
+ I --> E[Permitted External Models]`)+p('Authorization must be enforced independently of model output. Delegation, policy enforcement and audit are proposed requirements.','Авторизация должна выполняться независимо от ответа модели. Делегирование, применение политик и аудит — проектные требования.')+link('security','Enterprise Data Access and Security','Доступ к данным и безопасность'));
+add('quality','Quality Attributes','Атрибуты качества','Testable architecture requirements','Проверяемые архитектурные требования',table([['Scenario','Сценарий'],['Expected behavior','Ожидаемое поведение'],['Evidence','Подтверждение']],[ [['QA-001 Inference outage','QA-001 Отказ инференса'],['Direct non-AI communication remains available','Прямое взаимодействие с non-AI остаётся доступным'],['Test pending','Тест предстоит']], [['QA-002 Slow data platform','QA-002 Замедление КХД'],['Bounded impact on unrelated agents','Ограниченное влияние на другие агенты'],['Test pending','Тест предстоит']], [['QA-003 Model switching','QA-003 Переключение моделей'],['Measure latency and throughput against FIFO','Измерить задержки и throughput относительно FIFO'],['Benchmark pending','Замеры предстоят']]])+link('resilience','Failure Isolation and Scalability','Изоляция отказов и масштабирование'));
+add('decisions','Architecture Decisions','Архитектурные решения','Candidate ADR register · formal records pending','Кандидаты ADR · формализация предстоит',table([['ID','ID'],['Decision','Решение']],[ [['ADR-001','ADR-001'],['Separate communication from execution','Разделить коммуникации и исполнение']], [['ADR-002','ADR-002'],['Independent external agents','Независимые внешние агенты']], [['ADR-003','ADR-003'],['Independent inference infrastructure','Независимая инфраструктура инференса']], [['ADR-004','ADR-004'],['Direct human-to-agent communication','Прямое взаимодействие человека с агентом']], [['ADR-005','ADR-005'],['Model-aware scheduling','Планирование с учётом моделей']]])+link('economics','Economics of Enterprise AI Infrastructure','Экономика корпоративной AI-инфраструктуры'));
+let lang='en';try{lang=localStorage.getItem('verseone-language')||'en'}catch{};const nav=document.getElementById('nav'),main=document.getElementById('main');for(const [i,x] of pages.entries()){nav.insertAdjacentHTML('beforeend',`<button data-page="${x.id}">${bi(x.e,x.r)}</button>`);main.insertAdjacentHTML('beforeend',`<section class="page" id="${x.id}" hidden><div class="eyebrow">ARC-${String(i+1).padStart(3,'0')} / ARCHITECTURE CENTER</div><h1>${bi(x.e,x.r)}</h1><div class="muted">${bi(x.desc,x.dr)}</div><div class="notice">${bi('Architecture draft based on stated design principles. Not a verified description of the source code.','Архитектурный набросок на основе заявленных принципов. Не верифицирован по исходному коду.')}</div>${x.body}</section>`)}
+const topo=[['Native Python / Single Host','Python / Одна машина',`flowchart TD
+ subgraph H[Laptop / Workstation / Server]
+ C[Core] <--> A[AI Agent]
+ C <--> G[Non-AI Agent]
+ A <--> I[Inference process]
+ end
+ I <--> M[Remote model API or local runtime]`],['Distributed','Распределённая',`flowchart TD
+ subgraph H[Application Server]
+ C[Core] <--> A[AI Agent]
+ C <--> G[SQL Gateway]
+ end
+ A <--> I[GPU Server]
+ G <--> D[Data Server]`],['Enterprise','Корпоративная',`flowchart TD
+ subgraph K[Application Cluster]
+ C[Core] <--> A[AI Agents]
+ C <--> G[SQL Gateway]
+ end
+ subgraph GPU[GPU Infrastructure]
+ R[Scheduler] --> W1[GPU Worker 1]
+ R --> W2[GPU Worker 2]
+ end
+ A <--> R
+ G <--> D[Greenplum / Trino]
+ D --> S[Data Storage]`]];topo.forEach((x,i)=>{document.getElementById('topotabs').insertAdjacentHTML('beforeend',`<button data-topo="${i}">${bi(x[0],x[1])}</button>`);document.getElementById('topologies').insertAdjacentHTML('beforeend',`<div class="topo" data-index="${i}" ${i?'hidden':''}>${diagram(x[2])}</div>`)});function translate(){document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-ru]').forEach(n=>n.textContent=n.dataset[lang]);for(const l of ['en','ru'])document.getElementById(l).classList.toggle('active',l===lang);try{localStorage.setItem('verseone-language',lang)}catch{}};for(const l of ['en','ru'])document.getElementById(l).onclick=()=>{lang=l;translate()};function show(){let id=location.hash.slice(1);if(!pages.some(x=>x.id===id))id='overview';document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!==id);document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0);renderVisible()};nav.onclick=e=>{const b=e.target.closest('[data-page]');if(b)location.hash=b.dataset.page};window.addEventListener('hashchange',show);document.getElementById('topotabs').onclick=e=>{const b=e.target.closest('[data-topo]');if(!b)return;document.querySelectorAll('.topo').forEach(x=>x.hidden=x.dataset.index!==b.dataset.topo);document.querySelectorAll('[data-topo]').forEach(x=>x.classList.toggle('active',x===b));renderVisible()};document.querySelector('[data-topo]').classList.add('active');let renderer=null;async function renderVisible(){if(!renderer)return;for(const n of document.querySelectorAll('.mermaid:not([data-processed])')){if(n.closest('[hidden]'))continue;try{await renderer.run({nodes:[n]})}catch(e){console.warn(e)}}}translate();show();</script><script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:false,theme:'dark',securityLevel:'strict'});renderer=mermaid;renderVisible();</script></body></html>
