@@ -334,6 +334,20 @@ footer {
   .branch,.branch3 {grid-template-columns:1fr}
   .container {padding:0 18px}
 }
+
+/* Illustration layout */
+.visual-intro {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:30px;}
+.visual-copy {min-width:0;}
+.visual-art {margin:0;min-width:0;}
+.visual-art img {display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
+.visual-art figcaption {font-size:10px;color:var(--muted);margin-top:8px;}
+.hero .visual-intro {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;}
+.hero .visual-intro h1 {font-size:clamp(36px,4.7vw,60px);letter-spacing:-2.5px;}
+.hero .visual-art img {box-shadow:0 16px 60px #0005;}
+section[id] {scroll-margin-top:80px;}
+@media(max-width:800px){.visual-intro,.hero .visual-intro {grid-template-columns:1fr;gap:22px;}.hero .visual-intro h1 {font-size:clamp(38px,8vw,60px);}}
+@media(max-width:380px){.nav-right {gap:6px;} nav {gap:8px;} .nav-right .button {padding:8px;}}
+
 </style>
 </head>
 
@@ -371,6 +385,7 @@ footer {
 
 <section class="hero" id="home">
 <div class="container">
+<div class="visual-intro"><div class="visual-copy">
 
   <div class="eyebrow"
        data-en="Universal AI Agent Infrastructure"
@@ -407,6 +422,8 @@ footer {
     </a>
 
   </div>
+</div><figure class="visual-art"><img src="images/hero.webp" width="1440" height="810" alt="Connected communication ecosystem" fetchpriority="high" decoding="async"></figure></div>
+
 
   <div class="grid3">
 
@@ -512,6 +529,7 @@ footer {
 
 <section class="section" id="architecture">
 <div class="container">
+<div class="visual-intro"><div class="visual-copy">
 
   <div class="eyebrow"
        data-en="02 / System architecture"
@@ -530,6 +548,8 @@ footer {
     A layered architecture with clear boundaries.
     Each component has a defined responsibility and communicates through interfaces.
   </p>
+</div><figure class="visual-art"><img src="images/architecture.webp" width="1440" height="810" alt="Users, Core, agents and inference infrastructure" loading="lazy" decoding="async"></figure></div>
+
 
   <div class="diagram">
 
@@ -631,6 +651,7 @@ footer {
 
 <section class="section" id="agents">
 <div class="container">
+<div class="visual-intro"><div class="visual-copy">
 
   <div class="eyebrow"
        data-en="03 / Agent ecosystem"
@@ -649,6 +670,8 @@ footer {
     Built-in and third-party agents participate in the same communication environment.
     Each can have its own runtime, language and capabilities.
   </p>
+</div><figure class="visual-art"><img src="images/agents.webp" width="1440" height="811" alt="Independent agents connected through a shared communication environment" loading="lazy" decoding="async"></figure></div>
+
 
   <div class="grid3">
 
@@ -815,6 +838,7 @@ footer {
 
 <section class="section" id="inference">
 <div class="container">
+<div class="visual-intro"><div class="visual-copy">
 
   <div class="eyebrow"
        data-en="05 / LLM infrastructure"
@@ -833,6 +857,8 @@ footer {
     A unified inference layer connecting external providers and local models.
     Route requests based on model availability and compute resources.
   </p>
+</div><figure class="visual-art"><img src="images/inference.webp" width="1440" height="736" alt="Agents and model inference resources" loading="lazy" decoding="async"></figure></div>
+
 
   <div class="grid">
 
@@ -955,6 +981,7 @@ footer {
 
 <section class="section" id="deployment">
 <div class="container">
+<div class="visual-intro"><div class="visual-copy">
 
   <div class="eyebrow"
        data-en="06 / Deployment"
@@ -974,6 +1001,8 @@ footer {
     Choose managed cloud infrastructure or run the platform entirely
     within your own environment.
   </p>
+</div><figure class="visual-art"><img src="images/deployment.webp" width="1440" height="811" alt="Illustrative distributed deployment" loading="lazy" decoding="async"><figcaption data-en="Illustrative deployment topology" data-ru="Пример топологии развёртывания">Illustrative deployment topology</figcaption></figure></div>
+
 
   <div class="grid">
 
@@ -1123,6 +1152,7 @@ while True:
 
 <section class="section" id="roadmap">
 <div class="container">
+<div class="visual-intro"><div class="visual-copy">
 
   <div class="eyebrow"
        data-en="08 / Evolution"
@@ -1140,6 +1170,8 @@ while True:
      data-ru="Модульная архитектура, способная развиваться вместе с экосистемой ИИ-агентов.">
     A modular architecture designed to evolve alongside the AI agent ecosystem.
   </p>
+</div><figure class="visual-art"><img src="images/evolution.webp" width="1440" height="810" alt="Concept of a future federated network" loading="lazy" decoding="async"><figcaption data-en="Long-term vision — conceptual illustration" data-ru="Долгосрочная перспектива — концептуальная иллюстрация">Long-term vision — conceptual illustration</figcaption></figure></div>
+
 
   <div class="grid3">
 
