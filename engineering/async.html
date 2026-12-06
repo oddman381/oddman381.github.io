@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Asynchronous Communication and Data Exchange | VerseOne</title><style>
+:root {
+  --bg:#080e19;
+  --surface:#101a2a;
+  --blue:#829eff;
+  --text:#e8efff;
+  --muted:#99a9c0;
+  --line:#293850;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+}
+
+a {color:inherit;text-decoration:none}
+
+.container {
+  max-width:1080px;
+  margin:auto;
+  padding:0 25px;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(8,14,25,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+
+nav {
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:850;
+  letter-spacing:-1.5px;
+}
+
+.logo span {color:var(--blue)}
+
+.links {
+  display:flex;
+  gap:17px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.links a:hover {color:white}
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.lang-switch {
+  display:flex;
+  gap:3px;
+  padding:3px;
+  background:#111d30;
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+
+.lang-switch button {
+  border:0;
+  background:transparent;
+  color:#8291aa;
+  padding:5px 8px;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.lang-switch button.active {
+  background:#334b80;
+  color:white;
+}
+
+.button {
+  display:inline-block;
+  padding:10px 16px;
+  background:#718cf0;
+  border-radius:5px;
+  color:white;
+  font-size:11px;
+  font-weight:750;
+}
+
+.hero {
+  padding:100px 0 75px;
+  background:radial-gradient(
+    ellipse at 80% 0%,
+    #263c7650,
+    transparent 55%
+  );
+}
+
+.eyebrow {
+  color:#91aaff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(43px,7vw,76px);
+  letter-spacing:-4px;
+  line-height:1.04;
+  margin:23px 0;
+  max-width:850px;
+}
+
+.gradient {
+  background:linear-gradient(100deg,#8eacff,#b7a1ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.lead {
+  color:#a8b5ca;
+  font-size:16px;
+  max-width:680px;
+  line-height:1.9;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:26px;
+}
+
+.secondary {
+  border:1px solid #34415a;
+  border-radius:5px;
+  padding:9px 15px;
+  font-size:11px;
+}
+
+.section {
+  padding:75px 0;
+  border-top:1px solid #253147;
+}
+
+h2 {
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.2;
+  letter-spacing:-1.8px;
+  margin:12px 0;
+}
+
+.description {
+  font-size:13px;
+  color:var(--muted);
+  max-width:700px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.grid3 {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.card {
+  padding:22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:#748de2;
+  transform:translateY(-2px);
+}
+
+h3 {
+  font-size:14px;
+  margin:10px 0 5px;
+}
+
+.card p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.85;
+}
+
+.num {
+  font:11px ui-monospace,monospace;
+  color:var(--blue);
+}
+
+.diagram {
+  margin-top:30px;
+  padding:24px;
+  background:#0c1524;
+  border:1px solid #354765;
+  border-radius:9px;
+}
+
+.node {
+  background:#14233a;
+  border:1px solid #50678c;
+  border-radius:5px;
+  padding:14px;
+  text-align:center;
+  font:700 11px ui-monospace,monospace;
+  color:#d8e4ff;
+}
+
+.node small {
+  display:block;
+  color:#8194b6;
+  font:10px Arial,sans-serif;
+  margin-top:3px;
+}
+
+.connector {
+  height:23px;
+  width:1px;
+  background:#829eff;
+  margin:auto;
+}
+
+.branch {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.branch3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.label {
+  font:9px ui-monospace,monospace;
+  color:#8198c4;
+  letter-spacing:1px;
+}
+
+.pill {
+  display:inline-block;
+  border:1px solid #425779;
+  border-radius:4px;
+  padding:4px 8px;
+  color:#adc3ed;
+  font-size:9px;
+  margin-top:10px;
+}
+
+.terminal {
+  background:#070d17;
+  border:1px solid #293750;
+  border-radius:7px;
+  padding:20px;
+  margin-top:22px;
+  overflow-x:auto;
+  color:#a8c0ed;
+  font:11px/2 ui-monospace,monospace;
+  white-space:pre;
+}
+
+.cta {
+  padding:55px 20px;
+  text-align:center;
+  background:radial-gradient(
+    ellipse at 50% 0%,
+    #394d8a50,
+    transparent 70%
+  ),#111c2e;
+  border:1px solid #34425d;
+  border-radius:9px;
+}
+
+footer {
+  border-top:1px solid #29364c;
+  padding:30px 0;
+  color:#8e9db4;
+  font-size:11px;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:800px) {
+  .links {display:none}
+}
+
+@media(max-width:700px) {
+  .grid,.grid3 {grid-template-columns:1fr}
+  h1 {letter-spacing:-2px}
+  .hero {padding:75px 0 55px}
+  .section {padding:55px 0}
+  .branch,.branch3 {grid-template-columns:1fr}
+  .container {padding:0 18px}
+}
+
+/* Illustration layout */
+.visual-intro {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:30px;}
+.visual-copy {min-width:0;}
+.visual-art {margin:0;min-width:0;}
+.visual-art img {display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
+.visual-art figcaption {font-size:10px;color:var(--muted);margin-top:8px;}
+.hero .visual-intro {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;}
+.hero .visual-intro h1 {font-size:clamp(36px,4.7vw,60px);letter-spacing:-2.5px;}
+.hero .visual-art img {box-shadow:0 16px 60px #0005;}
+section[id] {scroll-margin-top:80px;}
+@media(max-width:800px){.visual-intro,.hero .visual-intro {grid-template-columns:1fr;gap:22px;}.hero .visual-intro h1 {font-size:clamp(38px,8vw,60px);}}
+@media(max-width:380px){.nav-right {gap:6px;} nav {gap:8px;} .nav-right .button {padding:8px;}}
+
+ .notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}.notes-grid a{display:block}.notes-grid h3{font-size:17px}.notes-grid p{font-size:13px}.notes-grid .num{display:block;margin-bottom:8px}.article{max-width:820px;margin:auto;padding:70px 20px}.article h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px}.article h2{font-size:24px;letter-spacing:-.4px;margin-top:36px}.article p{font-size:16px;line-height:1.85;color:#b8c5d9}.article pre{overflow:auto;background:#0c1524;padding:20px;border:1px solid #354765;border-radius:8px}.article nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.article .notice{border-left:3px solid #829eff;padding-left:15px;font-size:13px}.article input{width:100%;padding:8px;background:#14233a;color:white;border:1px solid #50678c;border-radius:5px}.article label{display:block;margin:12px 0}.article output{font-size:24px;color:#b7a1ff}@media(max-width:700px){.notes-grid{grid-template-columns:1fr}}
+.article p{margin:14px 0}.article ul,.article ol{padding-left:24px;margin:12px 0;color:#b8c5d9;line-height:1.85}.article li{margin:5px 0}.article .toc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 24px;margin:30px 0}.article .toc h2{margin:0 0 10px;font-size:19px}.article a{color:var(--blue)}.article a:hover{text-decoration:underline}.article .diagram{margin:20px 0}.article .diagram h3{font-size:18px}.article .mermaid{margin:18px 0;text-align:center}.article .mermaid svg{max-width:100%;height:auto}.article summary{cursor:pointer;color:var(--blue);margin:12px 0}.article .article-nav{border-top:1px solid var(--line);margin-top:36px;padding-top:18px}.article section{scroll-margin-top:90px}.article .notice{margin:24px 0}.article h1{line-height:1.15}.article .lead{font-size:14px}.sim{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.sim label{display:block;margin:16px 0}.sim input{display:block;width:100%;accent-color:var(--blue)}.sim button{padding:10px;background:var(--surface);color:var(--text);border:1px solid var(--line);cursor:pointer;margin-top:15px}.bars>div{display:flex;height:32px;margin:12px 0}.bars i{text-align:center;font-style:normal;color:white}.formula{font-family:monospace;font-size:1.2rem;padding:16px;background:var(--surface)}table{overflow-wrap:anywhere}</style></head><body><header><nav class="container"><a class="logo" href="../index.html">verse<span>one</span></a><div class="lang-switch"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div></nav></header><main class="article"><div class="eyebrow" data-en="ENGINEERING NOTE / 06" data-ru="ENGINEERING NOTE / 06">ENGINEERING NOTE / 06</div><h1 data-en="Asynchronous Communication and Data Exchange" data-ru="Асинхронные коммуникации как основа распределённой агентной архитектуры">Asynchronous Communication and Data Exchange</h1><p class="lead" data-en="Engineering note · Communication infrastructure" data-ru="Архитектурная статья · Коммуникационная инфраструктура">Engineering note · Communication infrastructure</p><p class="notice" data-en="Delivery guarantees, recovery, S3 and message correlation require verification against the source code." data-ru="Гарантии доставки, восстановление, S3 и корреляция сообщений требуют проверки по исходному коду.">Delivery guarantees, recovery, S3 and message correlation require verification against the source code.</p><aside class="toc"><h2 data-en="Contents" data-ru="Содержание">Contents</h2><ol><li><a data-en="Limitations of the Request-Response model" data-ru="Ограничения модели Request-Response" href="#section-1">Limitations of the Request-Response model</a></li><li><a data-en="From function calls to message exchange" data-ru="От вызова функций к обмену сообщениями" href="#section-2">From function calls to message exchange</a></li><li><a data-en="VerseOne Core as a programmable messenger" data-ru="VerseOne Core как программный мессенджер" href="#section-3">VerseOne Core as a programmable messenger</a></li><li><a data-en="Asynchrony and temporal coupling" data-ru="Асинхронность и временная связанность" href="#section-4">Asynchrony and temporal coupling</a></li><li><a data-en="Communication as a sequence of interactions" data-ru="Коммуникация как последовательность взаимодействий" href="#section-5">Communication as a sequence of interactions</a></li><li><a data-en="Messages and information artifacts" data-ru="Сообщения и информационные артефакты" href="#section-6">Messages and information artifacts</a></li><li><a data-en="Separating communication flow from data flow" data-ru="Разделение коммуникационного потока и потока данных" href="#section-7">Separating communication flow from data flow</a></li><li><a data-en="Human participation in a distributed system" data-ru="Участие человека в распределённой системе" href="#section-8">Human participation in a distributed system</a></li><li><a data-en="Reliability of asynchronous interactions" data-ru="Надёжность асинхронного взаимодействия" href="#section-9">Reliability of asynchronous interactions</a></li><li><a data-en="Position among existing integration technologies" data-ru="Место среди существующих интеграционных технологий" href="#section-10">Position among existing integration technologies</a></li><li><a data-en="Architectural trade-offs" data-ru="Архитектурные компромиссы" href="#section-11">Architectural trade-offs</a></li><li><a data-en="Conclusion" data-ru="Заключение" href="#section-12">Conclusion</a></li><li><a data-en="Architecture diagrams" data-ru="Архитектурные иллюстрации" href="#diagrams">Architecture diagrams</a></li><li><a data-en="Technology comparison" data-ru="Сравнение технологий" href="#comparison">Technology comparison</a></li><li><a data-en="Core specification" data-ru="Характеристики Core" href="#specification">Core specification</a></li><li><a data-en="Key thesis" data-ru="Ключевой тезис" href="#thesis">Key thesis</a></li></ol></aside><section id="section-1"><h2 data-en="Limitations of the Request-Response model" data-ru="Ограничения модели Request-Response">Limitations of the Request-Response model</h2><p data-en="In conventional distributed application architecture, software components often interact using the Request-Response model." data-ru="В традиционной архитектуре распределённых приложений взаимодействие между программными компонентами часто строится на основе модели Request-Response.">In conventional distributed application architecture, software components often interact using the Request-Response model.</p><p data-en="One component initiates a request to another and waits for the result." data-ru="Один компонент инициирует запрос к другому компоненту и ожидает получения результата.">One component initiates a request to another and waits for the result.</p><p data-en="This model works well for relatively short, formalized operations with predictable execution times." data-ru="Такая модель хорошо подходит для относительно коротких, формализованных операций с предсказуемым временем выполнения.">This model works well for relatively short, formalized operations with predictable execution times.</p><p data-en="However, interactions in distributed agent systems can differ substantially." data-ru="Однако в распределённых агентных системах характер взаимодействия может существенно отличаться.">However, interactions in distributed agent systems can differ substantially.</p><p data-en="A task may involve language model calls, analytical queries, processing large volumes of data, interactions with multiple independent services, and human participation." data-ru="Выполнение задачи может включать обращения к языковым моделям, аналитические запросы, обработку больших объёмов данных, взаимодействие с несколькими независимыми сервисами и участие человека.">A task may involve language model calls, analytical queries, processing large volumes of data, interactions with multiple independent services, and human participation.</p><p data-en="Such tasks may take anywhere from a few seconds to several hours." data-ru="Продолжительность выполнения таких задач может варьироваться от нескольких секунд до нескольких часов.">Such tasks may take anywhere from a few seconds to several hours.</p><p data-en="Moreover, the outcome of an interaction is not always a single response to the original request." data-ru="Кроме того, результат взаимодействия не всегда представляет собой единственный ответ на исходный запрос.">Moreover, the outcome of an interaction is not always a single response to the original request.</p><p data-en="Intermediate results, clarification questions and additional requests to other participants may arise during execution." data-ru="В процессе выполнения задачи могут возникать промежуточные результаты, уточняющие вопросы и дополнительные запросы к другим участникам.">Intermediate results, clarification questions and additional requests to other participants may arise during execution.</p><p data-en="Under these conditions, communication becomes an architectural concern in its own right." data-ru="В таких условиях коммуникация становится самостоятельной архитектурной задачей.">Under these conditions, communication becomes an architectural concern in its own right.</p></section><section id="section-2"><h2 data-en="From function calls to message exchange" data-ru="От вызова функций к обмену сообщениями">From function calls to message exchange</h2><p data-en="VerseOne is based on a communication model for interactions between independent participants." data-ru="В основе VerseOne лежит коммуникационная модель взаимодействия независимых участников.">VerseOne is based on a communication model for interactions between independent participants.</p><p data-en="Instead of necessarily invoking an application function directly, a participant sends a message to another participant through the communication infrastructure." data-ru="Вместо обязательного прямого вызова прикладной функции участник отправляет сообщение другому участнику через коммуникационную инфраструктуру.">Instead of necessarily invoking an application function directly, a participant sends a message to another participant through the communication infrastructure.</p><p data-en="The recipient independently determines how to process the message and produce the result." data-ru="Получатель самостоятельно определяет способ обработки сообщения и формирования результата.">The recipient independently determines how to process the message and produce the result.</p><p data-en="The communication core does not need to know:" data-ru="При этом коммуникационное ядро не обязано знать:">The communication core does not need to know:</p><ul><li data-en="How the recipient's application logic is implemented." data-ru="Как реализована прикладная логика получателя.">How the recipient's application logic is implemented.</li><li data-en="Which computing resources are used." data-ru="Какие вычислительные ресурсы используются.">Which computing resources are used.</li><li data-en="How long processing will take." data-ru="Сколько времени займёт обработка.">How long processing will take.</li><li data-en="Whether artificial intelligence is used." data-ru="Используется ли искусственный интеллект.">Whether artificial intelligence is used.</li><li data-en="Which additional operations are required to complete the task." data-ru="Какие дополнительные операции потребуются для выполнения задачи.">Which additional operations are required to complete the task.</li></ul><p data-en="The communication interface is thus separated from the interface for executing application functionality." data-ru="Таким образом, коммуникационный интерфейс отделяется от интерфейса исполнения прикладной функциональности.">The communication interface is thus separated from the interface for executing application functionality.</p><p data-en="This makes it possible to combine components with fundamentally different request processing models." data-ru="Это позволяет объединять компоненты с принципиально различными моделями обработки запросов.">This makes it possible to combine components with fundamentally different request processing models.</p></section><section id="section-3"><h2 data-en="VerseOne Core as a programmable messenger" data-ru="VerseOne Core как программный мессенджер">VerseOne Core as a programmable messenger</h2><p data-en="Conceptually, VerseOne Core is closer to a programmable messenger than to a conventional application runtime." data-ru="Концептуально VerseOne Core ближе к программному мессенджеру, чем к традиционной среде исполнения приложений.">Conceptually, VerseOne Core is closer to a programmable messenger than to a conventional application runtime.</p><p data-en="Its purpose is to organize message exchange between people and software components." data-ru="Его назначение заключается в организации обмена сообщениями между людьми и программными компонентами.">Its purpose is to organize message exchange between people and software components.</p><p data-en="Interaction takes place through an API, allowing software participants to use the communication infrastructure independently of the user interface." data-ru="При этом взаимодействие осуществляется через API, что позволяет программным участникам использовать коммуникационную инфраструктуру независимо от пользовательского интерфейса.">Interaction takes place through an API, allowing software participants to use the communication infrastructure independently of the user interface.</p><p data-en="From an architectural perspective, a person, an AI agent and a conventional software service can all send and receive messages." data-ru="С архитектурной точки зрения человек, AI-агент и традиционный программный сервис могут выступать отправителями и получателями сообщений.">From an architectural perspective, a person, an AI agent and a conventional software service can all send and receive messages.</p><p data-en="Their differences are determined by application functionality, permissions and supported contracts rather than the fundamental communication model." data-ru="Различия между ними определяются прикладной функциональностью, полномочиями и поддерживаемыми контрактами, а не фундаментальной моделью коммуникации.">Their differences are determined by application functionality, permissions and supported contracts rather than the fundamental communication model.</p><p data-en="This approach enables a common infrastructure for several types of interaction:" data-ru="Такой подход позволяет использовать единую инфраструктуру для нескольких типов взаимодействия:">This approach enables a common infrastructure for several types of interaction:</p><ul><li data-en="Human to human." data-ru="Человек — человек.">Human to human.</li><li data-en="Human to software service." data-ru="Человек — программный сервис.">Human to software service.</li><li data-en="Human to AI agent." data-ru="Человек — AI-агент.">Human to AI agent.</li><li data-en="AI agent to AI agent." data-ru="AI-агент — AI-агент.">AI agent to AI agent.</li><li data-en="AI agent to conventional software service." data-ru="AI-агент — традиционный программный сервис.">AI agent to conventional software service.</li><li data-en="Software service to software service." data-ru="Программный сервис — программный сервис.">Software service to software service.</li></ul><p data-en="The communication core should not impose specific application semantics on participants." data-ru="Коммуникационное ядро не должно навязывать участникам конкретную прикладную семантику взаимодействия.">The communication core should not impose specific application semantics on participants.</p></section><section id="section-4"><h2 data-en="Asynchrony and temporal coupling" data-ru="Асинхронность и временная связанность">Asynchrony and temporal coupling</h2><p data-en="An important property of distributed systems is the degree of temporal coupling between components." data-ru="Одним из важных свойств распределённых систем является степень временной связанности компонентов.">An important property of distributed systems is the degree of temporal coupling between components.</p><p data-en="In synchronous interactions, the initiator typically depends on recipient availability and request processing duration." data-ru="При синхронном взаимодействии инициатор операции обычно зависит от доступности получателя и продолжительности обработки запроса.">In synchronous interactions, the initiator typically depends on recipient availability and request processing duration.</p><p data-en="Asynchronous communication separates the time a message is sent from the time a result is received." data-ru="Асинхронная коммуникация позволяет разделить момент отправки сообщения и момент получения результата.">Asynchronous communication separates the time a message is sent from the time a result is received.</p><p data-en="For example, a user may initiate an analytical query that takes considerable time to execute." data-ru="Например, пользователь может инициировать аналитический запрос, выполнение которого займёт значительное время.">For example, a user may initiate an analytical query that takes considerable time to execute.</p><p data-en="SQL Gateway receives the message, executes the query in the enterprise data warehouse and sends the result when computation is complete." data-ru="SQL Gateway получает сообщение, выполняет запрос в корпоративном хранилище и отправляет результат после завершения вычислений.">SQL Gateway receives the message, executes the query in the enterprise data warehouse and sends the result when computation is complete.</p><p data-en="The user need not maintain a continuous session with the computing service if the communication infrastructure and application protocol provide the necessary state persistence." data-ru="Пользователю не требуется поддерживать непрерывный сеанс взаимодействия с вычислительным сервисом, если коммуникационная инфраструктура и прикладной протокол обеспечивают необходимое сохранение состояния.">The user need not maintain a continuous session with the computing service if the communication infrastructure and application protocol provide the necessary state persistence.</p><p data-en="The same principle applies to long-running inference operations, document processing and interactions with external information systems." data-ru="Аналогичный принцип применим к длительным операциям инференса, обработке документов и взаимодействию с внешними информационными системами.">The same principle applies to long-running inference operations, document processing and interactions with external information systems.</p><p data-en="Asynchrony does not eliminate dependencies between components, but can reduce their temporal coupling." data-ru="Асинхронность не устраняет зависимости между компонентами, но позволяет уменьшить их временную связанность.">Asynchrony does not eliminate dependencies between components, but can reduce their temporal coupling.</p></section><section id="section-5"><h2 data-en="Communication as a sequence of interactions" data-ru="Коммуникация как последовательность взаимодействий">Communication as a sequence of interactions</h2><p data-en="In a conventional API model, the outcome of an operation is often represented by a single response." data-ru="В традиционной модели API результат операции часто представлен одним ответом.">In a conventional API model, the outcome of an operation is often represented by a single response.</p><p data-en="In an agent system, an interaction may consist of a sequence of messages." data-ru="В агентной системе взаимодействие может представлять собой последовательность сообщений.">In an agent system, an interaction may consist of a sequence of messages.</p><p data-en="For example, while performing an analytical task, an AI agent may:" data-ru="Например, при выполнении аналитической задачи AI-агент может:">For example, while performing an analytical task, an AI agent may:</p><ol><li data-en="Receive the user's initial request." data-ru="Получить исходный запрос пользователя.">Receive the user's initial request.</li><li data-en="Request data from SQL Gateway." data-ru="Запросить данные у SQL Gateway.">Request data from SQL Gateway.</li><li data-en="Receive an intermediate result." data-ru="Получить промежуточный результат.">Receive an intermediate result.</li><li data-en="Contact a specialized computing service." data-ru="Обратиться к специализированному вычислительному сервису.">Contact a specialized computing service.</li><li data-en="Ask the user for clarification." data-ru="Запросить уточнение у пользователя.">Ask the user for clarification.</li><li data-en="Produce the final report." data-ru="Сформировать итоговый отчёт.">Produce the final report.</li></ol><p data-en="Each operation represents an independent communication act." data-ru="Каждая операция представляет собой самостоятельный коммуникационный акт.">Each operation represents an independent communication act.</p><p data-en="The sequence of interactions is determined by participants' application logic rather than a mandatory centralized orchestration mechanism." data-ru="Последовательность взаимодействий определяется прикладной логикой участников, а не обязательным централизованным механизмом оркестрации.">The sequence of interactions is determined by participants' application logic rather than a mandatory centralized orchestration mechanism.</p><p data-en="Task identifiers, message correlation and application-level state management mechanisms may be used to organize such processes." data-ru="Для организации таких процессов могут использоваться идентификаторы задач, корреляция сообщений и прикладные механизмы управления состоянием.">Task identifiers, message correlation and application-level state management mechanisms may be used to organize such processes.</p><p data-en="The communication core should not automatically become the owner of every business process's state." data-ru="При этом коммуникационное ядро не должно автоматически становиться владельцем состояния каждого бизнес-процесса.">The communication core should not automatically become the owner of every business process's state.</p></section><section id="section-6"><h2 data-en="Messages and information artifacts" data-ru="Сообщения и информационные артефакты">Messages and information artifacts</h2><p data-en="Interactions between participants in a distributed system are not limited to textual information." data-ru="Взаимодействие участников распределённой системы не ограничивается передачей текстовой информации.">Interactions between participants in a distributed system are not limited to textual information.</p><p data-en="The result of an operation may include:" data-ru="Результатом выполнения операции могут быть:">The result of an operation may include:</p><ul><li data-en="Datasets." data-ru="Наборы данных.">Datasets.</li><li data-en="Analytical reports." data-ru="Аналитические отчёты.">Analytical reports.</li><li data-en="Spreadsheets." data-ru="Электронные таблицы.">Spreadsheets.</li><li data-en="Images." data-ru="Изображения.">Images.</li><li data-en="Documents." data-ru="Документы.">Documents.</li><li data-en="Computation results." data-ru="Результаты вычислений.">Computation results.</li><li data-en="Machine-readable files." data-ru="Машиночитаемые файлы.">Machine-readable files.</li></ul><p data-en="In VerseOne architecture, files are one way for participants in the communication environment to exchange results." data-ru="В архитектуре VerseOne файлы рассматриваются как один из способов обмена результатами между участниками коммуникационной среды.">In VerseOne architecture, files are one way for participants in the communication environment to exchange results.</p><p data-en="This is especially important when integrating AI agents with enterprise data platforms." data-ru="Это особенно важно при интеграции AI-агентов с корпоративными платформами данных.">This is especially important when integrating AI agents with enterprise data platforms.</p><p data-en="A SQL query result can be transferred as a file without converting the entire dataset into message text or language model context." data-ru="Результат SQL-запроса может быть передан в виде файла, не требуя преобразования всего набора данных в текст сообщения или контекст языковой модели.">A SQL query result can be transferred as a file without converting the entire dataset into message text or language model context.</p><p data-en="The recipient independently determines how to process the information artifact further." data-ru="Получатель самостоятельно определяет дальнейший способ обработки информационного артефакта.">The recipient independently determines how to process the information artifact further.</p><p data-en="It may forward the file to a user, process it with a conventional algorithm or use it for subsequent intelligent analysis." data-ru="Он может передать файл пользователю, обработать его традиционным алгоритмом или использовать в рамках последующего интеллектуального анализа.">It may forward the file to a user, process it with a conventional algorithm or use it for subsequent intelligent analysis.</p><p data-en="The communication infrastructure thus supports exchanging not only instructions but also the results of application activities." data-ru="Таким образом, коммуникационная инфраструктура обеспечивает обмен не только инструкциями, но и результатами прикладной деятельности.">The communication infrastructure thus supports exchanging not only instructions but also the results of application activities.</p></section><section id="section-7"><h2 data-en="Separating communication flow from data flow" data-ru="Разделение коммуникационного потока и потока данных">Separating communication flow from data flow</h2><p data-en="Transferring a small text message and transferring a multi-gigabyte dataset impose fundamentally different infrastructure requirements." data-ru="Передача небольшого текстового сообщения и передача многогигабайтного набора данных предъявляют принципиально разные требования к инфраструктуре.">Transferring a small text message and transferring a multi-gigabyte dataset impose fundamentally different infrastructure requirements.</p><p data-en="This distinction must be considered when designing a production communication system." data-ru="При проектировании промышленной коммуникационной системы необходимо учитывать это различие.">This distinction must be considered when designing a production communication system.</p><p data-en="A message may contain an operation description, request parameters, execution status or result metadata." data-ru="Сообщение может содержать описание операции, параметры запроса, статус выполнения или метаданные результата.">A message may contain an operation description, request parameters, execution status or result metadata.</p><p data-en="The result itself may reside in a dedicated file subsystem or object storage." data-ru="Сам результат может храниться в специализированной файловой подсистеме или объектном хранилище.">The result itself may reside in a dedicated file subsystem or object storage.</p><p data-en="Separating logical communication flow from physical data flow is a possible direction for architectural evolution." data-ru="В качестве направления развития архитектуры можно рассматривать разделение логического коммуникационного потока и физического потока данных.">Separating logical communication flow from physical data flow is a possible direction for architectural evolution.</p><p data-en="In this case, the message contains a reference to the information artifact and necessary metadata, while its contents are transferred through a separate mechanism." data-ru="В этом случае сообщение содержит ссылку на информационный артефакт и необходимые метаданные, а передача содержимого осуществляется отдельным механизмом.">In this case, the message contains a reference to the information artifact and necessary metadata, while its contents are transferred through a separate mechanism.</p><p data-en="This approach enables independent scaling of message processing and large-volume data transfer." data-ru="Такой подход позволяет независимо масштабировать обработку сообщений и передачу больших объёмов данных.">This approach enables independent scaling of message processing and large-volume data transfer.</p><p data-en="It also requires consistent message and file lifecycles, access management, integrity checks and retention policies." data-ru="При этом необходимо обеспечить согласованность жизненного цикла сообщений и файлов, управление доступом, контроль целостности и политики хранения.">It also requires consistent message and file lifecycles, access management, integrity checks and retention policies.</p></section><section id="section-8"><h2 data-en="Human participation in a distributed system" data-ru="Участие человека в распределённой системе">Human participation in a distributed system</h2><p data-en="One feature of VerseOne's communication model is the ability to include humans directly in interactions between components." data-ru="Одной из особенностей коммуникационной модели VerseOne является возможность включения человека непосредственно в процесс взаимодействия компонентов.">One feature of VerseOne's communication model is the ability to include humans directly in interactions between components.</p><p data-en="A user need not act solely as the task initiator and recipient of the final result." data-ru="Пользователь не обязательно должен выступать исключительно инициатором задачи и получателем окончательного результата.">A user need not act solely as the task initiator and recipient of the final result.</p><p data-en="The user may participate in intermediate stages of the process:" data-ru="Он может участвовать в промежуточных этапах выполнения процесса:">The user may participate in intermediate stages of the process:</p><ul><li data-en="Clarify initial requirements." data-ru="Уточнять исходные требования.">Clarify initial requirements.</li><li data-en="Provide additional data." data-ru="Предоставлять дополнительные данные.">Provide additional data.</li><li data-en="Review intermediate results." data-ru="Проверять промежуточные результаты.">Review intermediate results.</li><li data-en="Approve operations." data-ru="Подтверждать выполнение операций.">Approve operations.</li><li data-en="Adjust the direction of further analysis." data-ru="Корректировать направление дальнейшего анализа.">Adjust the direction of further analysis.</li></ul><p data-en="This does not require turning the communication core into a specialized business process management engine." data-ru="Для этого не требуется превращать коммуникационное ядро в специализированный механизм управления бизнес-процессами.">This does not require turning the communication core into a specialized business process management engine.</p><p data-en="An application agent can send a message to the user and continue the task after receiving a response." data-ru="Прикладной агент может отправить пользователю сообщение и продолжить выполнение задачи после получения ответа.">An application agent can send a message to the user and continue the task after receiving a response.</p><p data-en="Human-in-the-Loop can therefore be viewed as a natural use case for communication architecture." data-ru="Таким образом, Human-in-the-Loop может рассматриваться как естественный сценарий использования коммуникационной архитектуры.">Human-in-the-Loop can therefore be viewed as a natural use case for communication architecture.</p><p data-en="User permissions, task state and conditions for continuation must nevertheless be determined by application logic." data-ru="При этом полномочия пользователя, состояние задачи и условия её продолжения должны определяться прикладной логикой.">User permissions, task state and conditions for continuation must nevertheless be determined by application logic.</p></section><section id="section-9"><h2 data-en="Reliability of asynchronous interactions" data-ru="Надёжность асинхронного взаимодействия">Reliability of asynchronous interactions</h2><p data-en="Asynchronous communication introduces additional reliability requirements for distributed systems." data-ru="Асинхронная коммуникация создаёт дополнительные требования к надёжности распределённой системы.">Asynchronous communication introduces additional reliability requirements for distributed systems.</p><p data-en="Production operation requires defining:" data-ru="При промышленной эксплуатации необходимо определить:">Production operation requires defining:</p><ul><li data-en="Message delivery guarantees." data-ru="Гарантии доставки сообщений.">Message delivery guarantees.</li><li data-en="Redelivery rules." data-ru="Правила повторной доставки.">Redelivery rules.</li><li data-en="Duplicate detection mechanisms." data-ru="Механизмы обнаружения дубликатов.">Duplicate detection mechanisms.</li><li data-en="Processing order requirements." data-ru="Требования к порядку обработки.">Processing order requirements.</li><li data-en="Rules for correlating requests and results." data-ru="Правила корреляции запросов и результатов.">Rules for correlating requests and results.</li><li data-en="Message retention policies." data-ru="Политики хранения сообщений.">Message retention policies.</li><li data-en="Failure recovery mechanisms." data-ru="Механизмы восстановления после отказов.">Failure recovery mechanisms.</li></ul><p data-en="The distinction between message delivery and successful application operation is particularly important." data-ru="Особое значение имеет различие между доставкой сообщения и успешным выполнением прикладной операции.">The distinction between message delivery and successful application operation is particularly important.</p><p data-en="Acknowledging receipt of a message does not mean a SQL query succeeded, a document was generated or an operation was registered in an enterprise system." data-ru="Подтверждение получения сообщения не означает, что SQL-запрос успешно выполнен, документ сформирован или операция зарегистрирована в корпоративной системе.">Acknowledging receipt of a message does not mean a SQL query succeeded, a document was generated or an operation was registered in an enterprise system.</p><p data-en="These states must be distinguished in application contracts." data-ru="Эти состояния должны различаться на уровне прикладных контрактов.">These states must be distinguished in application contracts.</p><p data-en="For operations that change external system state, idempotency and the consequences of repeated execution must also be considered." data-ru="Для операций, изменяющих состояние внешних систем, также необходимо учитывать идемпотентность и последствия повторного выполнения.">For operations that change external system state, idempotency and the consequences of repeated execution must also be considered.</p><p data-en="Asynchrony alone does not provide reliability. It creates an architectural model in which reliability must be explicitly designed." data-ru="Асинхронность сама по себе не обеспечивает надёжность. Она создаёт архитектурную модель, в рамках которой надёжность должна проектироваться явно.">Asynchrony alone does not provide reliability. It creates an architectural model in which reliability must be explicitly designed.</p></section><section id="section-10"><h2 data-en="Position among existing integration technologies" data-ru="Место среди существующих интеграционных технологий">Position among existing integration technologies</h2><p data-en="VerseOne Core should not be regarded as a universal replacement for existing integration technologies." data-ru="VerseOne Core не следует рассматривать как универсальную замену существующим интеграционным технологиям.">VerseOne Core should not be regarded as a universal replacement for existing integration technologies.</p><p data-en="An API Gateway manages access to application programming interfaces." data-ru="API Gateway решает задачи управления доступом к программным интерфейсам.">An API Gateway manages access to application programming interfaces.</p><p data-en="Message brokers transfer messages between software components." data-ru="Брокеры сообщений обеспечивают передачу сообщений между программными компонентами.">Message brokers transfer messages between software components.</p><p data-en="Enterprise service buses provide routing, transformation and data integration mechanisms." data-ru="Корпоративные интеграционные шины предоставляют механизмы маршрутизации, преобразования и интеграции данных.">Enterprise service buses provide routing, transformation and data integration mechanisms.</p><p data-en="Workflow Engines manage the state and execution sequence of business processes." data-ru="Workflow Engines управляют состоянием и последовательностью выполнения бизнес-процессов.">Workflow Engines manage the state and execution sequence of business processes.</p><p data-en="Corporate messengers support communication between users and may provide interfaces for software participants." data-ru="Корпоративные мессенджеры обеспечивают коммуникацию между пользователями и могут предоставлять интерфейсы для программных участников.">Corporate messengers support communication between users and may provide interfaces for software participants.</p><p data-en="VerseOne Core focuses on a common communication environment for people and independent software participants, including AI agents." data-ru="VerseOne Core ориентирован на организацию общей коммуникационной среды для людей и независимых программных участников, включая AI-агентов.">VerseOne Core focuses on a common communication environment for people and independent software participants, including AI agents.</p><p data-en="Its architectural purpose is to unify the interaction model, not necessarily to implement every function of the system classes listed above." data-ru="Его архитектурное назначение заключается в унификации модели взаимодействия, а не в обязательной реализации всех функций перечисленных классов систем.">Its architectural purpose is to unify the interaction model, not necessarily to implement every function of the system classes listed above.</p><p data-en="These technologies can coexist and complement one another within enterprise infrastructure." data-ru="Эти технологии могут сосуществовать и дополнять друг друга в рамках корпоративной инфраструктуры.">These technologies can coexist and complement one another within enterprise infrastructure.</p></section><section id="section-11"><h2 data-en="Architectural trade-offs" data-ru="Архитектурные компромиссы">Architectural trade-offs</h2><p data-en="Moving from direct function calls to a communication model is not always optimal." data-ru="Переход от прямых вызовов функций к коммуникационной модели не всегда является оптимальным решением.">Moving from direct function calls to a communication model is not always optimal.</p><p data-en="For high-frequency operations with strict latency requirements, direct component interaction may be more efficient." data-ru="Для высокочастотных операций с жёсткими требованиями к задержкам прямое взаимодействие компонентов может быть более эффективным.">For high-frequency operations with strict latency requirements, direct component interaction may be more efficient.</p><p data-en="Asynchronous message exchange introduces overhead, complicates diagnostics and requires distributed operation state management." data-ru="Асинхронный обмен сообщениями создаёт дополнительные накладные расходы, усложняет диагностику и требует управления состоянием распределённых операций.">Asynchronous message exchange introduces overhead, complicates diagnostics and requires distributed operation state management.</p><p data-en="File transfer imposes separate requirements for network bandwidth, storage capacity and security." data-ru="Передача файлов предъявляет самостоятельные требования к пропускной способности сети, объёму хранения и безопасности.">File transfer imposes separate requirements for network bandwidth, storage capacity and security.</p><p data-en="Centralizing communication also increases the importance of communication core availability and scalability." data-ru="Кроме того, централизация коммуникаций повышает значимость доступности и масштабируемости коммуникационного ядра.">Centralizing communication also increases the importance of communication core availability and scalability.</p><p data-en="The communication model is therefore appropriate where participant independence, operation duration and interaction flexibility justify the additional infrastructure costs." data-ru="Поэтому коммуникационную модель целесообразно применять там, где независимость участников, длительность операций и гибкость взаимодействия оправдывают дополнительные инфраструктурные затраты.">The communication model is therefore appropriate where participant independence, operation duration and interaction flexibility justify the additional infrastructure costs.</p></section><section id="section-12"><h2 data-en="Conclusion" data-ru="Заключение">Conclusion</h2><p data-en="A distributed agent system is not merely a collection of computing components but also an environment for their interaction." data-ru="Распределённая агентная система представляет собой не только совокупность вычислительных компонентов, но и среду их взаимодействия.">A distributed agent system is not merely a collection of computing components but also an environment for their interaction.</p><p data-en="Communication between participants may have its own lifecycle, distinct from that of individual computing operations." data-ru="Коммуникация между участниками может иметь собственный жизненный цикл, не совпадающий с жизненным циклом отдельных вычислительных операций.">Communication between participants may have its own lifecycle, distinct from that of individual computing operations.</p><p data-en="VerseOne separates communication into an independent infrastructure domain connecting users, AI agents and conventional software services." data-ru="VerseOne выделяет коммуникацию в самостоятельную инфраструктурную область, объединяющую пользователей, AI-агентов и традиционные программные сервисы.">VerseOne separates communication into an independent infrastructure domain connecting users, AI agents and conventional software services.</p><p data-en="This approach enables long-running, multi-stage interactions, information artifact exchange and human participation without requiring a shared execution runtime." data-ru="Такой подход позволяет организовывать длительные и многоэтапные взаимодействия, обмен информационными артефактами и участие человека без обязательного использования единой среды исполнения.">This approach enables long-running, multi-stage interactions, information artifact exchange and human participation without requiring a shared execution runtime.</p><p data-en="Communication becomes not an auxiliary application function but an independent architectural layer of the distributed system." data-ru="Коммуникация становится не вспомогательной функцией приложения, а самостоятельным архитектурным слоем распределённой системы.">Communication becomes not an auxiliary application function but an independent architectural layer of the distributed system.</p></section><section id="diagrams"><h2 data-en="Architecture diagrams" data-ru="Архитектурные иллюстрации">Architecture diagrams</h2><h3 data-en="1. Synchronous and asynchronous models" data-ru="1. Синхронная и асинхронная модели">1. Synchronous and asynchronous models</h3><p data-en="Sending a message and receiving the result are separated in time. Offline operation requires appropriate persistence and delivery guarantees." data-ru="Отправка сообщения и получение результата разделены во времени. Работа офлайн предполагает соответствующие гарантии хранения и доставки.">Sending a message and receiving the result are separated in time. Offline operation requires appropriate persistence and delivery guarantees.</p><pre class="mermaid">sequenceDiagram
+ participant U as Sender
+ participant S as Service
+ participant C as Core
+ rect rgb(25,40,65)
+ Note over U,S: Synchronous request-response
+ U-&gt;&gt;S: Request
+ Note over U,S: Wait for completion
+ S--&gt;&gt;U: Response
+ end
+ rect rgb(25,40,65)
+ Note over U,C: Asynchronous communication
+ U-&gt;&gt;C: Send message
+ C-&gt;&gt;S: Deliver request
+ Note over S: Process independently
+ S-&gt;&gt;C: Result message
+ C-&gt;&gt;U: Deliver result
+ end</pre><details><summary>Mermaid source</summary><pre>sequenceDiagram
+ participant U as Sender
+ participant S as Service
+ participant C as Core
+ rect rgb(25,40,65)
+ Note over U,S: Synchronous request-response
+ U-&gt;&gt;S: Request
+ Note over U,S: Wait for completion
+ S--&gt;&gt;U: Response
+ end
+ rect rgb(25,40,65)
+ Note over U,C: Asynchronous communication
+ U-&gt;&gt;C: Send message
+ C-&gt;&gt;S: Deliver request
+ Note over S: Process independently
+ S-&gt;&gt;C: Result message
+ C-&gt;&gt;U: Deliver result
+ end</pre></details><h3 data-en="2. Core as a universal communication environment" data-ru="2. Core как универсальная коммуникационная среда">2. Core as a universal communication environment</h3><p data-en="All participants use common communication infrastructure. Core does not control execution of their application logic." data-ru="Все участники используют общую коммуникационную инфраструктуру. Core не управляет исполнением их прикладной логики.">All participants use common communication infrastructure. Core does not control execution of their application logic.</p><pre class="mermaid">flowchart TD
+ C((VerseOne Core))
+ U1[Business User] &lt;--&gt; C
+ U2[Human Expert] &lt;--&gt; C
+ A[AI Agent] &lt;--&gt; C
+ S[SQL Gateway] &lt;--&gt; C
+ F[File Processor] &lt;--&gt; C
+ E[ERP Gateway] &lt;--&gt; C</pre><details><summary>Mermaid source</summary><pre>flowchart TD
+ C((VerseOne Core))
+ U1[Business User] &lt;--&gt; C
+ U2[Human Expert] &lt;--&gt; C
+ A[AI Agent] &lt;--&gt; C
+ S[SQL Gateway] &lt;--&gt; C
+ F[File Processor] &lt;--&gt; C
+ E[ERP Gateway] &lt;--&gt; C</pre></details><h3 data-en="3. Multi-stage human-in-the-loop interaction" data-ru="3. Многоэтапное взаимодействие с участием человека">3. Multi-stage human-in-the-loop interaction</h3><p data-en="Interaction may be a prolonged dialogue between several independent participants." data-ru="Взаимодействие может представлять собой продолжительный диалог между несколькими независимыми участниками.">Interaction may be a prolonged dialogue between several independent participants.</p><pre class="mermaid">sequenceDiagram
+ participant U as Human User
+ participant C as VerseOne Core
+ participant A as AI Agent
+ participant G as SQL Gateway
+ U-&gt;&gt;C: Business question
+ C-&gt;&gt;A: Deliver message
+ A-&gt;&gt;C: SQL request
+ C-&gt;&gt;G: Deliver SQL
+ Note over G: Execute query
+ G-&gt;&gt;C: Result file
+ C-&gt;&gt;A: Deliver file
+ Note over A: Analyze results
+ A-&gt;&gt;C: Clarification request
+ C-&gt;&gt;U: Deliver question
+ Note over U: Human decision
+ U-&gt;&gt;C: Clarification
+ C-&gt;&gt;A: Deliver answer
+ A-&gt;&gt;C: Final report
+ C-&gt;&gt;U: Deliver report</pre><details><summary>Mermaid source</summary><pre>sequenceDiagram
+ participant U as Human User
+ participant C as VerseOne Core
+ participant A as AI Agent
+ participant G as SQL Gateway
+ U-&gt;&gt;C: Business question
+ C-&gt;&gt;A: Deliver message
+ A-&gt;&gt;C: SQL request
+ C-&gt;&gt;G: Deliver SQL
+ Note over G: Execute query
+ G-&gt;&gt;C: Result file
+ C-&gt;&gt;A: Deliver file
+ Note over A: Analyze results
+ A-&gt;&gt;C: Clarification request
+ C-&gt;&gt;U: Deliver question
+ Note over U: Human decision
+ U-&gt;&gt;C: Clarification
+ C-&gt;&gt;A: Deliver answer
+ A-&gt;&gt;C: Final report
+ C-&gt;&gt;U: Deliver report</pre></details><h3 data-en="4. Control Plane and Data Plane separation" data-ru="4. Разделение Control Plane и Data Plane">4. Control Plane and Data Plane separation</h3><p data-en="Proposed architecture separating message transfer from large information artifact transfer." data-ru="Предлагаемая архитектура разделения передачи сообщений и больших информационных артефактов.">Proposed architecture separating message transfer from large information artifact transfer.</p><pre class="mermaid">flowchart TD
+ subgraph CP[Control Plane]
+ S[Sender] --&gt;|Metadata and reference| C[VerseOne Core]
+ C --&gt;|Message and reference| R[Recipient]
+ end
+ subgraph DP[Data Plane - proposed]
+ O[(Artifact storage)]
+ end
+ S --&gt;|Upload artifact| O
+ O --&gt;|Download artifact| R</pre><details><summary>Mermaid source</summary><pre>flowchart TD
+ subgraph CP[Control Plane]
+ S[Sender] --&gt;|Metadata and reference| C[VerseOne Core]
+ C --&gt;|Message and reference| R[Recipient]
+ end
+ subgraph DP[Data Plane - proposed]
+ O[(Artifact storage)]
+ end
+ S --&gt;|Upload artifact| O
+ O --&gt;|Download artifact| R</pre></details><p data-en="This architecture could use S3-compatible object storage to transfer large query results, documents and analytical datasets." data-ru="Потенциально такая архитектура позволит использовать S3-совместимое объектное хранилище для передачи больших результатов запросов, документов и аналитических наборов данных.">This architecture could use S3-compatible object storage to transfer large query results, documents and analytical datasets.</p><p data-en="Core could then focus on communication without becoming a mandatory transit node for all transferred data." data-ru="Core при этом сможет концентрироваться на коммуникациях, не становясь обязательным транзитным узлом для всего объёма передаваемых данных.">Core could then focus on communication without becoming a mandatory transit node for all transferred data.</p></section><section id="comparison"><h2 data-en="VerseOne Core among integration technologies" data-ru="Позиционирование VerseOne Core среди интеграционных технологий">VerseOne Core among integration technologies</h2><div style="overflow-x:auto"><table><tr><th data-en="Technology" data-ru="Технология">Technology</th><th data-en="Primary responsibility" data-ru="Основная область ответственности">Primary responsibility</th></tr><tr><td data-en="API Gateway" data-ru="API Gateway">API Gateway</td><td data-en="API access management" data-ru="Управление доступом к API">API access management</td></tr><tr><td data-en="Message Broker" data-ru="Message Broker">Message Broker</td><td data-en="Message transfer" data-ru="Передача сообщений">Message transfer</td></tr><tr><td data-en="Event Streaming Platform" data-ru="Event Streaming Platform">Event Streaming Platform</td><td data-en="Event streams" data-ru="Потоки событий">Event streams</td></tr><tr><td data-en="ESB" data-ru="ESB">ESB</td><td data-en="Enterprise system integration" data-ru="Интеграция корпоративных систем">Enterprise system integration</td></tr><tr><td data-en="Workflow Engine" data-ru="Workflow Engine">Workflow Engine</td><td data-en="Business process management" data-ru="Управление бизнес-процессами">Business process management</td></tr><tr><td data-en="Corporate Messenger" data-ru="Corporate Messenger">Corporate Messenger</td><td data-en="User communication" data-ru="Коммуникация пользователей">User communication</td></tr><tr><td data-en="Agent Framework" data-ru="Agent Framework">Agent Framework</td><td data-en="Agent application logic" data-ru="Реализация прикладной логики агентов">Agent application logic</td></tr><tr><td data-en="VerseOne Core" data-ru="VerseOne Core">VerseOne Core</td><td data-en="Communication between people and independent software participants" data-ru="Коммуникация людей и независимых программных участников">Communication between people and independent software participants</td></tr></table></div><p data-en="These technology classes overlap. Modern messengers already support bots, and message brokers can underpin agent infrastructure." data-ru="Границы этих классов технологий пересекаются. Например, современные мессенджеры уже поддерживают ботов, а брокеры сообщений могут использоваться как основа агентной инфраструктуры.">These technology classes overlap. Modern messengers already support bots, and message brokers can underpin agent infrastructure.</p><p data-en="VerseOne should therefore be differentiated by its specific interaction model and implemented capabilities, not by claiming other technologies cannot address similar tasks." data-ru="Поэтому отличие VerseOne следует обосновывать конкретной моделью взаимодействия и реализованными возможностями, а не утверждением, что другие технологии принципиально не способны решать аналогичные задачи.">VerseOne should therefore be differentiated by its specific interaction model and implemented capabilities, not by claiming other technologies cannot address similar tasks.</p></section><section id="specification"><h2 data-en="Core technical characteristics to document" data-ru="Какие технические характеристики Core необходимо документировать">Core technical characteristics to document</h2><div style="overflow-x:auto"><table><tr><th data-en="Characteristic" data-ru="Характеристика">Characteristic</th><th data-en="What to document" data-ru="Что необходимо раскрыть">What to document</th></tr><tr><td data-en="Message Model" data-ru="Message Model">Message Model</td><td data-en="Message structure and types" data-ru="Структура и типы сообщений">Message structure and types</td></tr><tr><td data-en="Delivery Semantics" data-ru="Delivery Semantics">Delivery Semantics</td><td data-en="Delivery guarantees" data-ru="Гарантии доставки">Delivery guarantees</td></tr><tr><td data-en="Persistence" data-ru="Persistence">Persistence</td><td data-en="Message persistence" data-ru="Хранение сообщений">Message persistence</td></tr><tr><td data-en="Addressing" data-ru="Addressing">Addressing</td><td data-en="Participant addressing" data-ru="Адресация участников">Participant addressing</td></tr><tr><td data-en="Correlation" data-ru="Correlation">Correlation</td><td data-en="Request and result correlation" data-ru="Связь запросов и результатов">Request and result correlation</td></tr><tr><td data-en="File Exchange" data-ru="File Exchange">File Exchange</td><td data-en="File transfer mechanism" data-ru="Механизм передачи файлов">File transfer mechanism</td></tr><tr><td data-en="Identity" data-ru="Identity">Identity</td><td data-en="Participant identification" data-ru="Идентификация участников">Participant identification</td></tr><tr><td data-en="Authorization" data-ru="Authorization">Authorization</td><td data-en="Access control" data-ru="Разграничение доступа">Access control</td></tr><tr><td data-en="Scalability" data-ru="Scalability">Scalability</td><td data-en="Horizontal scaling" data-ru="Горизонтальное масштабирование">Horizontal scaling</td></tr><tr><td data-en="High Availability" data-ru="High Availability">High Availability</td><td data-en="Failure recovery" data-ru="Восстановление после отказов">Failure recovery</td></tr><tr><td data-en="Observability" data-ru="Observability">Observability</td><td data-en="Metrics, logs, tracing" data-ru="Метрики, журналы, трассировка">Metrics, logs, tracing</td></tr><tr><td data-en="API Compatibility" data-ru="API Compatibility">API Compatibility</td><td data-en="Interface versioning" data-ru="Версионирование интерфейсов">Interface versioning</td></tr></table></div><p data-en="This can form the basis of a separate VerseOne Core Architecture Specification." data-ru="Это может стать основой отдельного документа VerseOne Core Architecture Specification.">This can form the basis of a separate VerseOne Core Architecture Specification.</p></section><section id="thesis"><h2 data-en="Communication is a first-class architectural layer." data-ru="Коммуникация — самостоятельный архитектурный слой.">Communication is a first-class architectural layer.</h2><p data-en="People, agents and enterprise systems participate in a common communication environment without sharing a common execution runtime." data-ru="Люди, агенты и корпоративные системы взаимодействуют в общей коммуникационной среде без необходимости использования единой среды исполнения.">People, agents and enterprise systems participate in a common communication environment without sharing a common execution runtime.</p></section><nav class="article-nav"><a data-en="← 05 / Non-AI Agents" data-ru="← 05 / Non-AI Agents" href="non-ai-agents.html">← 05 / Non-AI Agents</a><a data-en="All notes" data-ru="Все статьи" href="../index.html#engineering">All notes</a><a data-en="07 / Deployment patterns →" data-ru="07 / Топологии развёртывания →" href="deployment.html">07 / Deployment patterns →</a></nav></main><script>function lang(l){document.documentElement.lang=l;document.title=(l==='ru'?'Асинхронные коммуникации как основа распределённой агентной архитектуры':'Asynchronous Communication and Data Exchange')+' | VerseOne';document.querySelectorAll('[data-en][data-ru]').forEach(x=>x.textContent=x.dataset[l]);document.querySelectorAll('[data-lang]').forEach(x=>{x.classList.toggle('active',x.dataset.lang===l);x.setAttribute('aria-pressed',x.dataset.lang===l)});try{localStorage.setItem('verseone-language',l)}catch(e){}}document.querySelectorAll('[data-lang]').forEach(x=>x.onclick=()=>lang(x.dataset.lang));let l='en';try{l=localStorage.getItem('verseone-language')||'en'}catch(e){}lang(l==='ru'?'ru':'en');</script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"dark",securityLevel:"strict"});</script></body></html>

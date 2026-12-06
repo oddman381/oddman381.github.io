@@ -1,0 +1,359 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model-Aware Scheduling in Distributed Inference Infrastructure | VerseOne</title><style>
+:root {
+  --bg:#080e19;
+  --surface:#101a2a;
+  --blue:#829eff;
+  --text:#e8efff;
+  --muted:#99a9c0;
+  --line:#293850;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+}
+
+a {color:inherit;text-decoration:none}
+
+.container {
+  max-width:1080px;
+  margin:auto;
+  padding:0 25px;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(8,14,25,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+
+nav {
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:850;
+  letter-spacing:-1.5px;
+}
+
+.logo span {color:var(--blue)}
+
+.links {
+  display:flex;
+  gap:17px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.links a:hover {color:white}
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.lang-switch {
+  display:flex;
+  gap:3px;
+  padding:3px;
+  background:#111d30;
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+
+.lang-switch button {
+  border:0;
+  background:transparent;
+  color:#8291aa;
+  padding:5px 8px;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.lang-switch button.active {
+  background:#334b80;
+  color:white;
+}
+
+.button {
+  display:inline-block;
+  padding:10px 16px;
+  background:#718cf0;
+  border-radius:5px;
+  color:white;
+  font-size:11px;
+  font-weight:750;
+}
+
+.hero {
+  padding:100px 0 75px;
+  background:radial-gradient(
+    ellipse at 80% 0%,
+    #263c7650,
+    transparent 55%
+  );
+}
+
+.eyebrow {
+  color:#91aaff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(43px,7vw,76px);
+  letter-spacing:-4px;
+  line-height:1.04;
+  margin:23px 0;
+  max-width:850px;
+}
+
+.gradient {
+  background:linear-gradient(100deg,#8eacff,#b7a1ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.lead {
+  color:#a8b5ca;
+  font-size:16px;
+  max-width:680px;
+  line-height:1.9;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:26px;
+}
+
+.secondary {
+  border:1px solid #34415a;
+  border-radius:5px;
+  padding:9px 15px;
+  font-size:11px;
+}
+
+.section {
+  padding:75px 0;
+  border-top:1px solid #253147;
+}
+
+h2 {
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.2;
+  letter-spacing:-1.8px;
+  margin:12px 0;
+}
+
+.description {
+  font-size:13px;
+  color:var(--muted);
+  max-width:700px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.grid3 {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.card {
+  padding:22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:#748de2;
+  transform:translateY(-2px);
+}
+
+h3 {
+  font-size:14px;
+  margin:10px 0 5px;
+}
+
+.card p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.85;
+}
+
+.num {
+  font:11px ui-monospace,monospace;
+  color:var(--blue);
+}
+
+.diagram {
+  margin-top:30px;
+  padding:24px;
+  background:#0c1524;
+  border:1px solid #354765;
+  border-radius:9px;
+}
+
+.node {
+  background:#14233a;
+  border:1px solid #50678c;
+  border-radius:5px;
+  padding:14px;
+  text-align:center;
+  font:700 11px ui-monospace,monospace;
+  color:#d8e4ff;
+}
+
+.node small {
+  display:block;
+  color:#8194b6;
+  font:10px Arial,sans-serif;
+  margin-top:3px;
+}
+
+.connector {
+  height:23px;
+  width:1px;
+  background:#829eff;
+  margin:auto;
+}
+
+.branch {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.branch3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.label {
+  font:9px ui-monospace,monospace;
+  color:#8198c4;
+  letter-spacing:1px;
+}
+
+.pill {
+  display:inline-block;
+  border:1px solid #425779;
+  border-radius:4px;
+  padding:4px 8px;
+  color:#adc3ed;
+  font-size:9px;
+  margin-top:10px;
+}
+
+.terminal {
+  background:#070d17;
+  border:1px solid #293750;
+  border-radius:7px;
+  padding:20px;
+  margin-top:22px;
+  overflow-x:auto;
+  color:#a8c0ed;
+  font:11px/2 ui-monospace,monospace;
+  white-space:pre;
+}
+
+.cta {
+  padding:55px 20px;
+  text-align:center;
+  background:radial-gradient(
+    ellipse at 50% 0%,
+    #394d8a50,
+    transparent 70%
+  ),#111c2e;
+  border:1px solid #34425d;
+  border-radius:9px;
+}
+
+footer {
+  border-top:1px solid #29364c;
+  padding:30px 0;
+  color:#8e9db4;
+  font-size:11px;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:800px) {
+  .links {display:none}
+}
+
+@media(max-width:700px) {
+  .grid,.grid3 {grid-template-columns:1fr}
+  h1 {letter-spacing:-2px}
+  .hero {padding:75px 0 55px}
+  .section {padding:55px 0}
+  .branch,.branch3 {grid-template-columns:1fr}
+  .container {padding:0 18px}
+}
+
+/* Illustration layout */
+.visual-intro {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:30px;}
+.visual-copy {min-width:0;}
+.visual-art {margin:0;min-width:0;}
+.visual-art img {display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
+.visual-art figcaption {font-size:10px;color:var(--muted);margin-top:8px;}
+.hero .visual-intro {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;}
+.hero .visual-intro h1 {font-size:clamp(36px,4.7vw,60px);letter-spacing:-2.5px;}
+.hero .visual-art img {box-shadow:0 16px 60px #0005;}
+section[id] {scroll-margin-top:80px;}
+@media(max-width:800px){.visual-intro,.hero .visual-intro {grid-template-columns:1fr;gap:22px;}.hero .visual-intro h1 {font-size:clamp(38px,8vw,60px);}}
+@media(max-width:380px){.nav-right {gap:6px;} nav {gap:8px;} .nav-right .button {padding:8px;}}
+
+ .notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}.notes-grid a{display:block}.notes-grid h3{font-size:17px}.notes-grid p{font-size:13px}.notes-grid .num{display:block;margin-bottom:8px}.article{max-width:820px;margin:auto;padding:70px 20px}.article h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px}.article h2{font-size:24px;letter-spacing:-.4px;margin-top:36px}.article p{font-size:16px;line-height:1.85;color:#b8c5d9}.article pre{overflow:auto;background:#0c1524;padding:20px;border:1px solid #354765;border-radius:8px}.article nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.article .notice{border-left:3px solid #829eff;padding-left:15px;font-size:13px}.article input{width:100%;padding:8px;background:#14233a;color:white;border:1px solid #50678c;border-radius:5px}.article label{display:block;margin:12px 0}.article output{font-size:24px;color:#b7a1ff}@media(max-width:700px){.notes-grid{grid-template-columns:1fr}}
+.article p{margin:14px 0}.article ul,.article ol{padding-left:24px;margin:12px 0;color:#b8c5d9;line-height:1.85}.article li{margin:5px 0}.article .toc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 24px;margin:30px 0}.article .toc h2{margin:0 0 10px;font-size:19px}.article a{color:var(--blue)}.article a:hover{text-decoration:underline}.article .diagram{margin:20px 0}.article .diagram h3{font-size:18px}.article .mermaid{margin:18px 0;text-align:center}.article .mermaid svg{max-width:100%;height:auto}.article summary{cursor:pointer;color:var(--blue);margin:12px 0}.article .article-nav{border-top:1px solid var(--line);margin-top:36px;padding-top:18px}.article section{scroll-margin-top:90px}.article .notice{margin:24px 0}.article h1{line-height:1.15}.article .lead{font-size:14px}.sim{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.sim label{display:block;margin:16px 0}.sim input{display:block;width:100%;accent-color:var(--blue)}.sim button{padding:10px;background:var(--surface);color:var(--text);border:1px solid var(--line);cursor:pointer;margin-top:15px}.bars>div{display:flex;height:32px;margin:12px 0}.bars i{text-align:center;font-style:normal;color:white}.formula{font-family:monospace;font-size:1.2rem;padding:16px;background:var(--surface)}table{overflow-wrap:anywhere}</style></head><body><header><nav class="container"><a class="logo" href="../index.html">verse<span>one</span></a><div class="lang-switch"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div></nav></header><main class="article"><div class="eyebrow">ENGINEERING NOTE / 04</div><h1 data-ru="Распределённая инфраструктура инференса: планирование вычислений с учётом состояния моделей" data-en="Model-Aware Scheduling in Distributed Inference Infrastructure" >Model-Aware Scheduling in Distributed Inference Infrastructure</h1><p data-ru="Архитектурная статья · Распределённые вычисления" data-en="Engineering note · Distributed computing" class="lead">Engineering note · Distributed computing</p><p data-ru="Описание реализации требует сверки с исходным кодом. Формула, политики памяти и предотвращения thrashing — архитектурные подходы, не подтверждённые функции продукта." data-en="Implementation details require source-code verification. The formula, memory policies and thrashing mitigation are architectural approaches, not confirmed product features." class="notice">Implementation details require source-code verification. The formula, memory policies and thrashing mitigation are architectural approaches, not confirmed product features.</p><aside class="toc"><h2 data-ru="Содержание" data-en="Contents" >Contents</h2><ol><li><a data-ru="Проблема традиционной балансировки нагрузки" data-en="The problem with traditional load balancing" href="#section-1">The problem with traditional load balancing</a></li><li><a data-ru="Модель как часть состояния вычислительного узла" data-en="The model as part of node state" href="#section-2">The model as part of node state</a></li><li><a data-ru="От балансировки нагрузки к планированию" data-en="From load balancing to scheduling" href="#section-3">From load balancing to scheduling</a></li><li><a data-ru="Оценка времени выполнения запроса" data-en="Estimating request execution time" href="#section-4">Estimating request execution time</a></li><li><a data-ru="Динамическое размещение моделей" data-en="Dynamic model placement" href="#section-5">Dynamic model placement</a></li><li><a data-ru="Модельная локальность" data-en="Model locality" href="#section-6">Model locality</a></li><li><a data-ru="Управление памятью" data-en="Memory management" href="#section-7">Memory management</a></li><li><a data-ru="Предотвращение избыточного переключения моделей" data-en="Preventing excessive model switching" href="#section-8">Preventing excessive model switching</a></li><li><a data-ru="Гетерогенная вычислительная инфраструктура" data-en="Heterogeneous compute infrastructure" href="#section-9">Heterogeneous compute infrastructure</a></li><li><a data-ru="Экономика вычислительной инфраструктуры" data-en="Compute infrastructure economics" href="#section-10">Compute infrastructure economics</a></li><li><a data-ru="Архитектурные компромиссы" data-en="Architectural trade-offs" href="#section-11">Architectural trade-offs</a></li><li><a data-ru="Заключение" data-en="Conclusion" href="#section-12">Conclusion</a></li><li><a data-ru="Архитектурные иллюстрации" data-en="Architecture diagrams" href="#diagrams">Architecture diagrams</a></li><li><a data-ru="Интерактивная модель принятия решения" data-en="Interactive scheduling simulator" href="#simulator">Interactive scheduling simulator</a></li><li><a data-ru="Аналогии с другими областями" data-en="Architectural analogies" href="#analogies">Architectural analogies</a></li><li><a data-ru="Какие эксперименты стоит провести" data-en="Proposed experiments" href="#experiments">Proposed experiments</a></li></ol></aside><section id="section-1"><h2 data-ru="Проблема традиционной балансировки нагрузки" data-en="The problem with traditional load balancing" >The problem with traditional load balancing</h2><p data-ru="В классической микросервисной архитектуре балансировка нагрузки часто строится на предположении, что экземпляры одного сервиса функционально эквивалентны." data-en="In conventional microservice architecture, load balancing often assumes that instances of the same service are functionally equivalent." >In conventional microservice architecture, load balancing often assumes that instances of the same service are functionally equivalent.</p><p data-ru="Запрос может быть направлен на любой доступный экземпляр с учётом количества активных соединений, длины очереди, загрузки процессора или других показателей." data-en="A request can be routed to any available instance based on active connections, queue length, CPU utilization or other metrics." >A request can be routed to any available instance based on active connections, queue length, CPU utilization or other metrics.</p><p data-ru="Однако при организации инфраструктуры инференса больших языковых моделей это предположение не всегда выполняется." data-en="However, this assumption does not always hold for large language model inference infrastructure." >However, this assumption does not always hold for large language model inference infrastructure.</p><p data-ru="Вычислительные узлы могут находиться в различных состояниях:" data-en="Compute nodes can be in different states:" >Compute nodes can be in different states:</p><ul><li data-ru="На узле уже загружена необходимая модель." data-en="The required model is already loaded." >The required model is already loaded.</li><li data-ru="На узле загружена другая модель." data-en="A different model is loaded." >A different model is loaded.</li><li data-ru="Узел располагает свободной памятью." data-en="The node has free memory." >The node has free memory.</li><li data-ru="Узел выполняет обработку предыдущих запросов." data-en="The node is processing previous requests." >The node is processing previous requests.</li><li data-ru="Для выполнения запроса требуется выгрузка одной модели и загрузка другой." data-en="Processing requires unloading one model and loading another." >Processing requires unloading one model and loading another.</li></ul><p data-ru="Следовательно, одинаковые с аппаратной точки зрения вычислительные узлы могут иметь существенно различную стоимость обработки конкретного запроса." data-en="Consequently, nodes with identical hardware can have substantially different costs for processing a particular request." >Consequently, nodes with identical hardware can have substantially different costs for processing a particular request.</p></section><section id="section-2"><h2 data-ru="Модель как часть состояния вычислительного узла" data-en="The model as part of node state" >The model as part of node state</h2><p data-ru="Загрузка языковой модели представляет собой самостоятельную ресурсоёмкую операцию." data-en="Loading a language model is a resource-intensive operation in its own right." >Loading a language model is a resource-intensive operation in its own right.</p><p data-ru="В зависимости от размера модели, формата представления весов, производительности подсистемы хранения и доступной пропускной способности памяти она может занимать значительное время." data-en="Depending on model size, weight representation, storage performance and available memory bandwidth, it can take considerable time." >Depending on model size, weight representation, storage performance and available memory bandwidth, it can take considerable time.</p><p data-ru="Кроме того, размещение модели требует выделения оперативной памяти или памяти GPU." data-en="Model placement also requires allocating RAM or GPU memory." >Model placement also requires allocating RAM or GPU memory.</p><p data-ru="Поэтому состояние вычислительного узла определяется не только его текущей загрузкой, но и набором размещённых моделей." data-en="A node&#x27;s state is therefore determined not only by its current load but also by the models it hosts." >A node&#x27;s state is therefore determined not only by its current load but also by the models it hosts.</p><p data-ru="Свободный вычислительный узел с незагруженной моделью не обязательно является оптимальным местом выполнения запроса." data-en="An idle node without the required model is not necessarily the best place to execute a request." >An idle node without the required model is not necessarily the best place to execute a request.</p><p data-ru="В некоторых случаях ожидание освобождения занятого узла, на котором необходимая модель уже загружена, оказывается более эффективным решением." data-en="Sometimes waiting for a busy node that already hosts the required model is more efficient." >Sometimes waiting for a busy node that already hosts the required model is more efficient.</p><p data-ru="Таким образом, задача балансировки нагрузки превращается в задачу планирования вычислений с учётом состояния инфраструктуры." data-en="Load balancing thus becomes a scheduling problem that accounts for infrastructure state." >Load balancing thus becomes a scheduling problem that accounts for infrastructure state.</p></section><section id="section-3"><h2 data-ru="От балансировки нагрузки к планированию" data-en="From load balancing to scheduling" >From load balancing to scheduling</h2><p data-ru="В инфраструктуре VerseOne маршрутизация запросов рассматривается как самостоятельная архитектурная задача." data-en="VerseOne treats request routing as an independent architectural problem." >VerseOne treats request routing as an independent architectural problem.</p><p data-ru="При выборе вычислительного узла необходимо учитывать несколько факторов:" data-en="Several factors must be considered when choosing a compute node:" >Several factors must be considered when choosing a compute node:</p><ul><li data-ru="Наличие требуемой модели." data-en="Availability of the required model." >Availability of the required model.</li><li data-ru="Текущую очередь запросов." data-en="Current request queue." >Current request queue.</li><li data-ru="Доступный объём памяти." data-en="Available memory." >Available memory.</li><li data-ru="Производительность вычислительного узла." data-en="Compute node performance." >Compute node performance.</li><li data-ru="Стоимость загрузки модели." data-en="Model loading cost." >Model loading cost.</li><li data-ru="Ожидаемое время выполнения запроса." data-en="Expected request execution time." >Expected request execution time.</li></ul><p data-ru="Целью планирования становится не равномерное распределение запросов между серверами, а эффективное использование вычислительных ресурсов при соблюдении требований к времени обработки." data-en="The goal is not to distribute requests evenly across servers, but to use compute resources efficiently while meeting processing time requirements." >The goal is not to distribute requests evenly across servers, but to use compute resources efficiently while meeting processing time requirements.</p><p data-ru="Это принципиально отличает планировщик инференса от традиционного балансировщика нагрузки." data-en="This fundamentally distinguishes an inference scheduler from a traditional load balancer." >This fundamentally distinguishes an inference scheduler from a traditional load balancer.</p></section><section id="section-4"><h2 data-ru="Оценка времени выполнения запроса" data-en="Estimating request execution time" >Estimating request execution time</h2><p data-ru="В упрощённом виде ожидаемое время обработки запроса на вычислительном узле можно представить как сумму нескольких составляющих:" data-en="In simplified form, expected request processing time on a compute node can be expressed as the sum of several components:" >In simplified form, expected request processing time on a compute node can be expressed as the sum of several components:</p><p data-ru="T = Tqueue + Tswitch + Tinference" data-en="T = Tqueue + Tswitch + Tinference" class="formula">T = Tqueue + Tswitch + Tinference</p><p data-ru="где:" data-en="where:" >where:</p><ul><li data-ru="Tqueue — ожидаемое время нахождения запроса в очереди." data-en="Tqueue — expected time spent in the queue." >Tqueue — expected time spent in the queue.</li><li data-ru="Tswitch — время подготовки узла, включая загрузку или переключение модели." data-en="Tswitch — node preparation time, including loading or switching models." >Tswitch — node preparation time, including loading or switching models.</li><li data-ru="Tinference — ожидаемое время выполнения инференса." data-en="Tinference — expected inference execution time." >Tinference — expected inference execution time.</li></ul><p data-ru="Если необходимая модель уже размещена в памяти, стоимость переключения может быть близка к нулю." data-en="If the required model is already in memory, switching cost may be close to zero." >If the required model is already in memory, switching cost may be close to zero.</p><p data-ru="Если требуется загрузка другой модели, эта составляющая может существенно повлиять на итоговое время обработки." data-en="If another model must be loaded, this component can substantially affect total processing time." >If another model must be loaded, this component can substantially affect total processing time.</p><p data-ru="Такая модель позволяет сравнивать вычислительные узлы не только по текущей загрузке, но и по ожидаемой стоимости выполнения конкретной операции." data-en="This model compares compute nodes not only by current load but also by the expected cost of a particular operation." >This model compares compute nodes not only by current load but also by the expected cost of a particular operation.</p><p data-ru="На практике оценка должна учитывать длину входного контекста, ожидаемый объём генерации, доступный параллелизм и особенности используемого inference engine." data-en="In practice, the estimate must account for input context length, expected generation length, available parallelism and inference engine characteristics." >In practice, the estimate must account for input context length, expected generation length, available parallelism and inference engine characteristics.</p></section><section id="section-5"><h2 data-ru="Динамическое размещение моделей" data-en="Dynamic model placement" >Dynamic model placement</h2><p data-ru="Одним из возможных подходов к организации инфраструктуры является статическое закрепление моделей за вычислительными узлами." data-en="One possible infrastructure approach is to assign models statically to compute nodes." >One possible infrastructure approach is to assign models statically to compute nodes.</p><p data-ru="Такая архитектура относительно проста в эксплуатации и обеспечивает предсказуемость размещения." data-en="This architecture is relatively simple to operate and provides predictable placement." >This architecture is relatively simple to operate and provides predictable placement.</p><p data-ru="Однако при неравномерном спросе на различные модели она может приводить к неэффективному использованию оборудования." data-en="However, uneven demand across models can lead to inefficient hardware utilization." >However, uneven demand across models can lead to inefficient hardware utilization.</p><p data-ru="Часть вычислительных ресурсов простаивает, в то время как другие узлы испытывают повышенную нагрузку." data-en="Some compute resources remain idle while other nodes experience increased load." >Some compute resources remain idle while other nodes experience increased load.</p><p data-ru="Альтернативный подход предполагает динамическое размещение моделей в зависимости от поступающих запросов." data-en="An alternative is dynamic model placement based on incoming requests." >An alternative is dynamic model placement based on incoming requests.</p><p data-ru="В инфраструктуре VerseOne предусмотрен механизм динамической загрузки моделей на основе llama.cpp." data-en="VerseOne&#x27;s infrastructure provides for dynamic model loading based on llama.cpp." >VerseOne&#x27;s infrastructure provides for dynamic model loading based on llama.cpp.</p><p data-ru="Это позволяет рассматривать вычислительный узел не как сервер одной конкретной модели, а как ресурс, конфигурация которого может изменяться в процессе эксплуатации." data-en="This allows a compute node to be treated not as a server for one specific model, but as a resource whose configuration can change during operation." >This allows a compute node to be treated not as a server for one specific model, but as a resource whose configuration can change during operation.</p><p data-ru="При этом динамическое размещение создаёт дополнительную задачу: необходимо определить, когда переключение модели экономически и технически оправдано." data-en="Dynamic placement introduces another problem: determining when model switching is economically and technically justified." >Dynamic placement introduces another problem: determining when model switching is economically and technically justified.</p></section><section id="section-6"><h2 data-ru="Модельная локальность" data-en="Model locality" >Model locality</h2><p data-ru="В распределённых системах обработки данных широко используется принцип локальности данных: вычисления по возможности размещаются ближе к данным, необходимым для их выполнения." data-en="Distributed data processing systems widely use data locality: computation is placed as close as possible to the data it requires." >Distributed data processing systems widely use data locality: computation is placed as close as possible to the data it requires.</p><p data-ru="Аналогичный принцип применим к инфраструктуре инференса." data-en="An analogous principle applies to inference infrastructure." >An analogous principle applies to inference infrastructure.</p><p data-ru="Запрос целесообразно направлять на вычислительный узел, на котором необходимая модель уже находится в памяти, если это не приводит к чрезмерному увеличению времени ожидания." data-en="A request should be routed to a compute node where the required model is already in memory, provided that this does not excessively increase waiting time." >A request should be routed to a compute node where the required model is already in memory, provided that this does not excessively increase waiting time.</p><p data-ru="Такой подход можно определить как модельную локальность — Model Locality." data-en="This approach can be called Model Locality." >This approach can be called Model Locality.</p><p data-ru="Модельная локальность позволяет уменьшить количество операций загрузки моделей, снизить нагрузку на подсистему хранения и повысить эффективность использования памяти." data-en="Model locality reduces model loading operations, storage subsystem load and improves memory utilization efficiency." >Model locality reduces model loading operations, storage subsystem load and improves memory utilization efficiency.</p><p data-ru="Однако абсолютный приоритет локальности может приводить к накоплению очередей на отдельных узлах." data-en="However, giving locality absolute priority can cause queues to accumulate on individual nodes." >However, giving locality absolute priority can cause queues to accumulate on individual nodes.</p><p data-ru="Поэтому локальность должна рассматриваться совместно с другими критериями планирования." data-en="Locality must therefore be considered alongside other scheduling criteria." >Locality must therefore be considered alongside other scheduling criteria.</p></section><section id="section-7"><h2 data-ru="Управление памятью" data-en="Memory management" >Memory management</h2><p data-ru="Для инфраструктуры инференса память является одним из ключевых ограничивающих ресурсов." data-en="Memory is one of the key limiting resources in inference infrastructure." >Memory is one of the key limiting resources in inference infrastructure.</p><p data-ru="Помимо весов модели необходимо учитывать память, используемую для хранения контекста, KV Cache и промежуточных вычислений." data-en="In addition to model weights, memory for context, KV cache and intermediate computations must be considered." >In addition to model weights, memory for context, KV cache and intermediate computations must be considered.</p><p data-ru="Следовательно, возможность размещения модели на вычислительном узле ещё не означает возможность эффективной обработки произвольного количества запросов." data-en="Consequently, being able to fit a model on a node does not imply that an arbitrary number of requests can be processed efficiently." >Consequently, being able to fit a model on a node does not imply that an arbitrary number of requests can be processed efficiently.</p><p data-ru="Планирование должно учитывать:" data-en="Scheduling must account for:" >Scheduling must account for:</p><ul><li data-ru="Объём памяти, необходимый для размещения модели." data-en="Memory required to host the model." >Memory required to host the model.</li><li data-ru="Требования к памяти при обработке входного контекста." data-en="Memory requirements for processing input context." >Memory requirements for processing input context.</li><li data-ru="Количество параллельных запросов." data-en="Number of concurrent requests." >Number of concurrent requests.</li><li data-ru="Дополнительные накладные расходы inference engine." data-en="Additional inference engine overhead." >Additional inference engine overhead.</li><li data-ru="Возможность использования CPU и GPU совместно." data-en="Possibility of combined CPU and GPU use." >Possibility of combined CPU and GPU use.</li></ul><p data-ru="В условиях ограниченных ресурсов управление памятью становится не менее важной задачей, чем распределение вычислительной нагрузки." data-en="With limited resources, memory management becomes as important as compute workload distribution." >With limited resources, memory management becomes as important as compute workload distribution.</p></section><section id="section-8"><h2 data-ru="Предотвращение избыточного переключения моделей" data-en="Preventing excessive model switching" >Preventing excessive model switching</h2><p data-ru="Динамическая загрузка моделей создаёт риск возникновения эффекта, аналогичного thrashing в операционных системах." data-en="Dynamic model loading creates a risk analogous to thrashing in operating systems." >Dynamic model loading creates a risk analogous to thrashing in operating systems.</p><p data-ru="При частом изменении характера нагрузки вычислительные узлы могут значительную часть времени тратить на загрузку и выгрузку моделей вместо выполнения полезных вычислений." data-en="When workload characteristics change frequently, compute nodes may spend much of their time loading and unloading models instead of performing useful computation." >When workload characteristics change frequently, compute nodes may spend much of their time loading and unloading models instead of performing useful computation.</p><p data-ru="Для предотвращения такого поведения могут применяться:" data-en="Possible mitigations include:" >Possible mitigations include:</p><ul><li data-ru="Группировка запросов по моделям." data-en="Grouping requests by model." >Grouping requests by model.</li><li data-ru="Минимальное время удержания модели в памяти." data-en="Minimum model residency time in memory." >Minimum model residency time in memory.</li><li data-ru="Приоритет запросов к уже загруженным моделям." data-en="Prioritizing requests for already loaded models." >Prioritizing requests for already loaded models.</li><li data-ru="Оценка накопленной очереди запросов." data-en="Evaluating accumulated request queues." >Evaluating accumulated request queues.</li><li data-ru="Пороговые условия для переключения моделей." data-en="Threshold conditions for switching models." >Threshold conditions for switching models.</li></ul><p data-ru="Выбор конкретной стратегии зависит от требований к задержкам, пропускной способности и характеру нагрузки." data-en="The choice of strategy depends on latency and throughput requirements and workload characteristics." >The choice of strategy depends on latency and throughput requirements and workload characteristics.</p></section><section id="section-9"><h2 data-ru="Гетерогенная вычислительная инфраструктура" data-en="Heterogeneous compute infrastructure" >Heterogeneous compute infrastructure</h2><p data-ru="Корпоративная инфраструктура не обязательно состоит из одинаковых вычислительных узлов." data-en="Enterprise infrastructure does not necessarily consist of identical compute nodes." >Enterprise infrastructure does not necessarily consist of identical compute nodes.</p><p data-ru="В ней могут одновременно использоваться серверы с GPU, CPU-ориентированные системы, узлы с различным объёмом памяти и внешние сервисы инференса." data-en="It may combine GPU servers, CPU-oriented systems, nodes with different memory capacities and external inference services." >It may combine GPU servers, CPU-oriented systems, nodes with different memory capacities and external inference services.</p><p data-ru="Различные модели также могут предъявлять разные требования к оборудованию." data-en="Different models may also have different hardware requirements." >Different models may also have different hardware requirements.</p><p data-ru="Поэтому инфраструктура должна учитывать не только состояние узла, но и его способность выполнять конкретную модель с приемлемой производительностью." data-en="Infrastructure must therefore consider both node state and its ability to execute a specific model with acceptable performance." >Infrastructure must therefore consider both node state and its ability to execute a specific model with acceptable performance.</p><p data-ru="Отделение инфраструктуры инференса от прикладных агентов позволяет централизовать принятие таких решений." data-en="Separating inference infrastructure from application agents enables centralized decision-making in this area." >Separating inference infrastructure from application agents enables centralized decision-making in this area.</p><p data-ru="Агенту не требуется самостоятельно определять физическое размещение модели или управлять загрузкой вычислительных узлов." data-en="Agents need not determine physical model placement or manage compute node utilization themselves." >Agents need not determine physical model placement or manage compute node utilization themselves.</p></section><section id="section-10"><h2 data-ru="Экономика вычислительной инфраструктуры" data-en="Compute infrastructure economics" >Compute infrastructure economics</h2><p data-ru="В корпоративной среде эффективность инфраструктуры определяется не только временем выполнения отдельного запроса." data-en="In enterprise environments, infrastructure efficiency is not determined solely by individual request execution time." >In enterprise environments, infrastructure efficiency is not determined solely by individual request execution time.</p><p data-ru="Не менее важны:" data-en="Equally important are:" >Equally important are:</p><ul><li data-ru="Стоимость обработки запросов." data-en="Request processing cost." >Request processing cost.</li><li data-ru="Утилизация вычислительных ресурсов." data-en="Compute resource utilization." >Compute resource utilization.</li><li data-ru="Эффективность использования памяти." data-en="Memory utilization efficiency." >Memory utilization efficiency.</li><li data-ru="Количество операций переключения моделей." data-en="Number of model switches." >Number of model switches.</li><li data-ru="Энергопотребление." data-en="Energy consumption." >Energy consumption.</li><li data-ru="Совокупная стоимость владения инфраструктурой." data-en="Total cost of infrastructure ownership." >Total cost of infrastructure ownership.</li></ul><p data-ru="Особенно актуальна эта задача для локальных корпоративных развёртываний, где вычислительные ресурсы ограничены приобретённым оборудованием." data-en="This is particularly relevant for on-premises enterprise deployments where compute resources are limited to purchased hardware." >This is particularly relevant for on-premises enterprise deployments where compute resources are limited to purchased hardware.</p><p data-ru="В отличие от облачной инфраструктуры, увеличение вычислительной мощности может потребовать дополнительных капитальных затрат." data-en="Unlike cloud infrastructure, increasing compute capacity may require additional capital expenditure." >Unlike cloud infrastructure, increasing compute capacity may require additional capital expenditure.</p><p data-ru="Поэтому повышение эффективности использования существующих ресурсов становится самостоятельной архитектурной целью." data-en="Improving utilization of existing resources therefore becomes an architectural objective in its own right." >Improving utilization of existing resources therefore becomes an architectural objective in its own right.</p></section><section id="section-11"><h2 data-ru="Архитектурные компромиссы" data-en="Architectural trade-offs" >Architectural trade-offs</h2><p data-ru="Динамическое управление моделями не является универсально оптимальным решением." data-en="Dynamic model management is not universally optimal." >Dynamic model management is not universally optimal.</p><p data-ru="При стабильной нагрузке и небольшом количестве востребованных моделей статическое размещение может обеспечивать более предсказуемые задержки и более простую эксплуатацию." data-en="With stable workloads and a small number of popular models, static placement can provide more predictable latency and simpler operations." >With stable workloads and a small number of popular models, static placement can provide more predictable latency and simpler operations.</p><p data-ru="Динамическое планирование становится особенно интересным при ограниченных ресурсах, большом количестве моделей и изменяющемся характере нагрузки." data-en="Dynamic scheduling is especially interesting when resources are limited, many models are available and workloads change over time." >Dynamic scheduling is especially interesting when resources are limited, many models are available and workloads change over time.</p><p data-ru="При этом усложняется логика планировщика, возникает необходимость поддерживать актуальную информацию о состоянии вычислительных узлов и оценивать последствия принимаемых решений." data-en="However, scheduler logic becomes more complex, requiring up-to-date node state information and estimates of the consequences of scheduling decisions." >However, scheduler logic becomes more complex, requiring up-to-date node state information and estimates of the consequences of scheduling decisions.</p><p data-ru="Неточные оценки времени выполнения или состояния инфраструктуры могут приводить к неоптимальной маршрутизации." data-en="Inaccurate estimates of execution time or infrastructure state can result in suboptimal routing." >Inaccurate estimates of execution time or infrastructure state can result in suboptimal routing.</p><p data-ru="Поэтому эффективность выбранной стратегии должна подтверждаться нагрузочными экспериментами." data-en="The effectiveness of the chosen strategy must therefore be validated through load experiments." >The effectiveness of the chosen strategy must therefore be validated through load experiments.</p></section><section id="section-12"><h2 data-ru="Заключение" data-en="Conclusion" >Conclusion</h2><p data-ru="Инфраструктура инференса больших языковых моделей представляет собой специализированную разновидность распределённой вычислительной системы." data-en="Large language model inference infrastructure is a specialized type of distributed computing system." >Large language model inference infrastructure is a specialized type of distributed computing system.</p><p data-ru="Её особенности определяются высокой стоимостью размещения моделей, ограничениями памяти, неоднородностью оборудования и изменяющимся характером нагрузки." data-en="Its characteristics arise from high model placement costs, memory constraints, hardware heterogeneity and changing workloads." >Its characteristics arise from high model placement costs, memory constraints, hardware heterogeneity and changing workloads.</p><p data-ru="В архитектуре VerseOne инфраструктура инференса выделена в самостоятельную область ответственности, независимую от коммуникационной среды и прикладных агентов." data-en="VerseOne separates inference infrastructure into an independent area of responsibility, distinct from the communication environment and application agents." >VerseOne separates inference infrastructure into an independent area of responsibility, distinct from the communication environment and application agents.</p><p data-ru="Это позволяет развивать механизмы маршрутизации, управления моделями и планирования вычислений независимо от прикладной логики." data-en="This allows routing, model management and compute scheduling mechanisms to evolve independently of application logic." >This allows routing, model management and compute scheduling mechanisms to evolve independently of application logic.</p><p data-ru="Задача такой инфраструктуры заключается не просто в распределении запросов между серверами, а в управлении состоянием вычислительных ресурсов." data-en="The purpose of such infrastructure is not simply to distribute requests across servers, but to manage compute resource state." >The purpose of such infrastructure is not simply to distribute requests across servers, but to manage compute resource state.</p><p data-ru="Эффективность определяется не количеством доступных серверов, а способностью использовать их с учётом особенностей выполняемых вычислений." data-en="Efficiency is determined not by the number of available servers but by the ability to use them according to the characteristics of the computations being performed." >Efficiency is determined not by the number of available servers but by the ability to use them according to the characteristics of the computations being performed.</p></section><section id="diagrams"><h2 data-ru="Архитектурные иллюстрации" data-en="Architecture diagrams" >Architecture diagrams</h2><h3 data-ru="1. Архитектура распределённого инференса" data-en="1. Distributed inference architecture" >1. Distributed inference architecture</h3><p data-ru="Концептуальная архитектура планировщика с учётом состояния вычислительных узлов." data-en="Conceptual architecture of a scheduler that accounts for compute node state." >Conceptual architecture of a scheduler that accounts for compute node state.</p><div class="mermaid">flowchart TD
+ A[AI Agents] --&gt; API[Inference API]
+ API --&gt; S[Model-Aware Scheduler]
+ S &lt;--&gt; N1[GPU Node 1]
+ S &lt;--&gt; N2[GPU Node 2]
+ S &lt;--&gt; N3[CPU Node 3]
+ N1 --&gt; M1[Model A]
+ N2 --&gt; M2[Model B]
+ N3 --&gt; M3[Model C]</div><details><summary>Mermaid source</summary><pre>flowchart TD
+ A[AI Agents] --&gt; API[Inference API]
+ API --&gt; S[Model-Aware Scheduler]
+ S &lt;--&gt; N1[GPU Node 1]
+ S &lt;--&gt; N2[GPU Node 2]
+ S &lt;--&gt; N3[CPU Node 3]
+ N1 --&gt; M1[Model A]
+ N2 --&gt; M2[Model B]
+ N3 --&gt; M3[Model C]</pre></details><h3 data-ru="2. Почему свободный сервер не всегда оптимален" data-en="2. Why an idle server is not always optimal" >2. Why an idle server is not always optimal</h3><p data-ru="Рассмотрим условный пример. Поступает запрос к модели A." data-en="Consider an illustrative request for model A." >Consider an illustrative request for model A.</p><table style="width:100%;border-collapse:collapse"><tr><th data-ru="Сервер" data-en="Server" style="border:1px solid var(--line);padding:12px;text-align:left">Server</th><th data-ru="Состояние" data-en="State" style="border:1px solid var(--line);padding:12px;text-align:left">State</th><th data-ru="Очередь" data-en="Queue" style="border:1px solid var(--line);padding:12px;text-align:left">Queue</th><th data-ru="Загрузка" data-en="Loading" style="border:1px solid var(--line);padding:12px;text-align:left">Loading</th><th data-ru="Инференс" data-en="Inference" style="border:1px solid var(--line);padding:12px;text-align:left">Inference</th><th data-ru="Всего" data-en="Total" style="border:1px solid var(--line);padding:12px;text-align:left">Total</th></tr><tr><td data-ru="1" data-en="1" style="border:1px solid var(--line);padding:12px;text-align:left">1</td><td data-ru="Модель A загружена, занят" data-en="Model A loaded, busy" style="border:1px solid var(--line);padding:12px;text-align:left">Model A loaded, busy</td><td data-ru="8 s" data-en="8 s" style="border:1px solid var(--line);padding:12px;text-align:left">8 s</td><td data-ru="0 s" data-en="0 s" style="border:1px solid var(--line);padding:12px;text-align:left">0 s</td><td data-ru="12 s" data-en="12 s" style="border:1px solid var(--line);padding:12px;text-align:left">12 s</td><td data-ru="20 s" data-en="20 s" style="border:1px solid var(--line);padding:12px;text-align:left">20 s</td></tr><tr><td data-ru="2" data-en="2" style="border:1px solid var(--line);padding:12px;text-align:left">2</td><td data-ru="Модель B загружена, свободен" data-en="Model B loaded, idle" style="border:1px solid var(--line);padding:12px;text-align:left">Model B loaded, idle</td><td data-ru="0 s" data-en="0 s" style="border:1px solid var(--line);padding:12px;text-align:left">0 s</td><td data-ru="25 s" data-en="25 s" style="border:1px solid var(--line);padding:12px;text-align:left">25 s</td><td data-ru="12 s" data-en="12 s" style="border:1px solid var(--line);padding:12px;text-align:left">12 s</td><td data-ru="37 s" data-en="37 s" style="border:1px solid var(--line);padding:12px;text-align:left">37 s</td></tr></table><div class="bars"><div style="width:54%"><i style="flex:8;background:#718cf0">8</i><i style="flex:12;background:#459d87">12</i></div><div><i style="flex:25;background:#b58b55">25</i><i style="flex:12;background:#459d87">12</i></div></div><p data-ru="Условные значения для демонстрации принципа, а не результаты тестирования VerseOne." data-en="Illustrative values, not VerseOne benchmark results." >Illustrative values, not VerseOne benchmark results.</p><p data-ru="В этом примере традиционный балансировщик мог бы выбрать свободный сервер №2. Планировщик, учитывающий состояние моделей, выберет сервер №1." data-en="A traditional load balancer might select idle server 2. A model-aware scheduler would select server 1." >A traditional load balancer might select idle server 2. A model-aware scheduler would select server 1.</p></section><section id="simulator"><h2 data-ru="Интерактивная модель принятия решения" data-en="Model-Aware Scheduling Simulator" >Model-Aware Scheduling Simulator</h2><p data-ru="Изменяй параметры и наблюдай, как меняется выбор вычислительного узла." data-en="Change parameters to see how the node selection changes." >Change parameters to see how the node selection changes.</p><div class="sim"><label><span data-ru="Сервер 1 — время ожидания" data-en="Server 1 — queue time" >Server 1 — queue time</span> <output id="v0">8</output> s<input type="range" id="r0" min="0" max="120" value="8"></label><label><span data-ru="Сервер 1 — время инференса" data-en="Server 1 — inference time" >Server 1 — inference time</span> <output id="v1">12</output> s<input type="range" id="r1" min="0" max="120" value="12"></label><label><span data-ru="Сервер 2 — время загрузки модели" data-en="Server 2 — model loading time" >Server 2 — model loading time</span> <output id="v2">25</output> s<input type="range" id="r2" min="0" max="120" value="25"></label><label><span data-ru="Сервер 2 — время инференса" data-en="Server 2 — inference time" >Server 2 — inference time</span> <output id="v3">12</output> s<input type="range" id="r3" min="0" max="120" value="12"></label><div id="result" aria-live="polite"></div><button id="reset"><span data-ru="Сбросить параметры" data-en="Reset parameters" >Reset parameters</span></button></div><p data-ru="Упрощённая математическая модель, не фактический алгоритм VerseOne." data-en="Simplified mathematical model, not the actual VerseOne algorithm." >Simplified mathematical model, not the actual VerseOne algorithm.</p></section><section id="analogies"><h2 data-ru="Аналогии с другими областями системной архитектуры" data-en="Analogies with other areas of systems architecture" >Analogies with other areas of systems architecture</h2><table style="width:100%;border-collapse:collapse"><tr><th data-ru="Технология" data-en="Technology" style="border:1px solid var(--line);padding:12px;text-align:left">Technology</th><th data-ru="Архитектурная аналогия" data-en="Architectural analogy" style="border:1px solid var(--line);padding:12px;text-align:left">Architectural analogy</th></tr><tr><td data-ru="Hadoop / Spark" data-en="Hadoop / Spark" style="border:1px solid var(--line);padding:12px;text-align:left">Hadoop / Spark</td><td data-ru="Data Locality" data-en="Data Locality" style="border:1px solid var(--line);padding:12px;text-align:left">Data Locality</td></tr><tr><td data-ru="Kubernetes" data-en="Kubernetes" style="border:1px solid var(--line);padding:12px;text-align:left">Kubernetes</td><td data-ru="Resource-Aware Scheduling" data-en="Resource-Aware Scheduling" style="border:1px solid var(--line);padding:12px;text-align:left">Resource-Aware Scheduling</td></tr><tr><td data-ru="Операционные системы" data-en="Operating systems" style="border:1px solid var(--line);padding:12px;text-align:left">Operating systems</td><td data-ru="Memory Management" data-en="Memory Management" style="border:1px solid var(--line);padding:12px;text-align:left">Memory Management</td></tr><tr><td data-ru="СУБД" data-en="DBMS" style="border:1px solid var(--line);padding:12px;text-align:left">DBMS</td><td data-ru="Cost-Based Optimization" data-en="Cost-Based Optimization" style="border:1px solid var(--line);padding:12px;text-align:left">Cost-Based Optimization</td></tr><tr><td data-ru="MPP-системы" data-en="MPP systems" style="border:1px solid var(--line);padding:12px;text-align:left">MPP systems</td><td data-ru="Distributed Workload Management" data-en="Distributed Workload Management" style="border:1px solid var(--line);padding:12px;text-align:left">Distributed Workload Management</td></tr><tr><td data-ru="Кеширующие системы" data-en="Caching systems" style="border:1px solid var(--line);padding:12px;text-align:left">Caching systems</td><td data-ru="Cache Eviction Policies" data-en="Cache Eviction Policies" style="border:1px solid var(--line);padding:12px;text-align:left">Cache Eviction Policies</td></tr><tr><td data-ru="HPC" data-en="HPC" style="border:1px solid var(--line);padding:12px;text-align:left">HPC</td><td data-ru="Heterogeneous Computing" data-en="Heterogeneous Computing" style="border:1px solid var(--line);padding:12px;text-align:left">Heterogeneous Computing</td></tr><tr><td data-ru="VerseOne" data-en="VerseOne" style="border:1px solid var(--line);padding:12px;text-align:left">VerseOne</td><td data-ru="Model-Aware Scheduling" data-en="Model-Aware Scheduling" style="border:1px solid var(--line);padding:12px;text-align:left">Model-Aware Scheduling</td></tr></table><p data-ru="Эти аналогии показывают, что инфраструктура AI-инференса наследует многие фундаментальные проблемы распределённых вычислительных систем." data-en="These analogies show that AI inference infrastructure inherits many fundamental problems of distributed computing systems." >These analogies show that AI inference infrastructure inherits many fundamental problems of distributed computing systems.</p></section><section id="experiments"><h2 data-ru="Какие эксперименты стоит провести" data-en="Proposed experiments" >Proposed experiments</h2><table style="width:100%;border-collapse:collapse"><tr><th data-ru="Стратегия" data-en="Strategy" style="border:1px solid var(--line);padding:12px;text-align:left">Strategy</th><th data-ru="Принцип" data-en="Principle" style="border:1px solid var(--line);padding:12px;text-align:left">Principle</th></tr><tr><td data-ru="Round Robin" data-en="Round Robin" style="border:1px solid var(--line);padding:12px;text-align:left">Round Robin</td><td data-ru="Циклическое распределение" data-en="Cyclic distribution" style="border:1px solid var(--line);padding:12px;text-align:left">Cyclic distribution</td></tr><tr><td data-ru="Least Loaded" data-en="Least Loaded" style="border:1px solid var(--line);padding:12px;text-align:left">Least Loaded</td><td data-ru="Выбор наименее загруженного узла" data-en="Select least loaded node" style="border:1px solid var(--line);padding:12px;text-align:left">Select least loaded node</td></tr><tr><td data-ru="Model-Aware" data-en="Model-Aware" style="border:1px solid var(--line);padding:12px;text-align:left">Model-Aware</td><td data-ru="Учёт очереди и состояния модели" data-en="Account for queue and model state" style="border:1px solid var(--line);padding:12px;text-align:left">Account for queue and model state</td></tr></table><p data-ru="Метрики для сравнения:" data-en="Metrics for comparison:" >Metrics for comparison:</p><ul><li data-ru="Пропускная способность в токенах в секунду." data-en="Throughput in tokens per second." >Throughput in tokens per second.</li><li data-ru="Среднее время ответа и P95." data-en="Mean and P95 response time." >Mean and P95 response time.</li><li data-ru="Time to First Token." data-en="Time to First Token." >Time to First Token.</li><li data-ru="Количество переключений моделей." data-en="Number of model switches." >Number of model switches.</li><li data-ru="Утилизация CPU и GPU." data-en="CPU and GPU utilization." >CPU and GPU utilization.</li><li data-ru="Доля времени, затраченного на загрузку моделей." data-en="Share of time spent loading models." >Share of time spent loading models.</li><li data-ru="Потребление оперативной памяти и VRAM." data-en="RAM and VRAM consumption." >RAM and VRAM consumption.</li></ul><p data-ru="Даже эксперимент на двух или трёх вычислительных узлах может дать интересный материал для технической публикации." data-en="Even an experiment with two or three compute nodes can provide interesting material for a technical publication." >Even an experiment with two or three compute nodes can provide interesting material for a technical publication.</p></section><section><h2 data-ru="Планирование инференса — это не просто балансировка нагрузки. Это управление состоянием вычислительных ресурсов." data-en="Inference scheduling is not just load balancing. It is resource state management." >Inference scheduling is not just load balancing. It is resource state management.</h2></section><nav class="article-nav"><a data-ru="← 03 / SQL Gateway" data-en="← 03 / SQL Gateway" href="sql-gateway.html">← 03 / SQL Gateway</a><a data-ru="Все статьи" data-en="All notes" href="../index.html#engineering">All notes</a><a data-ru="05 / Не-AI агенты →" data-en="05 / Non-AI Agents →" href="non-ai-agents.html">05 / Non-AI Agents →</a></nav></main><script>function lang(l){document.documentElement.lang=l;document.title=(l==='ru'?'Распределённая инфраструктура инференса: планирование вычислений с учётом состояния моделей':'Model-Aware Scheduling in Distributed Inference Infrastructure')+' | VerseOne';document.querySelectorAll('[data-en][data-ru]').forEach(x=>x.textContent=x.dataset[l]);document.querySelectorAll('[data-lang]').forEach(x=>{x.classList.toggle('active',x.dataset.lang===l);x.setAttribute('aria-pressed',x.dataset.lang===l)});try{localStorage.setItem('verseone-language',l)}catch(e){}}document.querySelectorAll('[data-lang]').forEach(x=>x.onclick=()=>lang(x.dataset.lang));let l='en';try{l=localStorage.getItem('verseone-language')||'en'}catch(e){}lang(l==='ru'?'ru':'en');</script><script>const rs=[0,1,2,3].map(i=>document.getElementById('r'+i));function update(){let v=rs.map(x=>+x.value);v.forEach((x,i)=>document.getElementById('v'+i).textContent=x);let a=v[0]+v[1],b=v[2]+v[3],ru=document.documentElement.lang==='ru';document.getElementById('result').textContent=(ru?'Сервер 1: ':'Server 1: ')+a+' s | '+(ru?'Сервер 2: ':'Server 2: ')+b+' s — '+(a===b?(ru?'Равное время':'Equal time'):(ru?'Выбрать сервер ':'Select server ')+(a<b?1:2)+(ru?'; экономия: ':'; time saved: ')+Math.abs(a-b)+' s');}rs.forEach(x=>x.addEventListener('input',update));document.getElementById('reset').onclick=()=>{rs.forEach((x,i)=>x.value=[8,12,25,12][i]);update()};document.querySelectorAll('[data-lang]').forEach(x=>x.addEventListener('click',update));update();</script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"dark",securityLevel:"strict"});</script></body></html>

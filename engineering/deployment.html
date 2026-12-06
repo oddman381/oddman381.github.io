@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Distributed Deployment Patterns: From a Single Server to Enterprise Infrastructure | VerseOne</title><style>
+:root {
+  --bg:#080e19;
+  --surface:#101a2a;
+  --blue:#829eff;
+  --text:#e8efff;
+  --muted:#99a9c0;
+  --line:#293850;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+}
+
+a {color:inherit;text-decoration:none}
+
+.container {
+  max-width:1080px;
+  margin:auto;
+  padding:0 25px;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(8,14,25,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+
+nav {
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:850;
+  letter-spacing:-1.5px;
+}
+
+.logo span {color:var(--blue)}
+
+.links {
+  display:flex;
+  gap:17px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.links a:hover {color:white}
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.lang-switch {
+  display:flex;
+  gap:3px;
+  padding:3px;
+  background:#111d30;
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+
+.lang-switch button {
+  border:0;
+  background:transparent;
+  color:#8291aa;
+  padding:5px 8px;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.lang-switch button.active {
+  background:#334b80;
+  color:white;
+}
+
+.button {
+  display:inline-block;
+  padding:10px 16px;
+  background:#718cf0;
+  border-radius:5px;
+  color:white;
+  font-size:11px;
+  font-weight:750;
+}
+
+.hero {
+  padding:100px 0 75px;
+  background:radial-gradient(
+    ellipse at 80% 0%,
+    #263c7650,
+    transparent 55%
+  );
+}
+
+.eyebrow {
+  color:#91aaff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(43px,7vw,76px);
+  letter-spacing:-4px;
+  line-height:1.04;
+  margin:23px 0;
+  max-width:850px;
+}
+
+.gradient {
+  background:linear-gradient(100deg,#8eacff,#b7a1ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.lead {
+  color:#a8b5ca;
+  font-size:16px;
+  max-width:680px;
+  line-height:1.9;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:26px;
+}
+
+.secondary {
+  border:1px solid #34415a;
+  border-radius:5px;
+  padding:9px 15px;
+  font-size:11px;
+}
+
+.section {
+  padding:75px 0;
+  border-top:1px solid #253147;
+}
+
+h2 {
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.2;
+  letter-spacing:-1.8px;
+  margin:12px 0;
+}
+
+.description {
+  font-size:13px;
+  color:var(--muted);
+  max-width:700px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.grid3 {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.card {
+  padding:22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:#748de2;
+  transform:translateY(-2px);
+}
+
+h3 {
+  font-size:14px;
+  margin:10px 0 5px;
+}
+
+.card p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.85;
+}
+
+.num {
+  font:11px ui-monospace,monospace;
+  color:var(--blue);
+}
+
+.diagram {
+  margin-top:30px;
+  padding:24px;
+  background:#0c1524;
+  border:1px solid #354765;
+  border-radius:9px;
+}
+
+.node {
+  background:#14233a;
+  border:1px solid #50678c;
+  border-radius:5px;
+  padding:14px;
+  text-align:center;
+  font:700 11px ui-monospace,monospace;
+  color:#d8e4ff;
+}
+
+.node small {
+  display:block;
+  color:#8194b6;
+  font:10px Arial,sans-serif;
+  margin-top:3px;
+}
+
+.connector {
+  height:23px;
+  width:1px;
+  background:#829eff;
+  margin:auto;
+}
+
+.branch {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.branch3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.label {
+  font:9px ui-monospace,monospace;
+  color:#8198c4;
+  letter-spacing:1px;
+}
+
+.pill {
+  display:inline-block;
+  border:1px solid #425779;
+  border-radius:4px;
+  padding:4px 8px;
+  color:#adc3ed;
+  font-size:9px;
+  margin-top:10px;
+}
+
+.terminal {
+  background:#070d17;
+  border:1px solid #293750;
+  border-radius:7px;
+  padding:20px;
+  margin-top:22px;
+  overflow-x:auto;
+  color:#a8c0ed;
+  font:11px/2 ui-monospace,monospace;
+  white-space:pre;
+}
+
+.cta {
+  padding:55px 20px;
+  text-align:center;
+  background:radial-gradient(
+    ellipse at 50% 0%,
+    #394d8a50,
+    transparent 70%
+  ),#111c2e;
+  border:1px solid #34425d;
+  border-radius:9px;
+}
+
+footer {
+  border-top:1px solid #29364c;
+  padding:30px 0;
+  color:#8e9db4;
+  font-size:11px;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:800px) {
+  .links {display:none}
+}
+
+@media(max-width:700px) {
+  .grid,.grid3 {grid-template-columns:1fr}
+  h1 {letter-spacing:-2px}
+  .hero {padding:75px 0 55px}
+  .section {padding:55px 0}
+  .branch,.branch3 {grid-template-columns:1fr}
+  .container {padding:0 18px}
+}
+
+/* Illustration layout */
+.visual-intro {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:30px;}
+.visual-copy {min-width:0;}
+.visual-art {margin:0;min-width:0;}
+.visual-art img {display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
+.visual-art figcaption {font-size:10px;color:var(--muted);margin-top:8px;}
+.hero .visual-intro {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;}
+.hero .visual-intro h1 {font-size:clamp(36px,4.7vw,60px);letter-spacing:-2.5px;}
+.hero .visual-art img {box-shadow:0 16px 60px #0005;}
+section[id] {scroll-margin-top:80px;}
+@media(max-width:800px){.visual-intro,.hero .visual-intro {grid-template-columns:1fr;gap:22px;}.hero .visual-intro h1 {font-size:clamp(38px,8vw,60px);}}
+@media(max-width:380px){.nav-right {gap:6px;} nav {gap:8px;} .nav-right .button {padding:8px;}}
+
+ .notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}.notes-grid a{display:block}.notes-grid h3{font-size:17px}.notes-grid p{font-size:13px}.notes-grid .num{display:block;margin-bottom:8px}.article{max-width:820px;margin:auto;padding:70px 20px}.article h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px}.article h2{font-size:24px;letter-spacing:-.4px;margin-top:36px}.article p{font-size:16px;line-height:1.85;color:#b8c5d9}.article pre{overflow:auto;background:#0c1524;padding:20px;border:1px solid #354765;border-radius:8px}.article nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.article .notice{border-left:3px solid #829eff;padding-left:15px;font-size:13px}.article input{width:100%;padding:8px;background:#14233a;color:white;border:1px solid #50678c;border-radius:5px}.article label{display:block;margin:12px 0}.article output{font-size:24px;color:#b7a1ff}@media(max-width:700px){.notes-grid{grid-template-columns:1fr}}
+.article p{margin:14px 0}.article ul,.article ol{padding-left:24px;margin:12px 0;color:#b8c5d9;line-height:1.85}.article li{margin:5px 0}.article .toc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 24px;margin:30px 0}.article .toc h2{margin:0 0 10px;font-size:19px}.article a{color:var(--blue)}.article a:hover{text-decoration:underline}.article .diagram{margin:20px 0}.article .diagram h3{font-size:18px}.article .mermaid{margin:18px 0;text-align:center}.article .mermaid svg{max-width:100%;height:auto}.article summary{cursor:pointer;color:var(--blue);margin:12px 0}.article .article-nav{border-top:1px solid var(--line);margin-top:36px;padding-top:18px}.article section{scroll-margin-top:90px}.article .notice{margin:24px 0}.article h1{line-height:1.15}.article .lead{font-size:14px}.sim{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.sim label{display:block;margin:16px 0}.sim input{display:block;width:100%;accent-color:var(--blue)}.sim button{padding:10px;background:var(--surface);color:var(--text);border:1px solid var(--line);cursor:pointer;margin-top:15px}.bars>div{display:flex;height:32px;margin:12px 0}.bars i{text-align:center;font-style:normal;color:white}.formula{font-family:monospace;font-size:1.2rem;padding:16px;background:var(--surface)}table{overflow-wrap:anywhere}</style></head><body><header><nav class="container"><a class="logo" href="../index.html">verse<span>one</span></a><div class="lang-switch"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div></nav></header><main class="article"><div class="eyebrow" data-en="ENGINEERING NOTE / 07" data-ru="ENGINEERING NOTE / 07">ENGINEERING NOTE / 07</div><h1 data-en="Distributed Deployment Patterns: From a Single Server to Enterprise Infrastructure" data-ru="Топологии развёртывания распределённых агентных систем: от одного сервера до корпоративной инфраструктуры">Distributed Deployment Patterns: From a Single Server to Enterprise Infrastructure</h1><p class="lead" data-en="Engineering note · Deployment topology" data-ru="Архитектурная статья · Топологии развёртывания">Engineering note · Deployment topology</p><p class="notice" data-en="Topologies are architectural options, not verified certified product configurations." data-ru="Топологии представлены как архитектурные варианты, а не подтверждённые сертифицированные конфигурации продукта.">Topologies are architectural options, not verified certified product configurations.</p><aside class="toc"><h2 data-en="Contents" data-ru="Содержание">Contents</h2><ol><li><a data-en="Infrastructure as an architectural constraint" data-ru="Инфраструктура как архитектурное ограничение" href="#section-1">Infrastructure as an architectural constraint</a></li><li><a data-en="Separating architecture from deployment topology" data-ru="Разделение архитектуры и топологии развёртывания" href="#section-2">Separating architecture from deployment topology</a></li><li><a data-en="Minimal deployment" data-ru="Минимальное развёртывание" href="#section-3">Minimal deployment</a></li><li><a data-en="Separating communication and compute infrastructure" data-ru="Разделение коммуникационной и вычислительной инфраструктуры" href="#section-4">Separating communication and compute infrastructure</a></li><li><a data-en="Distributed agent placement" data-ru="Распределённое размещение агентов" href="#section-5">Distributed agent placement</a></li><li><a data-en="Locality of application computation" data-ru="Локальность прикладных вычислений" href="#section-6">Locality of application computation</a></li><li><a data-en="Deployment in Kubernetes" data-ru="Развёртывание в Kubernetes" href="#section-7">Deployment in Kubernetes</a></li><li><a data-en="Deployment on integrated hardware and software systems" data-ru="Развёртывание на программно-аппаратных комплексах" href="#section-8">Deployment on integrated hardware and software systems</a></li><li><a data-en="Hybrid inference infrastructure" data-ru="Гибридная инфраструктура инференса" href="#section-9">Hybrid inference infrastructure</a></li><li><a data-en="Enterprise infrastructure segmentation" data-ru="Сегментация корпоративной инфраструктуры" href="#section-10">Enterprise infrastructure segmentation</a></li><li><a data-en="Independent scaling" data-ru="Независимое масштабирование" href="#section-11">Independent scaling</a></li><li><a data-en="Infrastructure evolution" data-ru="Эволюция инфраструктуры" href="#section-12">Infrastructure evolution</a></li><li><a data-en="Architectural trade-offs" data-ru="Архитектурные компромиссы" href="#section-13">Architectural trade-offs</a></li><li><a data-en="Conclusion" data-ru="Заключение" href="#section-14">Conclusion</a></li><li><a data-en="Architecture diagrams" data-ru="Архитектурные иллюстрации" href="#diagrams">Architecture diagrams</a></li><li><a data-en="VerseOne infrastructure evolution" data-ru="Эволюция инфраструктуры VerseOne" href="#evolution">VerseOne infrastructure evolution</a></li><li><a data-en="Topology comparison" data-ru="Сравнение топологий" href="#comparison">Topology comparison</a></li><li><a data-en="Practical example: integration with an existing data warehouse" data-ru="Практический пример: интеграция с существующим КХД" href="#example">Practical example: integration with an existing data warehouse</a></li><li><a data-en="Key thesis" data-ru="Ключевой тезис статьи" href="#thesis">Key thesis</a></li></ol></aside><section id="section-1"><h2 data-en="Infrastructure as an architectural constraint" data-ru="Инфраструктура как архитектурное ограничение">Infrastructure as an architectural constraint</h2><p data-en="Introducing AI into an enterprise raises the question of which infrastructure should host application components, language models and integration services." data-ru="При внедрении искусственного интеллекта в корпоративную среду возникает вопрос выбора инфраструктуры для размещения прикладных компонентов, языковых моделей и интеграционных сервисов.">Introducing AI into an enterprise raises the question of which infrastructure should host application components, language models and integration services.</p><p data-en="Enterprises differ substantially in available computing resources, security requirements, infrastructure maturity and existing technology stacks." data-ru="Предприятия существенно различаются по доступным вычислительным ресурсам, требованиям безопасности, зрелости инфраструктуры и существующему технологическому стеку.">Enterprises differ substantially in available computing resources, security requirements, infrastructure maturity and existing technology stacks.</p><p data-en="Some organizations use conventional virtual machines, others have Kubernetes clusters, and others operate specialized integrated hardware and software systems." data-ru="Одни организации используют традиционные виртуальные машины, другие располагают Kubernetes-кластерами, третьи эксплуатируют специализированные программно-аппаратные комплексы.">Some organizations use conventional virtual machines, others have Kubernetes clusters, and others operate specialized integrated hardware and software systems.</p><p data-en="Creating new infrastructure exclusively for AI is not always technically or economically justified." data-ru="При этом создание новой инфраструктуры исключительно для внедрения искусственного интеллекта не всегда является технически или экономически обоснованным решением.">Creating new infrastructure exclusively for AI is not always technically or economically justified.</p><p data-en="An agent platform should adapt to existing infrastructure wherever possible rather than dictate its mandatory configuration." data-ru="Архитектура агентной платформы должна по возможности адаптироваться к существующей инфраструктуре, а не определять её обязательную конфигурацию.">An agent platform should adapt to existing infrastructure wherever possible rather than dictate its mandatory configuration.</p></section><section id="section-2"><h2 data-en="Separating architecture from deployment topology" data-ru="Разделение архитектуры и топологии развёртывания">Separating architecture from deployment topology</h2><p data-en="VerseOne is based on the separation of three architectural domains:" data-ru="В основе VerseOne лежит разделение трёх архитектурных областей:">VerseOne is based on the separation of three architectural domains:</p><ul><li data-en="Communication infrastructure." data-ru="Коммуникационная инфраструктура.">Communication infrastructure.</li><li data-en="Application agents." data-ru="Прикладные агенты.">Application agents.</li><li data-en="Model inference infrastructure." data-ru="Инфраструктура модельного инференса.">Model inference infrastructure.</li></ul><p data-en="These domains have different requirements for computing resources, availability, security and scaling." data-ru="Эти области имеют различные требования к вычислительным ресурсам, доступности, безопасности и масштабированию.">These domains have different requirements for computing resources, availability, security and scaling.</p><p data-en="The communication core enables interactions between system participants." data-ru="Коммуникационное ядро обеспечивает взаимодействие участников системы.">The communication core enables interactions between system participants.</p><p data-en="Agents implement application functionality." data-ru="Агенты реализуют прикладную функциональность.">Agents implement application functionality.</p><p data-en="Inference infrastructure provides access to language models and the corresponding computing resources." data-ru="Инфраструктура инференса обеспечивает доступ к языковым моделям и соответствующим вычислительным ресурсам.">Inference infrastructure provides access to language models and the corresponding computing resources.</p><p data-en="Logical separation allows physical placement to be treated as an independent architectural decision." data-ru="Логическое разделение компонентов позволяет рассматривать их физическое размещение как самостоятельное архитектурное решение.">Logical separation allows physical placement to be treated as an independent architectural decision.</p><p data-en="Components can be colocated or distributed across different computing nodes and infrastructure environments." data-ru="Компоненты могут размещаться совместно или распределяться между различными вычислительными узлами и инфраструктурными средами.">Components can be colocated or distributed across different computing nodes and infrastructure environments.</p><p data-en="The fundamental interaction model remains unchanged." data-ru="При этом фундаментальная модель взаимодействия между участниками сохраняется.">The fundamental interaction model remains unchanged.</p></section><section id="section-3"><h2 data-en="Minimal deployment" data-ru="Минимальное развёртывание">Minimal deployment</h2><p data-en="At the initial stage, all local components can be hosted on a single computing node if sufficient resources are available." data-ru="На начальном этапе эксплуатации все локальные компоненты системы могут размещаться на одном вычислительном узле при наличии достаточных ресурсов.">At the initial stage, all local components can be hosted on a single computing node if sufficient resources are available.</p><p data-en="This topology can support development, demonstrations, experiments and small-scale production systems." data-ru="Такая топология может использоваться для разработки, демонстрации функциональности, проведения экспериментов и эксплуатации небольших систем.">This topology can support development, demonstrations, experiments and small-scale production systems.</p><p data-en="The communication core, standard agents, custom agents and local inference infrastructure can reside on one server." data-ru="На одном сервере могут размещаться коммуникационное ядро, стандартные агенты, пользовательские агенты и локальная инфраструктура инференса.">The communication core, standard agents, custom agents and local inference infrastructure can reside on one server.</p><p data-en="External inference services can substantially reduce local computing requirements." data-ru="При использовании внешних сервисов инференса требования к локальным вычислительным ресурсам могут быть существенно ниже.">External inference services can substantially reduce local computing requirements.</p><p data-en="The advantage of this topology is minimal infrastructure complexity." data-ru="Преимуществом такой топологии является минимальная инфраструктурная сложность.">The advantage of this topology is minimal infrastructure complexity.</p><p data-en="It does not require a distributed computing cluster." data-ru="Она не требует обязательного создания распределённого вычислительного кластера.">It does not require a distributed computing cluster.</p><p data-en="However, colocation creates resource contention and a shared failure domain." data-ru="Однако совместное размещение компонентов создаёт конкуренцию за вычислительные ресурсы и формирует общую область отказа.">However, colocation creates resource contention and a shared failure domain.</p><p data-en="Minimal deployment should therefore be regarded as a distinct architectural option for limited-scale operation." data-ru="Поэтому минимальное развёртывание следует рассматривать как самостоятельный вариант архитектуры для ограниченного масштаба эксплуатации.">Minimal deployment should therefore be regarded as a distinct architectural option for limited-scale operation.</p></section><section id="section-4"><h2 data-en="Separating communication and compute infrastructure" data-ru="Разделение коммуникационной и вычислительной инфраструктуры">Separating communication and compute infrastructure</h2><p data-en="As load grows, components with different resource consumption profiles may need to be separated." data-ru="По мере увеличения нагрузки возникает необходимость разделения компонентов с различными профилями потребления ресурсов.">As load grows, components with different resource consumption profiles may need to be separated.</p><p data-en="The communication core and integration agents can run on general-purpose servers." data-ru="Коммуникационное ядро и интеграционные агенты могут размещаться на серверах общего назначения.">The communication core and integration agents can run on general-purpose servers.</p><p data-en="Inference infrastructure can use dedicated computing nodes with GPUs or substantial RAM." data-ru="Инфраструктура инференса может использовать выделенные вычислительные узлы с GPU или значительным объёмом оперативной памяти.">Inference infrastructure can use dedicated computing nodes with GPUs or substantial RAM.</p><p data-en="This separation reduces competition between communication operations and resource-intensive computation." data-ru="Такое разделение позволяет уменьшить конкуренцию между коммуникационными операциями и ресурсоёмкими вычислениями.">This separation reduces competition between communication operations and resource-intensive computation.</p><p data-en="Inference operations should not directly determine the availability of communication infrastructure." data-ru="Операции инференса не должны непосредственно определять доступность коммуникационной инфраструктуры.">Inference operations should not directly determine the availability of communication infrastructure.</p><p data-en="Similarly, growth in message volume does not necessarily require proportional growth in model execution resources." data-ru="Аналогичным образом увеличение количества сообщений не обязательно требует пропорционального увеличения вычислительных ресурсов, предназначенных для выполнения моделей.">Similarly, growth in message volume does not necessarily require proportional growth in model execution resources.</p><p data-en="This creates the conditions for independent scaling of architectural domains." data-ru="Это создаёт предпосылки для независимого масштабирования архитектурных областей.">This creates the conditions for independent scaling of architectural domains.</p></section><section id="section-5"><h2 data-en="Distributed agent placement" data-ru="Распределённое размещение агентов">Distributed agent placement</h2><p data-en="VerseOne agents are independent software components." data-ru="Агенты VerseOne являются независимыми программными компонентами.">VerseOne agents are independent software components.</p><p data-en="Their placement can therefore be determined by application requirements." data-ru="Поэтому их размещение может определяться требованиями прикладной функциональности.">Their placement can therefore be determined by application requirements.</p><p data-en="For example, a SQL Gateway can reside in a network segment with access to the enterprise data warehouse." data-ru="Например, SQL Gateway может размещаться в сетевом сегменте, обеспечивающем доступ к корпоративному хранилищу данных.">For example, a SQL Gateway can reside in a network segment with access to the enterprise data warehouse.</p><p data-en="An ERP Gateway can operate within the infrastructure of the corresponding application system." data-ru="ERP Gateway может функционировать в инфраструктуре соответствующей прикладной системы.">An ERP Gateway can operate within the infrastructure of the corresponding application system.</p><p data-en="A document processing agent can use a separate computing server." data-ru="Агент обработки документов может использовать отдельный вычислительный сервер.">A document processing agent can use a separate computing server.</p><p data-en="An AI agent can run in a Kubernetes cluster and access dedicated inference infrastructure." data-ru="AI-агент может размещаться в Kubernetes-кластере и обращаться к выделенной инфраструктуре инференса.">An AI agent can run in a Kubernetes cluster and access dedicated inference infrastructure.</p><p data-en="This approach accommodates existing enterprise system boundaries and network security requirements." data-ru="Такой подход позволяет учитывать существующие границы корпоративных систем и требования сетевой безопасности.">This approach accommodates existing enterprise system boundaries and network security requirements.</p><p data-en="Agents do not need to share a physical or virtual runtime environment." data-ru="При этом агентам не требуется находиться в одной физической или виртуальной среде исполнения.">Agents do not need to share a physical or virtual runtime environment.</p><p data-en="The necessary conditions are availability of the relevant interfaces and compliance with established interaction policies." data-ru="Необходимыми условиями являются доступность соответствующих интерфейсов и соблюдение установленных политик взаимодействия.">The necessary conditions are availability of the relevant interfaces and compliance with established interaction policies.</p></section><section id="section-6"><h2 data-en="Locality of application computation" data-ru="Локальность прикладных вычислений">Locality of application computation</h2><p data-en="Agent placement can depend not only on computing resources but also on the location of the data being processed." data-ru="Размещение агентов может определяться не только доступностью вычислительных ресурсов, но и расположением обрабатываемых данных.">Agent placement can depend not only on computing resources but also on the location of the data being processed.</p><p data-en="Transferring large volumes of information between network segments and data centers can create substantial overhead." data-ru="Передача больших объёмов информации между сетевыми сегментами и центрами обработки данных может создавать существенные накладные расходы.">Transferring large volumes of information between network segments and data centers can create substantial overhead.</p><p data-en="In such circumstances, specialized agents should be placed closer to data sources." data-ru="В таких условиях целесообразно размещать специализированные агенты ближе к источникам данных.">In such circumstances, specialized agents should be placed closer to data sources.</p><p data-en="A SQL Gateway can initiate computation directly in the enterprise data warehouse." data-ru="SQL Gateway может инициировать вычисления непосредственно в корпоративном хранилище.">A SQL Gateway can initiate computation directly in the enterprise data warehouse.</p><p data-en="A file processing agent can reside near object storage." data-ru="Агент обработки файлов может размещаться рядом с объектным хранилищем.">A file processing agent can reside near object storage.</p><p data-en="An infrastructure agent can operate within the computing cluster it manages." data-ru="Инфраструктурный агент может функционировать внутри управляемого вычислительного кластера.">An infrastructure agent can operate within the computing cluster it manages.</p><p data-en="Requests, control information and necessary processing results can be transmitted through the communication infrastructure." data-ru="Через коммуникационную инфраструктуру при этом могут передаваться запросы, управляющая информация и необходимые результаты обработки.">Requests, control information and necessary processing results can be transmitted through the communication infrastructure.</p><p data-en="This applies a familiar distributed computing principle: move computation to data rather than data to computation wherever possible." data-ru="Это позволяет применять известный принцип распределённых вычислений: по возможности перемещать вычисления к данным, а не данные к вычислениям.">This applies a familiar distributed computing principle: move computation to data rather than data to computation wherever possible.</p><p data-en="However, its effectiveness depends on result sizes and the actual file transfer mechanism." data-ru="Однако эффективность такого подхода зависит от объёма возвращаемых результатов и фактической организации передачи файлов.">However, its effectiveness depends on result sizes and the actual file transfer mechanism.</p></section><section id="section-7"><h2 data-en="Deployment in Kubernetes" data-ru="Развёртывание в Kubernetes">Deployment in Kubernetes</h2><p data-en="Kubernetes can serve as an infrastructure environment for individual VerseOne components." data-ru="Kubernetes может использоваться как инфраструктурная среда для размещения отдельных компонентов VerseOne.">Kubernetes can serve as an infrastructure environment for individual VerseOne components.</p><p data-en="It provides mechanisms for managing containerized applications, allocating resources, recovering instances and automating deployment." data-ru="Он предоставляет механизмы управления контейнеризированными приложениями, распределения ресурсов, восстановления экземпляров и автоматизации развёртывания.">It provides mechanisms for managing containerized applications, allocating resources, recovering instances and automating deployment.</p><p data-en="Communication services and application agents can run in Kubernetes given appropriate container configurations." data-ru="Коммуникационные сервисы и прикладные агенты могут размещаться в Kubernetes при наличии соответствующих контейнерных конфигураций.">Communication services and application agents can run in Kubernetes given appropriate container configurations.</p><p data-en="Inference infrastructure can use dedicated node groups or operate outside the cluster." data-ru="Инфраструктура инференса может использовать выделенные группы вычислительных узлов либо функционировать за пределами кластера.">Inference infrastructure can use dedicated node groups or operate outside the cluster.</p><p data-en="Two levels of scheduling must be distinguished." data-ru="При этом необходимо различать два уровня планирования.">Two levels of scheduling must be distinguished.</p><p data-en="Kubernetes determines the placement of software components on computing nodes." data-ru="Kubernetes определяет размещение программных компонентов на вычислительных узлах.">Kubernetes determines the placement of software components on computing nodes.</p><p data-en="The inference scheduler determines the placement of individual requests based on model state and computing resources." data-ru="Планировщик инференса определяет размещение конкретных запросов с учётом состояния языковых моделей и вычислительных ресурсов.">The inference scheduler determines the placement of individual requests based on model state and computing resources.</p><p data-en="These mechanisms solve different problems and can complement each other." data-ru="Эти механизмы решают различные задачи и могут дополнять друг друга.">These mechanisms solve different problems and can complement each other.</p><p data-en="Kubernetes is not a mandatory architectural component of VerseOne. It is one possible way to organize execution infrastructure." data-ru="Kubernetes не является обязательным архитектурным компонентом VerseOne. Он представляет собой один из возможных способов организации инфраструктуры исполнения.">Kubernetes is not a mandatory architectural component of VerseOne. It is one possible way to organize execution infrastructure.</p></section><section id="section-8"><h2 data-en="Deployment on integrated hardware and software systems" data-ru="Развёртывание на программно-аппаратных комплексах">Deployment on integrated hardware and software systems</h2><p data-en="Enterprise computing resources may be provided as integrated hardware and software systems." data-ru="В корпоративной среде вычислительные ресурсы могут предоставляться в форме программно-аппаратных комплексов.">Enterprise computing resources may be provided as integrated hardware and software systems.</p><p data-en="Such systems may specialize in data storage, analytical computation, virtualization, containerization or AI execution." data-ru="Такие комплексы могут быть специализированы для хранения данных, аналитических вычислений, виртуализации, контейнеризации или выполнения искусственного интеллекта.">Such systems may specialize in data storage, analytical computation, virtualization, containerization or AI execution.</p><p data-en="VerseOne architecture allows these systems to be considered independent infrastructure domains." data-ru="Архитектура VerseOne позволяет рассматривать подобные комплексы как независимые инфраструктурные области.">VerseOne architecture allows these systems to be considered independent infrastructure domains.</p><p data-en="For example, an enterprise may use:" data-ru="Например, предприятие может использовать:">For example, an enterprise may use:</p><ul><li data-en="An integrated enterprise data warehouse appliance." data-ru="ПАК корпоративного хранилища данных.">An integrated enterprise data warehouse appliance.</li><li data-en="A virtualization or containerization appliance." data-ru="ПАК виртуализации или контейнеризации.">A virtualization or containerization appliance.</li><li data-en="A specialized GPU cluster." data-ru="Специализированный GPU-кластер.">A specialized GPU cluster.</li><li data-en="An object storage system." data-ru="Систему объектного хранения.">An object storage system.</li></ul><p data-en="The communication core and application agents can connect functional domains through supported interfaces." data-ru="Коммуникационное ядро и прикладные агенты могут обеспечивать взаимодействие между функциональными областями через поддерживаемые интерфейсы.">The communication core and application agents can connect functional domains through supported interfaces.</p><p data-en="Existing data platforms continue to perform specialized computation, while inference infrastructure executes language models." data-ru="При этом существующие платформы данных продолжают выполнять специализированные вычисления, а инфраструктура инференса обеспечивает выполнение языковых моделей.">Existing data platforms continue to perform specialized computation, while inference infrastructure executes language models.</p><p data-en="This approach does not require consolidation of all components on one appliance." data-ru="Такой подход не требует обязательной консолидации всех компонентов на одном программно-аппаратном комплексе.">This approach does not require consolidation of all components on one appliance.</p><p data-en="Actual deployment feasibility depends on hardware characteristics, supported software stacks and vendor requirements." data-ru="Конкретная возможность размещения определяется характеристиками оборудования, поддерживаемым программным стеком и требованиями производителя.">Actual deployment feasibility depends on hardware characteristics, supported software stacks and vendor requirements.</p></section><section id="section-9"><h2 data-en="Hybrid inference infrastructure" data-ru="Гибридная инфраструктура инференса">Hybrid inference infrastructure</h2><p data-en="An enterprise may use local language models and external inference services simultaneously." data-ru="Предприятие может одновременно использовать локальные языковые модели и внешние сервисы инференса.">An enterprise may use local language models and external inference services simultaneously.</p><p data-en="Local models may be used for tasks with heightened confidentiality or autonomy requirements." data-ru="Локальные модели могут применяться для задач, предъявляющих повышенные требования к конфиденциальности или автономности.">Local models may be used for tasks with heightened confidentiality or autonomy requirements.</p><p data-en="External models may be used for specific tasks requiring additional capabilities or computing resources." data-ru="Внешние модели могут использоваться для отдельных задач, требующих дополнительных функциональных возможностей или вычислительных ресурсов.">External models may be used for specific tasks requiring additional capabilities or computing resources.</p><p data-en="Separating inference into its own architectural domain decouples model provider selection from application agent placement." data-ru="Выделение инференса в самостоятельную архитектурную область позволяет отделить выбор поставщика модели от размещения прикладных агентов.">Separating inference into its own architectural domain decouples model provider selection from application agent placement.</p><p data-en="With appropriate routing implementation, agents can use a unified model access interface." data-ru="При соответствующей реализации маршрутизации агент может использовать унифицированный интерфейс доступа к моделям.">With appropriate routing implementation, agents can use a unified model access interface.</p><p data-en="Routing decisions must account for data transfer restrictions as well as performance and cost." data-ru="При этом выбор конкретного направления обработки должен учитывать не только производительность и стоимость, но и ограничения на передачу данных.">Routing decisions must account for data transfer restrictions as well as performance and cost.</p><p data-en="Hybrid architecture must not automatically imply that any corporate information can be transferred to an external provider." data-ru="Гибридная архитектура не должна автоматически означать возможность передачи любой корпоративной информации внешнему поставщику.">Hybrid architecture must not automatically imply that any corporate information can be transferred to an external provider.</p><p data-en="Model usage policies must be determined by security requirements and the nature of the data being processed." data-ru="Политики использования моделей должны определяться требованиями безопасности и характером обрабатываемых данных.">Model usage policies must be determined by security requirements and the nature of the data being processed.</p></section><section id="section-10"><h2 data-en="Enterprise infrastructure segmentation" data-ru="Сегментация корпоративной инфраструктуры">Enterprise infrastructure segmentation</h2><p data-en="Enterprise information infrastructure is typically divided into several network zones." data-ru="Корпоративная информационная инфраструктура обычно разделена на несколько сетевых зон.">Enterprise information infrastructure is typically divided into several network zones.</p><p data-en="Different zones may have independent access policies, security requirements and network communication restrictions." data-ru="Различные зоны могут иметь самостоятельные политики доступа, требования безопасности и ограничения сетевого взаимодействия.">Different zones may have independent access policies, security requirements and network communication restrictions.</p><p data-en="Distributed agent placement accommodates this segmentation." data-ru="Распределённое размещение агентов позволяет учитывать такую сегментацию.">Distributed agent placement accommodates this segmentation.</p><p data-en="An agent can reside in the zone containing the relevant information system and expose a limited interface to its functionality." data-ru="Агент может размещаться в зоне, где находится соответствующая информационная система, и предоставлять ограниченный интерфейс взаимодействия с её функциональностью.">An agent can reside in the zone containing the relevant information system and expose a limited interface to its functionality.</p><p data-en="The communication core should not automatically gain direct access to all enterprise resources." data-ru="При этом коммуникационное ядро не должно автоматически получать прямой доступ ко всем корпоративным ресурсам.">The communication core should not automatically gain direct access to all enterprise resources.</p><p data-en="For example, data warehouse access can be provided through a specialized SQL Gateway in the corresponding segment." data-ru="Например, доступ к хранилищу данных может осуществляться через специализированный SQL Gateway, размещённый в соответствующем сегменте.">For example, data warehouse access can be provided through a specialized SQL Gateway in the corresponding segment.</p><p data-en="However, the mere presence of a gateway does not guarantee isolation." data-ru="Однако само наличие шлюза не гарантирует изоляцию.">However, the mere presence of a gateway does not guarantee isolation.</p><p data-en="Network policies, authentication, authorization, credential management and control of transferred information must be designed separately." data-ru="Необходимо отдельно проектировать сетевые политики, аутентификацию, авторизацию, управление учётными данными и контроль передаваемой информации.">Network policies, authentication, authorization, credential management and control of transferred information must be designed separately.</p></section><section id="section-11"><h2 data-en="Independent scaling" data-ru="Независимое масштабирование">Independent scaling</h2><p data-en="Different components of an agent system may scale for different reasons." data-ru="Различные компоненты агентной системы могут масштабироваться по различным причинам.">Different components of an agent system may scale for different reasons.</p><p data-en="Communication infrastructure depends on participant count, message intensity and file transfer volume." data-ru="Коммуникационная инфраструктура зависит от количества участников, интенсивности обмена сообщениями и объёма передаваемых файлов.">Communication infrastructure depends on participant count, message intensity and file transfer volume.</p><p data-en="Application agents depend on the nature of their operations." data-ru="Прикладные агенты зависят от характера выполняемых операций.">Application agents depend on the nature of their operations.</p><p data-en="Inference infrastructure depends on request count, model sizes, context length and available computing resources." data-ru="Инфраструктура инференса зависит от количества запросов, размеров моделей, длины контекста и доступных вычислительных ресурсов.">Inference infrastructure depends on request count, model sizes, context length and available computing resources.</p><p data-en="Enterprise data platforms have their own scaling and workload management mechanisms." data-ru="Корпоративные платформы данных имеют собственные механизмы масштабирования и управления нагрузкой.">Enterprise data platforms have their own scaling and workload management mechanisms.</p><p data-en="Architectural separation allows each domain's development strategy to be determined independently." data-ru="Архитектурное разделение позволяет определять стратегию развития каждой области независимо.">Architectural separation allows each domain's development strategy to be determined independently.</p><p data-en="Horizontal scaling of a particular component requires appropriate state management, load distribution and instance coordination." data-ru="При этом горизонтальное масштабирование конкретного компонента требует соответствующей реализации управления состоянием, распределения нагрузки и координации экземпляров.">Horizontal scaling of a particular component requires appropriate state management, load distribution and instance coordination.</p><p data-en="Microservice architecture creates the conditions for independent scaling but does not provide it automatically." data-ru="Микросервисная архитектура создаёт предпосылки для независимого масштабирования, но не обеспечивает его автоматически.">Microservice architecture creates the conditions for independent scaling but does not provide it automatically.</p></section><section id="section-12"><h2 data-en="Infrastructure evolution" data-ru="Эволюция инфраструктуры">Infrastructure evolution</h2><p data-en="An important architectural property is the ability to evolve deployment topology gradually." data-ru="Важным свойством архитектуры является возможность постепенного развития топологии развёртывания.">An important architectural property is the ability to evolve deployment topology gradually.</p><p data-en="A system can begin operating on a single server." data-ru="Система может начинать эксплуатацию на одном сервере.">A system can begin operating on a single server.</p><p data-en="As load grows, individual components can move to dedicated computing nodes." data-ru="По мере роста нагрузки отдельные компоненты могут переноситься на выделенные вычислительные узлы.">As load grows, individual components can move to dedicated computing nodes.</p><p data-en="Specialized GPU servers, distributed agent groups, separate storage subsystems and additional infrastructure component instances can be introduced later." data-ru="В дальнейшем могут появляться специализированные GPU-серверы, распределённые группы агентов, отдельные подсистемы хранения и дополнительные экземпляры инфраструктурных компонентов.">Specialized GPU servers, distributed agent groups, separate storage subsystems and additional infrastructure component instances can be introduced later.</p><p data-en="Provided interface compatibility is maintained, changing physical placement should not require fundamental changes to application architecture." data-ru="При сохранении совместимости интерфейсов изменение физического размещения не должно требовать фундаментального изменения прикладной архитектуры.">Provided interface compatibility is maintained, changing physical placement should not require fundamental changes to application architecture.</p><p data-en="This aligns infrastructure development with actual enterprise needs." data-ru="Это позволяет согласовывать развитие инфраструктуры с реальными потребностями предприятия.">This aligns infrastructure development with actual enterprise needs.</p><p data-en="Instead of building excessive computing capacity in advance, infrastructure can evolve as justified requirements emerge." data-ru="Вместо предварительного создания избыточной вычислительной среды инфраструктура может развиваться по мере появления обоснованных требований.">Instead of building excessive computing capacity in advance, infrastructure can evolve as justified requirements emerge.</p></section><section id="section-13"><h2 data-en="Architectural trade-offs" data-ru="Архитектурные компромиссы">Architectural trade-offs</h2><p data-en="Distributed component placement increases infrastructure flexibility but also complicates operations." data-ru="Распределённое размещение компонентов увеличивает инфраструктурную гибкость, но одновременно усложняет эксплуатацию.">Distributed component placement increases infrastructure flexibility but also complicates operations.</p><p data-en="Additional requirements arise for network connectivity, monitoring, configuration management, security and distributed operation diagnostics." data-ru="Возникают дополнительные требования к сетевой связности, мониторингу, управлению конфигурациями, безопасности и диагностике распределённых операций.">Additional requirements arise for network connectivity, monitoring, configuration management, security and distributed operation diagnostics.</p><p data-en="Placing components in different data centers can increase latency and information transfer costs." data-ru="Размещение компонентов в различных центрах обработки данных может увеличивать задержки и стоимость передачи информации.">Placing components in different data centers can increase latency and information transfer costs.</p><p data-en="Using multiple infrastructure platforms can complicate operational automation." data-ru="Использование нескольких инфраструктурных платформ может усложнять автоматизацию эксплуатации.">Using multiple infrastructure platforms can complicate operational automation.</p><p data-en="Furthermore, distributing components across servers does not by itself provide fault tolerance." data-ru="Кроме того, распределение компонентов между серверами само по себе не обеспечивает отказоустойчивость.">Furthermore, distributing components across servers does not by itself provide fault tolerance.</p><p data-en="Topology selection should therefore be based on specific performance, availability, security and total cost of ownership requirements." data-ru="Поэтому выбор топологии должен основываться на конкретных требованиях к производительности, доступности, безопасности и совокупной стоимости владения.">Topology selection should therefore be based on specific performance, availability, security and total cost of ownership requirements.</p><p data-en="Maximum distribution is not an architectural goal in itself." data-ru="Максимальная степень распределённости не является самостоятельной архитектурной целью.">Maximum distribution is not an architectural goal in itself.</p></section><section id="section-14"><h2 data-en="Conclusion" data-ru="Заключение">Conclusion</h2><p data-en="VerseOne architecture separates the logical organization of an agent system from its physical placement." data-ru="Архитектура VerseOne отделяет логическую организацию агентной системы от её физического размещения.">VerseOne architecture separates the logical organization of an agent system from its physical placement.</p><p data-en="Communication infrastructure, application agents and model inference can reside in different computing environments according to their functional requirements." data-ru="Коммуникационная инфраструктура, прикладные агенты и модельный инференс могут размещаться в различных вычислительных средах в соответствии с их функциональными требованиями.">Communication infrastructure, application agents and model inference can reside in different computing environments according to their functional requirements.</p><p data-en="This allows existing enterprise resources to be used, specialized data platforms to be integrated and computing infrastructure to evolve gradually." data-ru="Это позволяет использовать существующие корпоративные ресурсы, интегрировать специализированные платформы данных и постепенно развивать вычислительную инфраструктуру.">This allows existing enterprise resources to be used, specialized data platforms to be integrated and computing infrastructure to evolve gradually.</p><p data-en="An agent system need not begin with the creation of a new infrastructure complex." data-ru="Агентная система не обязательно должна начинаться с создания нового инфраструктурного комплекса.">An agent system need not begin with the creation of a new infrastructure complex.</p><p data-en="It can become an additional architectural layer of the existing IT landscape." data-ru="Она может стать дополнительным архитектурным слоем существующего IT-ландшафта.">It can become an additional architectural layer of the existing IT landscape.</p><p data-en="Infrastructure should fit the system's tasks, rather than forcing the system to fit the constraints of a predetermined infrastructure." data-ru="Инфраструктура должна соответствовать задачам системы, а не система — ограничениям заранее выбранной инфраструктуры.">Infrastructure should fit the system's tasks, rather than forcing the system to fit the constraints of a predetermined infrastructure.</p></section><section id="diagrams"><h2 data-en="Architecture diagrams" data-ru="Архитектурные иллюстрации">Architecture diagrams</h2><h3 data-en="Single-Node Deployment" data-ru="Single-Node Deployment">Single-Node Deployment</h3><p data-en="Minimal topology for development, demonstrations and small installations. Simple deployment, minimal infrastructure requirements, shared failure domain and CPU and memory contention." data-ru="Минимальная топология для разработки, демонстрации и небольших инсталляций. Особенности: простота развёртывания, минимальные инфраструктурные требования, общая область отказа, конкуренция за CPU и память.">Minimal topology for development, demonstrations and small installations. Simple deployment, minimal infrastructure requirements, shared failure domain and CPU and memory contention.</p><div class="diagram"><pre class="mermaid">flowchart TD
+ U[Users] &lt;--&gt; C
+ subgraph N[Single Server]
+ C[VerseOne Core] &lt;--&gt; A[AI Agent]
+ C &lt;--&gt; G[Non-AI Agents]
+ A &lt;--&gt; I[Local Inference]
+ end</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+ U[Users] &lt;--&gt; C
+ subgraph N[Single Server]
+ C[VerseOne Core] &lt;--&gt; A[AI Agent]
+ C &lt;--&gt; G[Non-AI Agents]
+ A &lt;--&gt; I[Local Inference]
+ end</pre></details></div><h3 data-en="Separated Compute Deployment" data-ru="Separated Compute Deployment">Separated Compute Deployment</h3><p data-en="Resource-intensive inference is separated into an independent infrastructure domain. This topology is especially relevant for small enterprises requiring local AI but not yet a full compute cluster." data-ru="Выделение ресурсоёмкого инференса в самостоятельную инфраструктурную область. Такая топология особенно интересна для небольших предприятий, которым уже требуется локальный AI, но ещё не нужен полноценный вычислительный кластер.">Resource-intensive inference is separated into an independent infrastructure domain. This topology is especially relevant for small enterprises requiring local AI but not yet a full compute cluster.</p><div class="diagram"><pre class="mermaid">flowchart TD
+ U[Users] &lt;--&gt; C
+ subgraph N[General-purpose server]
+ C[Core] &lt;--&gt; A[AI Agent]
+ C &lt;--&gt; G[Integration Agents]
+ end
+ subgraph GPU[Dedicated compute server]
+ I[Inference]
+ end
+ A &lt;--&gt; I</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+ U[Users] &lt;--&gt; C
+ subgraph N[General-purpose server]
+ C[Core] &lt;--&gt; A[AI Agent]
+ C &lt;--&gt; G[Integration Agents]
+ end
+ subgraph GPU[Dedicated compute server]
+ I[Inference]
+ end
+ A &lt;--&gt; I</pre></details></div><h3 data-en="Kubernetes Deployment" data-ru="Kubernetes Deployment">Kubernetes Deployment</h3><p data-en="Conceptual topology separating general-purpose and GPU nodes." data-ru="Концептуальная топология с разделением вычислительных узлов общего назначения и GPU-узлов.">Conceptual topology separating general-purpose and GPU nodes.</p><div class="diagram"><pre class="mermaid">flowchart TD
+ subgraph K[Kubernetes Cluster]
+ subgraph N[General-purpose node pool]
+ C[Core] &lt;--&gt; A[AI Agents]
+ C &lt;--&gt; G[Non-AI Agents]
+ A &lt;--&gt; R[Inference Scheduler]
+ end
+ subgraph P[GPU node pool]
+ W1[GPU Worker 1]
+ W2[GPU Worker 2]
+ end
+ R --&gt; W1
+ R --&gt; W2
+ end</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+ subgraph K[Kubernetes Cluster]
+ subgraph N[General-purpose node pool]
+ C[Core] &lt;--&gt; A[AI Agents]
+ C &lt;--&gt; G[Non-AI Agents]
+ A &lt;--&gt; R[Inference Scheduler]
+ end
+ subgraph P[GPU node pool]
+ W1[GPU Worker 1]
+ W2[GPU Worker 2]
+ end
+ R --&gt; W1
+ R --&gt; W2
+ end</pre></details></div><h3 data-en="Enterprise Distributed Deployment" data-ru="Enterprise Distributed Deployment">Enterprise Distributed Deployment</h3><p data-en="Agents reside in the relevant enterprise infrastructure zones. Core connects them at the communication level. AI inference is shown separately in the next diagram. VerseOne does not require all enterprise systems to migrate to its own infrastructure." data-ru="Агенты размещаются в соответствующих инфраструктурных зонах предприятия. Core объединяет их на коммуникационном уровне. Инфраструктура инференса для AI-агентов показана отдельно на следующей схеме. Принципиальная особенность этой архитектуры заключается в том, что VerseOne не требует переноса всех корпоративных систем в собственную инфраструктуру.">Agents reside in the relevant enterprise infrastructure zones. Core connects them at the communication level. AI inference is shown separately in the next diagram. VerseOne does not require all enterprise systems to migrate to its own infrastructure.</p><div class="diagram"><pre class="mermaid">flowchart TD
+ U[Users] &lt;--&gt; C[Core]
+ C &lt;--&gt; A[AI and Workflow Agents]
+ subgraph D[Data Zone]
+ G[SQL Gateway] &lt;--&gt; DW[MPP / Lakehouse]
+ end
+ subgraph E[Application Zone]
+ H[ERP Gateway] &lt;--&gt; ERP[ERP / CRM]
+ end
+ subgraph O[Operations Zone]
+ M[Monitoring Agent] &lt;--&gt; IT[IT Infrastructure]
+ end
+ C &lt;--&gt; G
+ C &lt;--&gt; H
+ C &lt;--&gt; M</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+ U[Users] &lt;--&gt; C[Core]
+ C &lt;--&gt; A[AI and Workflow Agents]
+ subgraph D[Data Zone]
+ G[SQL Gateway] &lt;--&gt; DW[MPP / Lakehouse]
+ end
+ subgraph E[Application Zone]
+ H[ERP Gateway] &lt;--&gt; ERP[ERP / CRM]
+ end
+ subgraph O[Operations Zone]
+ M[Monitoring Agent] &lt;--&gt; IT[IT Infrastructure]
+ end
+ C &lt;--&gt; G
+ C &lt;--&gt; H
+ C &lt;--&gt; M</pre></details></div><h3 data-en="Hybrid Inference Deployment" data-ru="Hybrid Inference Deployment">Hybrid Inference Deployment</h3><p data-en="Local and external models can coexist. Confidential information processing policies must determine permissible routing destinations." data-ru="В такой архитектуре локальные и внешние модели могут сосуществовать. При этом политики обработки конфиденциальной информации должны определять допустимые направления маршрутизации.">Local and external models can coexist. Confidential information processing policies must determine permissible routing destinations.</p><div class="diagram"><pre class="mermaid">flowchart TD
+ U[Enterprise Users] &lt;--&gt; C[VerseOne Core]
+ C &lt;--&gt; A[AI Agents]
+ C &lt;--&gt; G[SQL Gateway]
+ G &lt;--&gt; D[Enterprise Data Platform]
+ A --&gt; R[Inference Router]
+ R --&gt; P[Model Access Policies]
+ P --&gt; L[Local Inference Cluster]
+ P --&gt; E[External Model Providers]
+ L --&gt; GPU[Dedicated GPU Nodes]
+ L --&gt; CPU[CPU Inference Nodes]</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+ U[Enterprise Users] &lt;--&gt; C[VerseOne Core]
+ C &lt;--&gt; A[AI Agents]
+ C &lt;--&gt; G[SQL Gateway]
+ G &lt;--&gt; D[Enterprise Data Platform]
+ A --&gt; R[Inference Router]
+ R --&gt; P[Model Access Policies]
+ P --&gt; L[Local Inference Cluster]
+ P --&gt; E[External Model Providers]
+ L --&gt; GPU[Dedicated GPU Nodes]
+ L --&gt; CPU[CPU Inference Nodes]</pre></details></div><div style="overflow-x:auto"><table><tr><th data-en="Kubernetes Scheduler" data-ru="Kubernetes Scheduler">Kubernetes Scheduler</th><th data-en="VerseOne Inference Scheduler" data-ru="VerseOne Inference Scheduler">VerseOne Inference Scheduler</th></tr><tr><td data-en="Pod placement" data-ru="Размещение Pod">Pod placement</td><td data-en="Inference request routing" data-ru="Маршрутизация запросов инференса">Inference request routing</td></tr><tr><td data-en="CPU, RAM, GPU" data-ru="CPU, RAM, GPU">CPU, RAM, GPU</td><td data-en="Model and queue state" data-ru="Состояние моделей и очередей">Model and queue state</td></tr><tr><td data-en="Infrastructure constraints" data-ru="Инфраструктурные ограничения">Infrastructure constraints</td><td data-en="Model switching cost" data-ru="Стоимость переключения моделей">Model switching cost</td></tr><tr><td data-en="Application placement management" data-ru="Управление размещением приложений">Application placement management</td><td data-en="Inference execution management" data-ru="Управление выполнением инференса">Inference execution management</td></tr></table></div></section><section id="evolution"><h2 data-en="VerseOne infrastructure evolution" data-ru="Эволюция инфраструктуры VerseOne">VerseOne infrastructure evolution</h2><h3 data-en="Single Server" data-ru="Single Server">Single Server</h3><p data-en="Core, agents and inference on one node. Development and demonstration" data-ru="Core, агенты и инференс на одном узле. Разработка и демонстрация">Core, agents and inference on one node. Development and demonstration</p><h3 data-en="Separated Compute" data-ru="Separated Compute">Separated Compute</h3><p data-en="Inference on a separate server. Small enterprise installation" data-ru="Выделение инференса на отдельный сервер. Небольшая корпоративная инсталляция">Inference on a separate server. Small enterprise installation</p><h3 data-en="Distributed Agents" data-ru="Distributed Agents">Distributed Agents</h3><p data-en="Agents near enterprise systems. IT landscape integration" data-ru="Размещение агентов рядом с корпоративными системами. Интеграция IT-ландшафта">Agents near enterprise systems. IT landscape integration</p><h3 data-en="Cluster Deployment" data-ru="Cluster Deployment">Cluster Deployment</h3><p data-en="Kubernetes and specialized compute nodes. Growing load" data-ru="Использование Kubernetes и специализированных вычислительных узлов. Рост нагрузки">Kubernetes and specialized compute nodes. Growing load</p><h3 data-en="Enterprise Hybrid Infrastructure" data-ru="Enterprise Hybrid Infrastructure">Enterprise Hybrid Infrastructure</h3><p data-en="Multiple infrastructure zones, local and external models. Enterprise scale" data-ru="Несколько инфраструктурных зон, локальные и внешние модели. Корпоративный масштаб">Multiple infrastructure zones, local and external models. Enterprise scale</p><p data-en="These are not mandatory stages but possible ways to adapt infrastructure to growing requirements." data-ru="Это не обязательные этапы развития, а возможные варианты адаптации инфраструктуры к растущим требованиям.">These are not mandatory stages but possible ways to adapt infrastructure to growing requirements.</p></section><section id="comparison"><h2 data-en="Topology comparison" data-ru="Сравнение топологий">Topology comparison</h2><div style="overflow-x:auto"><table><tr><th data-en="Characteristic" data-ru="Характеристика">Characteristic</th><th data-en="Single Server" data-ru="Single Server">Single Server</th><th data-en="Separated Compute" data-ru="Separated Compute">Separated Compute</th><th data-en="Kubernetes" data-ru="Kubernetes">Kubernetes</th><th data-en="Enterprise Distributed" data-ru="Enterprise Distributed">Enterprise Distributed</th></tr><tr><td data-en="Ease of operation" data-ru="Простота эксплуатации">Ease of operation</td><td data-en="High" data-ru="Высокая">High</td><td data-en="High" data-ru="Высокая">High</td><td data-en="Medium" data-ru="Средняя">Medium</td><td data-en="Lower" data-ru="Ниже">Lower</td></tr><tr><td data-en="Resource isolation" data-ru="Изоляция ресурсов">Resource isolation</td><td data-en="Low" data-ru="Низкая">Low</td><td data-en="Medium" data-ru="Средняя">Medium</td><td data-en="Configurable" data-ru="Настраиваемая">Configurable</td><td data-en="Configurable" data-ru="Настраиваемая">Configurable</td></tr><tr><td data-en="Placement flexibility" data-ru="Гибкость размещения">Placement flexibility</td><td data-en="Low" data-ru="Низкая">Low</td><td data-en="Medium" data-ru="Средняя">Medium</td><td data-en="High" data-ru="Высокая">High</td><td data-en="High" data-ru="Высокая">High</td></tr><tr><td data-en="Scaling potential" data-ru="Потенциал масштабирования">Scaling potential</td><td data-en="Limited" data-ru="Ограниченный">Limited</td><td data-en="Medium" data-ru="Средний">Medium</td><td data-en="High" data-ru="Высокий">High</td><td data-en="High" data-ru="Высокий">High</td></tr><tr><td data-en="Network complexity" data-ru="Сложность сетевой архитектуры">Network complexity</td><td data-en="Low" data-ru="Низкая">Low</td><td data-en="Low" data-ru="Низкая">Low</td><td data-en="Medium" data-ru="Средняя">Medium</td><td data-en="High" data-ru="Высокая">High</td></tr><tr><td data-en="Initial infrastructure cost" data-ru="Начальные затраты на инфраструктуру">Initial infrastructure cost</td><td data-en="Low" data-ru="Низкие">Low</td><td data-en="Medium" data-ru="Средние">Medium</td><td data-en="Depends on cluster availability" data-ru="Зависит от наличия кластера">Depends on cluster availability</td><td data-en="Depends on existing IT landscape" data-ru="Зависит от существующего IT-ландшафта">Depends on existing IT landscape</td></tr><tr><td data-en="Primary use" data-ru="Основное применение">Primary use</td><td data-en="PoC" data-ru="PoC">PoC</td><td data-en="Small systems" data-ru="Небольшие системы">Small systems</td><td data-en="Scalable applications" data-ru="Масштабируемые приложения">Scalable applications</td><td data-en="Enterprise integration" data-ru="Корпоративная интеграция">Enterprise integration</td></tr></table></div><p data-en="Assessments are qualitative and depend on implementation and enterprise requirements." data-ru="Оценки качественные и зависят от конкретной реализации и требований предприятия.">Assessments are qualitative and depend on implementation and enterprise requirements.</p></section><section id="example"><h2 data-en="Practical example: integration with an existing data warehouse" data-ru="Практический пример: интеграция с существующим КХД">Practical example: integration with an existing data warehouse</h2><p data-en="Assume the enterprise already has the following infrastructure:" data-ru="Предположим, предприятие уже располагает следующей инфраструктурой:">Assume the enterprise already has the following infrastructure:</p><ul><li data-en="Greenplum MPP warehouse." data-ru="MPP-хранилищем на базе Greenplum.">Greenplum MPP warehouse.</li><li data-en="Trino, Iceberg and S3 lakehouse." data-ru="Lakehouse на базе Trino, Iceberg и S3.">Trino, Iceberg and S3 lakehouse.</li><li data-en="Virtualization cluster." data-ru="Кластером виртуализации.">Virtualization cluster.</li><li data-en="Kubernetes cluster." data-ru="Kubernetes-кластером.">Kubernetes cluster.</li><li data-en="Several dedicated GPU servers." data-ru="Несколькими выделенными GPU-серверами.">Several dedicated GPU servers.</li></ul><p data-en="Instead of building separate AI infrastructure from scratch, consider the following architecture:" data-ru="Вместо создания отдельной AI-инфраструктуры с нуля можно рассмотреть следующую архитектуру:">Instead of building separate AI infrastructure from scratch, consider the following architecture:</p><div class="diagram"><pre class="mermaid">flowchart TD
+ U[Enterprise Users]
+ subgraph K8S[Kubernetes Cluster]
+ C[VerseOne Core]
+ A[AI Analyst]
+ end
+ subgraph DATA[Existing Data Infrastructure]
+ G1[Greenplum Gateway] &lt;--&gt; GP[Greenplum MPP]
+ G2[Trino Gateway] &lt;--&gt; T[Trino]
+ T --&gt; I[Iceberg Tables]
+ I --&gt; S[S3 Object Storage]
+ end
+ subgraph COMPUTE[Existing GPU Infrastructure]
+ R[Inference Scheduler] --&gt; W1[GPU Server 1]
+ R --&gt; W2[GPU Server 2]
+ end
+ U &lt;--&gt; C
+ C &lt;--&gt; A
+ C &lt;--&gt; G1
+ C &lt;--&gt; G2
+ A &lt;--&gt; R</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+ U[Enterprise Users]
+ subgraph K8S[Kubernetes Cluster]
+ C[VerseOne Core]
+ A[AI Analyst]
+ end
+ subgraph DATA[Existing Data Infrastructure]
+ G1[Greenplum Gateway] &lt;--&gt; GP[Greenplum MPP]
+ G2[Trino Gateway] &lt;--&gt; T[Trino]
+ T --&gt; I[Iceberg Tables]
+ I --&gt; S[S3 Object Storage]
+ end
+ subgraph COMPUTE[Existing GPU Infrastructure]
+ R[Inference Scheduler] --&gt; W1[GPU Server 1]
+ R --&gt; W2[GPU Server 2]
+ end
+ U &lt;--&gt; C
+ C &lt;--&gt; A
+ C &lt;--&gt; G1
+ C &lt;--&gt; G2
+ A &lt;--&gt; R</pre></details></div><p data-en="In this scenario VerseOne becomes an additional integration layer over existing computing resources." data-ru="В данном сценарии VerseOne становится дополнительным интеграционным слоем над существующими вычислительными ресурсами.">In this scenario VerseOne becomes an additional integration layer over existing computing resources.</p><p data-en="Greenplum continues MPP computation, Trino provides distributed SQL processing, S3 stores data, and GPU servers execute inference." data-ru="Greenplum продолжает выполнять MPP-вычисления, Trino обеспечивает распределённую обработку SQL, S3 используется для хранения данных, GPU-серверы выполняют инференс.">Greenplum continues MPP computation, Trino provides distributed SQL processing, S3 stores data, and GPU servers execute inference.</p><p data-en="There is no need to replace these components with specialized AI equivalents." data-ru="Нет необходимости заменять эти компоненты специализированными AI-аналогами.">There is no need to replace these components with specialized AI equivalents.</p></section><section id="thesis"><h2 data-en="Key thesis" data-ru="Ключевой тезис статьи">Key thesis</h2><h3 data-en="Deploy where it makes sense. Connect through a common architecture." data-ru="Deploy where it makes sense. Connect through a common architecture.">Deploy where it makes sense. Connect through a common architecture.</h3><p data-en="Place components where technically and economically justified. Connect them through a common interaction architecture." data-ru="Размещайте компоненты там, где это технически и экономически обосновано. Объединяйте их общей архитектурой взаимодействия.">Place components where technically and economically justified. Connect them through a common interaction architecture.</p></section><nav class="article-nav"><a data-en="← 06 / Asynchronous communication" data-ru="← 06 / Асинхронные коммуникации" href="async.html">← 06 / Asynchronous communication</a><a data-en="All notes" data-ru="Все статьи" href="../index.html#engineering">All notes</a><a data-en="08 / Failure isolation →" data-ru="08 / Отказоустойчивость →" href="resilience.html">08 / Failure isolation →</a></nav></main><script>function lang(l){document.documentElement.lang=l;document.title=(l==='ru'?'Топологии развёртывания распределённых агентных систем: от одного сервера до корпоративной инфраструктуры':'Distributed Deployment Patterns: From a Single Server to Enterprise Infrastructure')+' | VerseOne';document.querySelectorAll('[data-en][data-ru]').forEach(x=>x.textContent=x.dataset[l]);document.querySelectorAll('[data-lang]').forEach(x=>{x.classList.toggle('active',x.dataset.lang===l);x.setAttribute('aria-pressed',x.dataset.lang===l)});try{localStorage.setItem('verseone-language',l)}catch(e){}}document.querySelectorAll('[data-lang]').forEach(x=>x.onclick=()=>lang(x.dataset.lang));let l='en';try{l=localStorage.getItem('verseone-language')||'en'}catch(e){}lang(l==='ru'?'ru':'en');</script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"dark",securityLevel:"strict"});</script></body></html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Agents as Independent Services | VerseOne</title><style>
+:root {
+  --bg:#080e19;
+  --surface:#101a2a;
+  --blue:#829eff;
+  --text:#e8efff;
+  --muted:#99a9c0;
+  --line:#293850;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+}
+
+a {color:inherit;text-decoration:none}
+
+.container {
+  max-width:1080px;
+  margin:auto;
+  padding:0 25px;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(8,14,25,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+
+nav {
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:850;
+  letter-spacing:-1.5px;
+}
+
+.logo span {color:var(--blue)}
+
+.links {
+  display:flex;
+  gap:17px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.links a:hover {color:white}
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.lang-switch {
+  display:flex;
+  gap:3px;
+  padding:3px;
+  background:#111d30;
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+
+.lang-switch button {
+  border:0;
+  background:transparent;
+  color:#8291aa;
+  padding:5px 8px;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.lang-switch button.active {
+  background:#334b80;
+  color:white;
+}
+
+.button {
+  display:inline-block;
+  padding:10px 16px;
+  background:#718cf0;
+  border-radius:5px;
+  color:white;
+  font-size:11px;
+  font-weight:750;
+}
+
+.hero {
+  padding:100px 0 75px;
+  background:radial-gradient(
+    ellipse at 80% 0%,
+    #263c7650,
+    transparent 55%
+  );
+}
+
+.eyebrow {
+  color:#91aaff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(43px,7vw,76px);
+  letter-spacing:-4px;
+  line-height:1.04;
+  margin:23px 0;
+  max-width:850px;
+}
+
+.gradient {
+  background:linear-gradient(100deg,#8eacff,#b7a1ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.lead {
+  color:#a8b5ca;
+  font-size:16px;
+  max-width:680px;
+  line-height:1.9;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:26px;
+}
+
+.secondary {
+  border:1px solid #34415a;
+  border-radius:5px;
+  padding:9px 15px;
+  font-size:11px;
+}
+
+.section {
+  padding:75px 0;
+  border-top:1px solid #253147;
+}
+
+h2 {
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.2;
+  letter-spacing:-1.8px;
+  margin:12px 0;
+}
+
+.description {
+  font-size:13px;
+  color:var(--muted);
+  max-width:700px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.grid3 {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.card {
+  padding:22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:#748de2;
+  transform:translateY(-2px);
+}
+
+h3 {
+  font-size:14px;
+  margin:10px 0 5px;
+}
+
+.card p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.85;
+}
+
+.num {
+  font:11px ui-monospace,monospace;
+  color:var(--blue);
+}
+
+.diagram {
+  margin-top:30px;
+  padding:24px;
+  background:#0c1524;
+  border:1px solid #354765;
+  border-radius:9px;
+}
+
+.node {
+  background:#14233a;
+  border:1px solid #50678c;
+  border-radius:5px;
+  padding:14px;
+  text-align:center;
+  font:700 11px ui-monospace,monospace;
+  color:#d8e4ff;
+}
+
+.node small {
+  display:block;
+  color:#8194b6;
+  font:10px Arial,sans-serif;
+  margin-top:3px;
+}
+
+.connector {
+  height:23px;
+  width:1px;
+  background:#829eff;
+  margin:auto;
+}
+
+.branch {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.branch3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.label {
+  font:9px ui-monospace,monospace;
+  color:#8198c4;
+  letter-spacing:1px;
+}
+
+.pill {
+  display:inline-block;
+  border:1px solid #425779;
+  border-radius:4px;
+  padding:4px 8px;
+  color:#adc3ed;
+  font-size:9px;
+  margin-top:10px;
+}
+
+.terminal {
+  background:#070d17;
+  border:1px solid #293750;
+  border-radius:7px;
+  padding:20px;
+  margin-top:22px;
+  overflow-x:auto;
+  color:#a8c0ed;
+  font:11px/2 ui-monospace,monospace;
+  white-space:pre;
+}
+
+.cta {
+  padding:55px 20px;
+  text-align:center;
+  background:radial-gradient(
+    ellipse at 50% 0%,
+    #394d8a50,
+    transparent 70%
+  ),#111c2e;
+  border:1px solid #34425d;
+  border-radius:9px;
+}
+
+footer {
+  border-top:1px solid #29364c;
+  padding:30px 0;
+  color:#8e9db4;
+  font-size:11px;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:800px) {
+  .links {display:none}
+}
+
+@media(max-width:700px) {
+  .grid,.grid3 {grid-template-columns:1fr}
+  h1 {letter-spacing:-2px}
+  .hero {padding:75px 0 55px}
+  .section {padding:55px 0}
+  .branch,.branch3 {grid-template-columns:1fr}
+  .container {padding:0 18px}
+}
+
+/* Illustration layout */
+.visual-intro {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:30px;}
+.visual-copy {min-width:0;}
+.visual-art {margin:0;min-width:0;}
+.visual-art img {display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
+.visual-art figcaption {font-size:10px;color:var(--muted);margin-top:8px;}
+.hero .visual-intro {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;}
+.hero .visual-intro h1 {font-size:clamp(36px,4.7vw,60px);letter-spacing:-2.5px;}
+.hero .visual-art img {box-shadow:0 16px 60px #0005;}
+section[id] {scroll-margin-top:80px;}
+@media(max-width:800px){.visual-intro,.hero .visual-intro {grid-template-columns:1fr;gap:22px;}.hero .visual-intro h1 {font-size:clamp(38px,8vw,60px);}}
+@media(max-width:380px){.nav-right {gap:6px;} nav {gap:8px;} .nav-right .button {padding:8px;}}
+
+ .notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}.notes-grid a{display:block}.notes-grid h3{font-size:17px}.notes-grid p{font-size:13px}.notes-grid .num{display:block;margin-bottom:8px}.article{max-width:820px;margin:auto;padding:70px 20px}.article h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px}.article h2{font-size:24px;letter-spacing:-.4px;margin-top:36px}.article p{font-size:16px;line-height:1.85;color:#b8c5d9}.article pre{overflow:auto;background:#0c1524;padding:20px;border:1px solid #354765;border-radius:8px}.article nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.article .notice{border-left:3px solid #829eff;padding-left:15px;font-size:13px}.article input{width:100%;padding:8px;background:#14233a;color:white;border:1px solid #50678c;border-radius:5px}.article label{display:block;margin:12px 0}.article output{font-size:24px;color:#b7a1ff}@media(max-width:700px){.notes-grid{grid-template-columns:1fr}}
+.article p{margin:14px 0}.article ul,.article ol{padding-left:24px;margin:12px 0;color:#b8c5d9;line-height:1.85}.article li{margin:5px 0}.article .toc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 24px;margin:30px 0}.article .toc h2{margin:0 0 10px;font-size:19px}.article a{color:var(--blue)}.article a:hover{text-decoration:underline}.article .diagram{margin:20px 0}.article .diagram h3{font-size:18px}.article .mermaid{margin:18px 0;text-align:center}.article .mermaid svg{max-width:100%;height:auto}.article summary{cursor:pointer;color:var(--blue);margin:12px 0}.article .article-nav{border-top:1px solid var(--line);margin-top:36px;padding-top:18px}.article section{scroll-margin-top:90px}.article .notice{margin:24px 0}.article h1{line-height:1.15}.article .lead{font-size:14px}</style></head><body><header><nav class="container"><a class="logo" href="../index.html">verse<span>one</span></a><div class="lang-switch"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div></nav></header><main class="article"><div class="eyebrow">ENGINEERING NOTE / 02</div><h1 data-en="Agents as Independent Services: Beyond Agent Frameworks" data-ru="Агенты как независимые сервисы: за пределами агентных фреймворков">Agents as Independent Services: Beyond Agent Frameworks</h1><p class="lead" data-en="Engineering note · Microservices and loose coupling" data-ru="Архитектурная статья · Микросервисы и слабая связанность">Engineering note · Microservices and loose coupling</p><p class="notice" data-en="SQL Gateway is an architectural example, not a confirmed implementation." data-ru="SQL Gateway рассматривается как архитектурный пример, а не как подтверждённая готовая реализация.">SQL Gateway is an architectural example, not a confirmed implementation.</p><aside class="toc"><h2 data-en="Contents" data-ru="Содержание">Contents</h2><ol><li><a data-en="What is an agent?" data-ru="Что такое агент?" href="#section-1">What is an agent?</a></li><li><a data-en="Independence from the execution environment" data-ru="Независимость от среды исполнения" href="#section-2">Independence from the execution environment</a></li><li><a data-en="Standard and custom agents" data-ru="Стандартные и пользовательские агенты" href="#section-3">Standard and custom agents</a></li><li><a data-en="An agent without artificial intelligence" data-ru="Агент без искусственного интеллекта" href="#section-4">An agent without artificial intelligence</a></li><li><a data-en="Integration rather than replacement" data-ru="Интеграция вместо замещения" href="#section-5">Integration rather than replacement</a></li><li><a data-en="Deployment independence" data-ru="Независимость размещения" href="#section-6">Deployment independence</a></li><li><a data-en="Lifecycle independence" data-ru="Независимость жизненного цикла" href="#section-7">Lifecycle independence</a></li><li><a data-en="Architectural trade-offs" data-ru="Архитектурные компромиссы" href="#section-8">Architectural trade-offs</a></li><li><a data-en="Conclusion" data-ru="Заключение" href="#section-9">Conclusion</a></li><li><a data-en="Architecture diagrams" data-ru="Архитектурные иллюстрации" href="#diagrams">Architecture diagrams</a></li></ol></aside><section id="section-1"><h2 data-en="What is an agent?" data-ru="Что такое агент?">What is an agent?</h2><p data-en="In the context of artificial intelligence, an agent usually means a software component that uses a language model to make decisions, plan actions and interact with external tools." data-ru="В контексте искусственного интеллекта под агентом обычно понимается программный компонент, использующий языковую модель для принятия решений, планирования действий и взаимодействия с внешними инструментами.">In the context of artificial intelligence, an agent usually means a software component that uses a language model to make decisions, plan actions and interact with external tools.</p><p data-en="However, from a systems architecture perspective, this definition unnecessarily restricts the concept of an agent." data-ru="Однако с точки зрения системной архитектуры такое определение избыточно ограничивает понятие агента.">However, from a systems architecture perspective, this definition unnecessarily restricts the concept of an agent.</p><p data-en="To organize interaction between information system components, it does not matter how each makes decisions: whether it uses a language model, executes a predefined algorithm or delegates request processing to an external system." data-ru="Для организации взаимодействия между компонентами информационной системы не принципиально, каким образом каждый из них принимает решения: использует языковую модель, выполняет заранее определённый алгоритм или делегирует обработку запроса внешней системе.">To organize interaction between information system components, it does not matter how each makes decisions: whether it uses a language model, executes a predefined algorithm or delegates request processing to an external system.</p><p data-en="In VerseOne architecture, an agent is primarily an independent participant in the communication environment." data-ru="В архитектуре VerseOne агент рассматривается прежде всего как независимый участник коммуникационной среды.">In VerseOne architecture, an agent is primarily an independent participant in the communication environment.</p></section><section id="section-2"><h2 data-en="Independence from the execution environment" data-ru="Независимость от среды исполнения">Independence from the execution environment</h2><p data-en="Agent frameworks provide developers with tools for implementing application logic, managing context, invoking models and interacting with external services." data-ru="Агентные фреймворки предоставляют разработчикам инструменты для реализации прикладной логики, управления контекстом, вызова моделей и взаимодействия с внешними сервисами.">Agent frameworks provide developers with tools for implementing application logic, managing context, invoking models and interacting with external services.</p><p data-en="VerseOne addresses a different problem." data-ru="VerseOne решает другую задачу.">VerseOne addresses a different problem.</p><p data-en="The platform does not define the internal architecture of an agent or impose a mandatory execution environment." data-ru="Платформа не определяет внутреннюю архитектуру агента и не предоставляет обязательную среду его исполнения.">The platform does not define the internal architecture of an agent or impose a mandatory execution environment.</p><p data-en="An agent can be implemented:" data-ru="Агент может быть реализован:">An agent can be implemented:</p><ul><li data-en="In any programming language." data-ru="На любом языке программирования.">In any programming language.</li><li data-en="Using any agent framework." data-ru="С использованием любого агентного фреймворка.">Using any agent framework.</li><li data-en="As a standalone microservice." data-ru="В виде самостоятельного микросервиса.">As a standalone microservice.</li><li data-en="As an adapter to an existing information system." data-ru="В виде адаптера к существующей информационной системе.">As an adapter to an existing information system.</li><li data-en="As a specialized computing service." data-ru="В виде специализированного вычислительного сервиса.">As a specialized computing service.</li><li data-en="Without using artificial intelligence." data-ru="Без использования искусственного интеллекта.">Without using artificial intelligence.</li></ul><p data-en="The only architectural condition for participation in the communication environment is implementing the appropriate interaction protocol with VerseOne Core." data-ru="Единственным архитектурным условием участия в коммуникационной среде является реализация соответствующего протокола взаимодействия с VerseOne Core.">The only architectural condition for participation in the communication environment is implementing the appropriate interaction protocol with VerseOne Core.</p><p data-en="Thus, the choice of agent implementation technology becomes a local architectural decision rather than a constraint on the entire system." data-ru="Таким образом, выбор технологии реализации агента становится локальным архитектурным решением, а не ограничением всей системы.">Thus, the choice of agent implementation technology becomes a local architectural decision rather than a constraint on the entire system.</p></section><section id="section-3"><h2 data-en="Standard and custom agents" data-ru="Стандартные и пользовательские агенты">Standard and custom agents</h2><p data-en="VerseOne envisages a set of standard agents providing common functionality." data-ru="VerseOne предусматривает наличие набора стандартных агентов, предоставляющих типовую функциональность.">VerseOne envisages a set of standard agents providing common functionality.</p><p data-en="However, standard agents are not embedded components of the communication core." data-ru="Однако стандартные агенты не являются встроенными компонентами коммуникационного ядра.">However, standard agents are not embedded components of the communication core.</p><p data-en="From an architectural perspective, there is no fundamental difference between a standard agent and one developed by a third party. Both are external software components and interact with the platform through the same API." data-ru="С архитектурной точки зрения между стандартным агентом и агентом, разработанным сторонней организацией, нет принципиальной разницы. Оба являются внешними программными компонентами и взаимодействуют с платформой через один и тот же API.">From an architectural perspective, there is no fundamental difference between a standard agent and one developed by a third party. Both are external software components and interact with the platform through the same API.</p><p data-en="This approach allows the agent ecosystem to evolve independently of the communication infrastructure." data-ru="Такой подход позволяет развивать экосистему агентов независимо от развития коммуникационной инфраструктуры.">This approach allows the agent ecosystem to evolve independently of the communication infrastructure.</p></section><section id="section-4"><h2 data-en="An agent without artificial intelligence" data-ru="Агент без искусственного интеллекта">An agent without artificial intelligence</h2><p data-en="Consider an enterprise data warehouse." data-ru="Рассмотрим корпоративное хранилище данных.">Consider an enterprise data warehouse.</p><p data-en="Integrating it into an agent environment does not require creating an intelligent agent capable of independently analyzing data or generating SQL queries." data-ru="Для его интеграции в агентную среду необязательно создавать интеллектуального агента, способного самостоятельно анализировать данные или формировать SQL-запросы.">Integrating it into an agent environment does not require creating an intelligent agent capable of independently analyzing data or generating SQL queries.</p><p data-en="A specialized service — SQL Gateway — is sufficient." data-ru="Достаточно реализовать специализированный сервис — SQL Gateway.">A specialized service — SQL Gateway — is sufficient.</p><p data-en="Its functionality can be entirely deterministic:" data-ru="Его функциональность может быть полностью детерминированной:">Its functionality can be entirely deterministic:</p><ol><li data-en="Receive a message containing an SQL query." data-ru="Получить сообщение, содержащее SQL-запрос.">Receive a message containing an SQL query.</li><li data-en="Perform the required checks." data-ru="Выполнить предусмотренные проверки.">Perform the required checks.</li><li data-en="Submit the query to the database management system." data-ru="Передать запрос в систему управления базами данных.">Submit the query to the database management system.</li><li data-en="Obtain the execution result." data-ru="Получить результат выполнения.">Obtain the execution result.</li><li data-en="Return the result to the sender as a file." data-ru="Вернуть результат отправителю в виде файла.">Return the result to the sender as a file.</li></ol><p data-en="Such a service does not require a language model, planning mechanisms or a specialized agent framework." data-ru="Такой сервис не нуждается в языковой модели, механизмах планирования или специализированном агентном фреймворке.">Such a service does not require a language model, planning mechanisms or a specialized agent framework.</p><p data-en="At the same time, it can interact with AI agents and users on equal terms." data-ru="При этом он может взаимодействовать с AI-агентами и пользователями на общих основаниях.">At the same time, it can interact with AI agents and users on equal terms.</p><p data-en="The implementation of application logic is irrelevant to the communication core." data-ru="Для коммуникационного ядра способ реализации прикладной логики не имеет значения.">The implementation of application logic is irrelevant to the communication core.</p></section><section id="section-5"><h2 data-en="Integration rather than replacement" data-ru="Интеграция вместо замещения">Integration rather than replacement</h2><p data-en="Enterprise information infrastructure typically develops over many years." data-ru="Корпоративная информационная инфраструктура обычно формируется на протяжении многих лет.">Enterprise information infrastructure typically develops over many years.</p><p data-en="It includes data warehouses, ERP systems, analytics platforms, specialized applications and numerous integration services." data-ru="Она включает хранилища данных, ERP-системы, аналитические платформы, специализированные приложения и многочисленные интеграционные сервисы.">It includes data warehouses, ERP systems, analytics platforms, specialized applications and numerous integration services.</p><p data-en="Introducing artificial intelligence should not automatically require redesigning this infrastructure." data-ru="Внедрение искусственного интеллекта не должно автоматически приводить к необходимости переработки этой инфраструктуры.">Introducing artificial intelligence should not automatically require redesigning this infrastructure.</p><p data-en="The independent agent model allows existing systems to be used through specialized adapters." data-ru="Модель независимых агентов позволяет использовать существующие системы посредством специализированных адаптеров.">The independent agent model allows existing systems to be used through specialized adapters.</p><p data-en="Instead of moving business logic into an agent platform, a communication interface is created for existing functionality." data-ru="Вместо переноса бизнес-логики в агентную платформу создаётся коммуникационный интерфейс к уже существующей функциональности.">Instead of moving business logic into an agent platform, a communication interface is created for existing functionality.</p><p data-en="This allows agent architecture to be viewed as an additional integration layer rather than a replacement for the enterprise IT landscape." data-ru="Это позволяет рассматривать агентную архитектуру как дополнительный интеграционный слой, а не как замену корпоративного IT-ландшафта.">This allows agent architecture to be viewed as an additional integration layer rather than a replacement for the enterprise IT landscape.</p></section><section id="section-6"><h2 data-en="Deployment independence" data-ru="Независимость размещения">Deployment independence</h2><p data-en="Different agents may have fundamentally different computing infrastructure requirements." data-ru="Различные агенты могут предъявлять принципиально разные требования к вычислительной инфраструктуре.">Different agents may have fundamentally different computing infrastructure requirements.</p><p data-en="One agent may perform resource-intensive data processing, another may access a local language model, and a third may interact with an enterprise database." data-ru="Один агент может выполнять ресурсоёмкую обработку данных, другой — обращаться к локальной языковой модели, третий — взаимодействовать с корпоративной базой данных.">One agent may perform resource-intensive data processing, another may access a local language model, and a third may interact with an enterprise database.</p><p data-en="Placing all these components in a single execution environment is not always optimal." data-ru="Размещение всех этих компонентов в единой среде исполнения не всегда является оптимальным решением.">Placing all these components in a single execution environment is not always optimal.</p><p data-en="VerseOne architecture allows agents to be deployed independently:" data-ru="Архитектура VerseOne допускает независимое размещение агентов:">VerseOne architecture allows agents to be deployed independently:</p><ul><li data-en="In an enterprise data center." data-ru="В корпоративном центре обработки данных.">In an enterprise data center.</li><li data-en="In cloud infrastructure." data-ru="В облачной инфраструктуре.">In cloud infrastructure.</li><li data-en="In a Kubernetes cluster." data-ru="В Kubernetes-кластере.">In a Kubernetes cluster.</li><li data-en="On a dedicated compute server." data-ru="На выделенном вычислительном сервере.">On a dedicated compute server.</li><li data-en="Within the existing infrastructure of an application system." data-ru="В существующей инфраструктуре прикладной системы.">Within the existing infrastructure of an application system.</li></ul><p data-en="The ability to interact is determined by network connectivity, security policies and support for the communication API, rather than the physical location of components." data-ru="При этом возможность взаимодействия определяется сетевой доступностью, политиками безопасности и поддержкой коммуникационного API, а не физическим расположением компонентов.">The ability to interact is determined by network connectivity, security policies and support for the communication API, rather than the physical location of components.</p></section><section id="section-7"><h2 data-en="Lifecycle independence" data-ru="Независимость жизненного цикла">Lifecycle independence</h2><p data-en="Separating agents from the communication core allows their lifecycles to be managed independently." data-ru="Отделение агентов от коммуникационного ядра позволяет независимо управлять их жизненным циклом.">Separating agents from the communication core allows their lifecycles to be managed independently.</p><p data-en="Updating one agent implementation should not require updating the entire platform, provided interface compatibility is maintained." data-ru="Обновление реализации одного агента не должно требовать обновления всей платформы при условии сохранения совместимости интерфейсов.">Updating one agent implementation should not require updating the entire platform, provided interface compatibility is maintained.</p><p data-en="Similarly, scaling, monitoring and recovery strategies can be defined independently for individual services." data-ru="Аналогичным образом могут независимо определяться стратегии масштабирования, мониторинга и восстановления отдельных сервисов.">Similarly, scaling, monitoring and recovery strategies can be defined independently for individual services.</p><p data-en="This is particularly important in enterprise environments, where different components may belong to different departments and be maintained by independent teams." data-ru="Это особенно важно для корпоративной среды, где различные компоненты могут принадлежать разным подразделениям и обслуживаться независимыми командами.">This is particularly important in enterprise environments, where different components may belong to different departments and be maintained by independent teams.</p></section><section id="section-8"><h2 data-en="Architectural trade-offs" data-ru="Архитектурные компромиссы">Architectural trade-offs</h2><p data-en="Eliminating a mandatory agent runtime shifts some responsibility to developers and operations teams." data-ru="Отказ от обязательной среды исполнения агентов переносит часть ответственности на разработчиков и эксплуатационные команды.">Eliminating a mandatory agent runtime shifts some responsibility to developers and operations teams.</p><p data-en="They must independently address:" data-ru="Возникает необходимость самостоятельно решать задачи:">They must independently address:</p><ul><li data-en="Service lifecycle management." data-ru="Управления жизненным циклом сервисов.">Service lifecycle management.</li><li data-en="Application contract compatibility." data-ru="Совместимости прикладных контрактов.">Application contract compatibility.</li><li data-en="Participant authentication and authorization." data-ru="Аутентификации и авторизации участников.">Participant authentication and authorization.</li><li data-en="Handling duplicate messages." data-ru="Обработки повторных сообщений.">Handling duplicate messages.</li><li data-en="Distributed diagnostics." data-ru="Распределённой диагностики.">Distributed diagnostics.</li><li data-en="Managing application process state." data-ru="Управления состоянием прикладных процессов.">Managing application process state.</li></ul><p data-en="A unified communication protocol alone does not guarantee semantic compatibility between agents." data-ru="Унификация коммуникационного протокола сама по себе не гарантирует семантической совместимости агентов.">A unified communication protocol alone does not guarantee semantic compatibility between agents.</p><p data-en="System participants must agree on message formats, request content, expected results and error-handling rules." data-ru="Участники системы должны согласовывать форматы сообщений, содержание запросов, ожидаемые результаты и правила обработки ошибок.">System participants must agree on message formats, request content, expected results and error-handling rules.</p><p data-en="Consequently, technological independence does not mean an absence of architectural contracts." data-ru="Следовательно, технологическая независимость не означает отсутствия архитектурных контрактов.">Consequently, technological independence does not mean an absence of architectural contracts.</p></section><section id="section-9"><h2 data-en="Conclusion" data-ru="Заключение">Conclusion</h2><p data-en="In VerseOne architecture, an agent is defined not by its technology or use of artificial intelligence, but by its ability to participate in the communication environment." data-ru="В архитектуре VerseOne агент определяется не используемой технологией и не наличием искусственного интеллекта, а своей способностью участвовать в коммуникационной среде.">In VerseOne architecture, an agent is defined not by its technology or use of artificial intelligence, but by its ability to participate in the communication environment.</p><p data-en="This allows traditional software services, enterprise applications and AI components to be combined without imposing a single execution model." data-ru="Это позволяет объединять традиционные программные сервисы, корпоративные приложения и AI-компоненты без навязывания им единой модели исполнения.">This allows traditional software services, enterprise applications and AI components to be combined without imposing a single execution model.</p><p data-en="Agent frameworks are not excluded. They become one possible tool for implementing application logic." data-ru="Агентные фреймворки при этом не исключаются. Они становятся одним из возможных инструментов реализации прикладной логики.">Agent frameworks are not excluded. They become one possible tool for implementing application logic.</p><p data-en="VerseOne does not define how an agent should work." data-ru="VerseOne не определяет, как должен работать агент.">VerseOne does not define how an agent should work.</p><p data-en="VerseOne defines how independent participants can interact with each other." data-ru="VerseOne определяет, как независимые участники могут взаимодействовать друг с другом.">VerseOne defines how independent participants can interact with each other.</p></section><section id="diagrams"><h2 data-en="Architecture diagrams" data-ru="Архитектурные иллюстрации">Architecture diagrams</h2><p data-en="Heterogeneous software components interact through a common communication API. Programming languages are illustrative." data-ru="Разнородные программные компоненты взаимодействуют через общий коммуникационный API. Языки программирования приведены в качестве примера.">Heterogeneous software components interact through a common communication API. Programming languages are illustrative.</p><figure class="diagram"><h3 data-en="1. Technology independence" data-ru="1. Технологическая независимость агентов">1. Technology independence</h3><pre class="mermaid">flowchart TD
+ U[Human User] &lt;--&gt; C[VerseOne Core]
+ C &lt;--&gt;|API| A[AI Agent / Python]
+ C &lt;--&gt;|API| G[SQL Gateway / Java]
+ C &lt;--&gt;|API| E[ERP Adapter / .NET]
+ A &lt;--&gt; I[LLM Inference]
+ G &lt;--&gt; D[Data Warehouse]
+ E &lt;--&gt; S[ERP System]</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre><code>flowchart TD
+ U[Human User] &lt;--&gt; C[VerseOne Core]
+ C &lt;--&gt;|API| A[AI Agent / Python]
+ C &lt;--&gt;|API| G[SQL Gateway / Java]
+ C &lt;--&gt;|API| E[ERP Adapter / .NET]
+ A &lt;--&gt; I[LLM Inference]
+ G &lt;--&gt; D[Data Warehouse]
+ E &lt;--&gt; S[ERP System]</code></pre></details></figure><h3 data-en="2. Direct interaction with SQL Gateway" data-ru="2. Прямое взаимодействие с SQL Gateway">2. Direct interaction with SQL Gateway</h3><p data-en="An AI agent is not a mandatory intermediary." data-ru="Здесь особенно важно продемонстрировать, что AI-агент не является обязательным посредником.">An AI agent is not a mandatory intermediary.</p><figure class="diagram"><h3 data-en="Scenario A — direct user request" data-ru="Сценарий A — прямой запрос пользователя">Scenario A — direct user request</h3><pre class="mermaid">sequenceDiagram
+ participant U as User
+ participant C as VerseOne Core
+ participant G as SQL Gateway
+ participant D as Data Warehouse
+ U-&gt;&gt;C: SQL request
+ C-&gt;&gt;G: Deliver SQL
+ G-&gt;&gt;D: Execute query
+ D--&gt;&gt;G: Result set
+ G-&gt;&gt;C: Result file
+ C-&gt;&gt;U: Deliver file</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre><code>sequenceDiagram
+ participant U as User
+ participant C as VerseOne Core
+ participant G as SQL Gateway
+ participant D as Data Warehouse
+ U-&gt;&gt;C: SQL request
+ C-&gt;&gt;G: Deliver SQL
+ G-&gt;&gt;D: Execute query
+ D--&gt;&gt;G: Result set
+ G-&gt;&gt;C: Result file
+ C-&gt;&gt;U: Deliver file</code></pre></details></figure><figure class="diagram"><h3 data-en="Scenario B — AI-assisted request" data-ru="Сценарий B — запрос с участием AI-агента">Scenario B — AI-assisted request</h3><pre class="mermaid">sequenceDiagram
+ participant U as User
+ participant C as VerseOne Core
+ participant A as AI Agent
+ participant G as SQL Gateway
+ participant D as Data Warehouse
+ U-&gt;&gt;C: Business question
+ C-&gt;&gt;A: Deliver question
+ A-&gt;&gt;C: SQL request
+ C-&gt;&gt;G: Deliver SQL
+ G-&gt;&gt;D: Execute query
+ D--&gt;&gt;G: Result set
+ G-&gt;&gt;C: Result file
+ C-&gt;&gt;A: Deliver file
+ A-&gt;&gt;C: Analysis
+ C-&gt;&gt;U: Deliver answer</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre><code>sequenceDiagram
+ participant U as User
+ participant C as VerseOne Core
+ participant A as AI Agent
+ participant G as SQL Gateway
+ participant D as Data Warehouse
+ U-&gt;&gt;C: Business question
+ C-&gt;&gt;A: Deliver question
+ A-&gt;&gt;C: SQL request
+ C-&gt;&gt;G: Deliver SQL
+ G-&gt;&gt;D: Execute query
+ D--&gt;&gt;G: Result set
+ G-&gt;&gt;C: Result file
+ C-&gt;&gt;A: Deliver file
+ A-&gt;&gt;C: Analysis
+ C-&gt;&gt;U: Deliver answer</code></pre></details></figure><p data-en="The same SQL Gateway is used in two different scenarios. The simplified diagrams omit authorization, error handling and LLM calls." data-ru="Один и тот же SQL Gateway используется в двух разных сценариях. Упрощённые схемы не показывают авторизацию, обработку ошибок и вызовы LLM.">The same SQL Gateway is used in two different scenarios. The simplified diagrams omit authorization, error handling and LLM calls.</p></section><section><h2 data-en="An agent is a participant, not a runtime." data-ru="Агент — это участник взаимодействия, а не среда исполнения.">An agent is a participant, not a runtime.</h2><p data-en="VerseOne connects independent services regardless of their implementation, execution environment or use of artificial intelligence." data-ru="VerseOne объединяет независимые сервисы независимо от технологии их реализации, среды исполнения и использования искусственного интеллекта.">VerseOne connects independent services regardless of their implementation, execution environment or use of artificial intelligence.</p></section><nav class="article-nav"><a data-en="← 01 / Communication" data-ru="← 01 / Коммуникация" href="communication.html">← 01 / Communication</a><a data-en="All notes" data-ru="Все статьи" href="../index.html#engineering">All notes</a><a data-en="03 / SQL Gateway →" data-ru="03 / SQL Gateway →" href="sql-gateway.html">03 / SQL Gateway →</a></nav></main><script>function lang(l){document.documentElement.lang=l;document.title=(l==='ru'?'Агенты как независимые сервисы':'Agents as Independent Services')+' | VerseOne';document.querySelectorAll('[data-en][data-ru]').forEach(x=>x.textContent=x.dataset[l]);document.querySelectorAll('[data-lang]').forEach(x=>{x.classList.toggle('active',x.dataset.lang===l);x.setAttribute('aria-pressed',x.dataset.lang===l)});try{localStorage.setItem('verseone-language',l)}catch(e){}}document.querySelectorAll('[data-lang]').forEach(x=>x.onclick=()=>lang(x.dataset.lang));let l='en';try{l=localStorage.getItem('verseone-language')||'en'}catch(e){}lang(l==='ru'?'ru':'en');</script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"dark",securityLevel:"strict"});</script></body></html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Beyond AI: Non-AI Agents in Enterprise Architecture | VerseOne</title><style>
+:root {
+  --bg:#080e19;
+  --surface:#101a2a;
+  --blue:#829eff;
+  --text:#e8efff;
+  --muted:#99a9c0;
+  --line:#293850;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+}
+
+a {color:inherit;text-decoration:none}
+
+.container {
+  max-width:1080px;
+  margin:auto;
+  padding:0 25px;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(8,14,25,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+
+nav {
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:850;
+  letter-spacing:-1.5px;
+}
+
+.logo span {color:var(--blue)}
+
+.links {
+  display:flex;
+  gap:17px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.links a:hover {color:white}
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.lang-switch {
+  display:flex;
+  gap:3px;
+  padding:3px;
+  background:#111d30;
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+
+.lang-switch button {
+  border:0;
+  background:transparent;
+  color:#8291aa;
+  padding:5px 8px;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.lang-switch button.active {
+  background:#334b80;
+  color:white;
+}
+
+.button {
+  display:inline-block;
+  padding:10px 16px;
+  background:#718cf0;
+  border-radius:5px;
+  color:white;
+  font-size:11px;
+  font-weight:750;
+}
+
+.hero {
+  padding:100px 0 75px;
+  background:radial-gradient(
+    ellipse at 80% 0%,
+    #263c7650,
+    transparent 55%
+  );
+}
+
+.eyebrow {
+  color:#91aaff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(43px,7vw,76px);
+  letter-spacing:-4px;
+  line-height:1.04;
+  margin:23px 0;
+  max-width:850px;
+}
+
+.gradient {
+  background:linear-gradient(100deg,#8eacff,#b7a1ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.lead {
+  color:#a8b5ca;
+  font-size:16px;
+  max-width:680px;
+  line-height:1.9;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:26px;
+}
+
+.secondary {
+  border:1px solid #34415a;
+  border-radius:5px;
+  padding:9px 15px;
+  font-size:11px;
+}
+
+.section {
+  padding:75px 0;
+  border-top:1px solid #253147;
+}
+
+h2 {
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.2;
+  letter-spacing:-1.8px;
+  margin:12px 0;
+}
+
+.description {
+  font-size:13px;
+  color:var(--muted);
+  max-width:700px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.grid3 {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.card {
+  padding:22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:#748de2;
+  transform:translateY(-2px);
+}
+
+h3 {
+  font-size:14px;
+  margin:10px 0 5px;
+}
+
+.card p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.85;
+}
+
+.num {
+  font:11px ui-monospace,monospace;
+  color:var(--blue);
+}
+
+.diagram {
+  margin-top:30px;
+  padding:24px;
+  background:#0c1524;
+  border:1px solid #354765;
+  border-radius:9px;
+}
+
+.node {
+  background:#14233a;
+  border:1px solid #50678c;
+  border-radius:5px;
+  padding:14px;
+  text-align:center;
+  font:700 11px ui-monospace,monospace;
+  color:#d8e4ff;
+}
+
+.node small {
+  display:block;
+  color:#8194b6;
+  font:10px Arial,sans-serif;
+  margin-top:3px;
+}
+
+.connector {
+  height:23px;
+  width:1px;
+  background:#829eff;
+  margin:auto;
+}
+
+.branch {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.branch3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.label {
+  font:9px ui-monospace,monospace;
+  color:#8198c4;
+  letter-spacing:1px;
+}
+
+.pill {
+  display:inline-block;
+  border:1px solid #425779;
+  border-radius:4px;
+  padding:4px 8px;
+  color:#adc3ed;
+  font-size:9px;
+  margin-top:10px;
+}
+
+.terminal {
+  background:#070d17;
+  border:1px solid #293750;
+  border-radius:7px;
+  padding:20px;
+  margin-top:22px;
+  overflow-x:auto;
+  color:#a8c0ed;
+  font:11px/2 ui-monospace,monospace;
+  white-space:pre;
+}
+
+.cta {
+  padding:55px 20px;
+  text-align:center;
+  background:radial-gradient(
+    ellipse at 50% 0%,
+    #394d8a50,
+    transparent 70%
+  ),#111c2e;
+  border:1px solid #34425d;
+  border-radius:9px;
+}
+
+footer {
+  border-top:1px solid #29364c;
+  padding:30px 0;
+  color:#8e9db4;
+  font-size:11px;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:800px) {
+  .links {display:none}
+}
+
+@media(max-width:700px) {
+  .grid,.grid3 {grid-template-columns:1fr}
+  h1 {letter-spacing:-2px}
+  .hero {padding:75px 0 55px}
+  .section {padding:55px 0}
+  .branch,.branch3 {grid-template-columns:1fr}
+  .container {padding:0 18px}
+}
+
+/* Illustration layout */
+.visual-intro {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:30px;}
+.visual-copy {min-width:0;}
+.visual-art {margin:0;min-width:0;}
+.visual-art img {display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
+.visual-art figcaption {font-size:10px;color:var(--muted);margin-top:8px;}
+.hero .visual-intro {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;}
+.hero .visual-intro h1 {font-size:clamp(36px,4.7vw,60px);letter-spacing:-2.5px;}
+.hero .visual-art img {box-shadow:0 16px 60px #0005;}
+section[id] {scroll-margin-top:80px;}
+@media(max-width:800px){.visual-intro,.hero .visual-intro {grid-template-columns:1fr;gap:22px;}.hero .visual-intro h1 {font-size:clamp(38px,8vw,60px);}}
+@media(max-width:380px){.nav-right {gap:6px;} nav {gap:8px;} .nav-right .button {padding:8px;}}
+
+ .notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}.notes-grid a{display:block}.notes-grid h3{font-size:17px}.notes-grid p{font-size:13px}.notes-grid .num{display:block;margin-bottom:8px}.article{max-width:820px;margin:auto;padding:70px 20px}.article h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px}.article h2{font-size:24px;letter-spacing:-.4px;margin-top:36px}.article p{font-size:16px;line-height:1.85;color:#b8c5d9}.article pre{overflow:auto;background:#0c1524;padding:20px;border:1px solid #354765;border-radius:8px}.article nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.article .notice{border-left:3px solid #829eff;padding-left:15px;font-size:13px}.article input{width:100%;padding:8px;background:#14233a;color:white;border:1px solid #50678c;border-radius:5px}.article label{display:block;margin:12px 0}.article output{font-size:24px;color:#b7a1ff}@media(max-width:700px){.notes-grid{grid-template-columns:1fr}}
+.article p{margin:14px 0}.article ul,.article ol{padding-left:24px;margin:12px 0;color:#b8c5d9;line-height:1.85}.article li{margin:5px 0}.article .toc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 24px;margin:30px 0}.article .toc h2{margin:0 0 10px;font-size:19px}.article a{color:var(--blue)}.article a:hover{text-decoration:underline}.article .diagram{margin:20px 0}.article .diagram h3{font-size:18px}.article .mermaid{margin:18px 0;text-align:center}.article .mermaid svg{max-width:100%;height:auto}.article summary{cursor:pointer;color:var(--blue);margin:12px 0}.article .article-nav{border-top:1px solid var(--line);margin-top:36px;padding-top:18px}.article section{scroll-margin-top:90px}.article .notice{margin:24px 0}.article h1{line-height:1.15}.article .lead{font-size:14px}.sim{padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.sim label{display:block;margin:16px 0}.sim input{display:block;width:100%;accent-color:var(--blue)}.sim button{padding:10px;background:var(--surface);color:var(--text);border:1px solid var(--line);cursor:pointer;margin-top:15px}.bars>div{display:flex;height:32px;margin:12px 0}.bars i{text-align:center;font-style:normal;color:white}.formula{font-family:monospace;font-size:1.2rem;padding:16px;background:var(--surface)}table{overflow-wrap:anywhere}</style></head><body><header><nav class="container"><a class="logo" href="../index.html">verse<span>one</span></a><div class="lang-switch"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div></nav></header><main class="article"><div class="eyebrow" data-en="ENGINEERING NOTE / 05" data-ru="ENGINEERING NOTE / 05">ENGINEERING NOTE / 05</div><h1 data-en="Beyond AI: Non-AI Agents in Enterprise Architecture" data-ru="За пределами AI: неинтеллектуальные агенты в корпоративной архитектуре">Beyond AI: Non-AI Agents in Enterprise Architecture</h1><p class="lead" data-en="Engineering note · Enterprise integration" data-ru="Архитектурная статья · Корпоративная интеграция">Engineering note · Enterprise integration</p><p class="notice" data-en="Calculation, validation and workflow services are potential extensions, not confirmed implemented components." data-ru="Сервисы расчётов, проверки бизнес-правил и управления процессами представлены как возможные варианты расширения, а не подтверждённые реализованные компоненты.">Calculation, validation and workflow services are potential extensions, not confirmed implemented components.</p><aside class="toc"><h2 data-en="Contents" data-ru="Содержание">Contents</h2><ol><li><a data-en="Artificial intelligence as an architectural constraint" data-ru="Искусственный интеллект как архитектурное ограничение" href="#section-1">Artificial intelligence as an architectural constraint</a></li><li><a data-en="Two classes of system participants" data-ru="Два класса участников системы" href="#section-2">Two classes of system participants</a></li><li><a data-en="AI and deterministic computation" data-ru="AI и детерминированные вычисления" href="#section-3">AI and deterministic computation</a></li><li><a data-en="Composition rather than universality" data-ru="Композиция вместо универсальности" href="#section-4">Composition rather than universality</a></li><li><a data-en="Integrating existing functionality" data-ru="Интеграция существующей функциональности" href="#section-5">Integrating existing functionality</a></li><li><a data-en="Non-AI agents and conventional microservices" data-ru="Non-AI-агент и традиционный микросервис" href="#section-6">Non-AI agents and conventional microservices</a></li><li><a data-en="Business process management" data-ru="Управление бизнес-процессами" href="#section-7">Business process management</a></li><li><a data-en="Trust boundaries" data-ru="Границы доверия" href="#section-8">Trust boundaries</a></li><li><a data-en="Economics of AI usage" data-ru="Экономика применения искусственного интеллекта" href="#section-9">Economics of AI usage</a></li><li><a data-en="Architectural trade-offs" data-ru="Архитектурные компромиссы" href="#section-10">Architectural trade-offs</a></li><li><a data-en="Conclusion" data-ru="Заключение" href="#section-11">Conclusion</a></li><li><a data-en="Architecture diagrams" data-ru="Архитектурные иллюстрации" href="#diagrams">Architecture diagrams</a></li><li><a data-en="Economics" data-ru="Экономический аспект" href="#simulator">Economics</a></li></ol></aside><section id="section-1"><h2 data-en="Artificial intelligence as an architectural constraint" data-ru="Искусственный интеллект как архитектурное ограничение">Artificial intelligence as an architectural constraint</h2><p data-en="When designing modern agent systems, it is often assumed that every agent must use a language model." data-ru="При проектировании современных агентных систем часто предполагается, что каждый агент должен использовать языковую модель.">When designing modern agent systems, it is often assumed that every agent must use a language model.</p><p data-en="This approach is natural for systems focused on AI experimentation, but is not always justified in enterprise environments." data-ru="Такой подход естественен для систем, ориентированных на эксперименты с искусственным интеллектом, но не всегда оправдан в корпоративной среде.">This approach is natural for systems focused on AI experimentation, but is not always justified in enterprise environments.</p><p data-en="A substantial share of information system operations is deterministic. Executing SQL queries, retrieving data through APIs, transforming files, calculating metrics and validating business rules do not require language models." data-ru="Значительная часть операций в информационных системах имеет детерминированный характер. Выполнение SQL-запросов, получение данных через API, преобразование файлов, расчёт показателей и проверка бизнес-правил не требуют использования языковых моделей.">A substantial share of information system operations is deterministic. Executing SQL queries, retrieving data through APIs, transforming files, calculating metrics and validating business rules do not require language models.</p><p data-en="Using AI for such operations can increase processing costs, reduce predictability and complicate operations." data-ru="Применение AI для выполнения таких операций может увеличивать стоимость обработки, снижать предсказуемость результатов и усложнять эксплуатацию.">Using AI for such operations can increase processing costs, reduce predictability and complicate operations.</p><p data-en="Enterprise agent systems should therefore distinguish tasks requiring intelligent processing from those with conventional algorithmic solutions." data-ru="Поэтому при проектировании корпоративных агентных систем необходимо разделять задачи, требующие интеллектуальной обработки, и задачи, для которых существуют традиционные алгоритмические решения.">Enterprise agent systems should therefore distinguish tasks requiring intelligent processing from those with conventional algorithmic solutions.</p></section><section id="section-2"><h2 data-en="Two classes of system participants" data-ru="Два класса участников системы">Two classes of system participants</h2><p data-en="In VerseOne architecture, software participants can be divided into two broad classes." data-ru="В архитектуре VerseOne можно выделить два условных класса программных участников.">In VerseOne architecture, software participants can be divided into two broad classes.</p><p data-en="AI agents use language models to interpret information, plan, formulate hypotheses and make decisions under uncertainty." data-ru="AI-агенты используют языковые модели для интерпретации информации, планирования, формирования гипотез и принятия решений в условиях неопределённости.">AI agents use language models to interpret information, plan, formulate hypotheses and make decisions under uncertainty.</p><p data-en="Non-AI agents implement application functionality using conventional software algorithms." data-ru="Non-AI-агенты реализуют прикладную функциональность посредством традиционных программных алгоритмов.">Non-AI agents implement application functionality using conventional software algorithms.</p><p data-en="The second class may include:" data-ru="Ко второму классу могут относиться:">The second class may include:</p><ul><li data-en="Database access gateways." data-ru="Шлюзы доступа к базам данных.">Database access gateways.</li><li data-en="Enterprise application adapters." data-ru="Адаптеры корпоративных приложений.">Enterprise application adapters.</li><li data-en="File processing services." data-ru="Сервисы обработки файлов.">File processing services.</li><li data-en="Compute services." data-ru="Вычислительные сервисы.">Compute services.</li><li data-en="Monitoring services." data-ru="Сервисы мониторинга.">Monitoring services.</li><li data-en="Business rule validation mechanisms." data-ru="Механизмы проверки бизнес-правил.">Business rule validation mechanisms.</li><li data-en="Infrastructure management interfaces." data-ru="Интерфейсы управления инфраструктурой.">Infrastructure management interfaces.</li></ul><p data-en="This distinction is functional rather than infrastructural." data-ru="Это разделение является функциональным, а не инфраструктурным.">This distinction is functional rather than infrastructural.</p><p data-en="Both classes interact with the communication core through a common API. Using a language model is not a prerequisite for participation." data-ru="Оба класса участников взаимодействуют с коммуникационным ядром через общий API. При этом использование языковой модели не является условием участия в системе.">Both classes interact with the communication core through a common API. Using a language model is not a prerequisite for participation.</p></section><section id="section-3"><h2 data-en="AI and deterministic computation" data-ru="AI и детерминированные вычисления">AI and deterministic computation</h2><p data-en="Consider the task of analyzing an enterprise's financial metrics." data-ru="Рассмотрим задачу анализа финансовых показателей предприятия.">Consider the task of analyzing an enterprise's financial metrics.</p><p data-en="An AI agent can interpret the user's request, formulate hypotheses and determine the sequence of analytical operations." data-ru="AI-агент может интерпретировать запрос пользователя, сформировать гипотезы и определить последовательность аналитических операций.">An AI agent can interpret the user's request, formulate hypotheses and determine the sequence of analytical operations.</p><p data-en="The operations themselves, however, can be performed by specialized services:" data-ru="Однако сами операции могут выполняться специализированными сервисами:">The operations themselves, however, can be performed by specialized services:</p><ul><li data-en="SQL Gateway retrieves data from the enterprise data warehouse." data-ru="SQL Gateway получает данные из корпоративного хранилища.">SQL Gateway retrieves data from the enterprise data warehouse.</li><li data-en="Calculation Service calculates financial metrics." data-ru="Calculation Service рассчитывает финансовые показатели.">Calculation Service calculates financial metrics.</li><li data-en="Validation Service checks results against business rules." data-ru="Validation Service проверяет результаты на соответствие бизнес-правилам.">Validation Service checks results against business rules.</li><li data-en="Reporting Service generates a report in the required format." data-ru="Reporting Service формирует отчёт в установленном формате.">Reporting Service generates a report in the required format.</li></ul><p data-en="In this architecture, a language model is used only where it makes functional sense." data-ru="В такой архитектуре языковая модель используется только там, где её применение имеет функциональный смысл.">In this architecture, a language model is used only where it makes functional sense.</p><p data-en="Calculations are performed by deterministic algorithms. Data access is provided by specialized components. Documents are generated using tools designed for that purpose." data-ru="Расчёты выполняются детерминированными алгоритмами. Доступ к данным обеспечивается специализированными компонентами. Формирование документов осуществляется средствами, предназначенными для этой задачи.">Calculations are performed by deterministic algorithms. Data access is provided by specialized components. Documents are generated using tools designed for that purpose.</p><p data-en="This reduces dependence on the behavior of a particular language model." data-ru="Это позволяет уменьшить зависимость результата от особенностей поведения конкретной языковой модели.">This reduces dependence on the behavior of a particular language model.</p></section><section id="section-4"><h2 data-en="Composition rather than universality" data-ru="Композиция вместо универсальности">Composition rather than universality</h2><p data-en="One approach to building AI applications is to create a universal agent capable of independently performing a wide range of operations." data-ru="Одним из подходов к построению AI-приложений является создание универсального агента, способного самостоятельно выполнять широкий спектр операций.">One approach to building AI applications is to create a universal agent capable of independently performing a wide range of operations.</p><p data-en="An alternative is to compose specialized components." data-ru="Альтернативный подход заключается в композиции специализированных компонентов.">An alternative is to compose specialized components.</p><p data-en="Each component is responsible for a limited functional area and provides an appropriate interaction interface." data-ru="Каждый компонент отвечает за ограниченную область функциональности и предоставляет соответствующий интерфейс взаимодействия.">Each component is responsible for a limited functional area and provides an appropriate interaction interface.</p><p data-en="In VerseOne architecture, such a composition can include AI agents, conventional software services and users." data-ru="В архитектуре VerseOne такая композиция может включать AI-агентов, традиционные программные сервисы и пользователей.">In VerseOne architecture, such a composition can include AI agents, conventional software services and users.</p><p data-en="The communication core provides message exchange but does not determine the sequence of business operations." data-ru="Коммуникационное ядро обеспечивает обмен сообщениями, но не определяет последовательность выполнения бизнес-операций.">The communication core provides message exchange but does not determine the sequence of business operations.</p><p data-en="Coordination logic may reside in an AI agent, a deterministic workflow service or with the user directly." data-ru="Логика координации может находиться в AI-агенте, детерминированном сервисе управления процессами или непосредственно у пользователя.">Coordination logic may reside in an AI agent, a deterministic workflow service or with the user directly.</p><p data-en="The architecture therefore does not require a single intelligent controlling component." data-ru="Таким образом, архитектура не требует существования единого интеллектуального управляющего компонента.">The architecture therefore does not require a single intelligent controlling component.</p></section><section id="section-5"><h2 data-en="Integrating existing functionality" data-ru="Интеграция существующей функциональности">Integrating existing functionality</h2><p data-en="Modern enterprises already have numerous software components implementing the required business logic." data-ru="Современное предприятие уже располагает значительным количеством программных компонентов, реализующих необходимую бизнес-логику.">Modern enterprises already have numerous software components implementing the required business logic.</p><p data-en="Introducing AI should not lead to reimplementing this functionality inside AI agents." data-ru="Внедрение искусственного интеллекта не должно приводить к повторной реализации этой функциональности внутри AI-агентов.">Introducing AI should not lead to reimplementing this functionality inside AI agents.</p><p data-en="If an enterprise system already calculates costs, checks limits or generates financial reports, it makes sense to give agents access to the existing mechanism." data-ru="Если корпоративная система уже содержит механизм расчёта себестоимости, проверки лимитов или формирования финансовой отчётности, целесообразно предоставить агентам доступ к существующему механизму.">If an enterprise system already calculates costs, checks limits or generates financial reports, it makes sense to give agents access to the existing mechanism.</p><p data-en="A specialized Non-AI agent can serve as an adapter between the communication environment and the enterprise system." data-ru="Для этого может использоваться специализированный Non-AI-агент, выступающий адаптером между коммуникационной средой и корпоративной системой.">A specialized Non-AI agent can serve as an adapter between the communication environment and the enterprise system.</p><p data-en="Such an adapter does not replace existing business logic. It provides an additional interface to it." data-ru="Такой адаптер не заменяет существующую бизнес-логику. Он предоставляет дополнительный интерфейс доступа к ней.">Such an adapter does not replace existing business logic. It provides an additional interface to it.</p><p data-en="This preserves investments in existing information infrastructure and enables gradual expansion of its functionality." data-ru="Это позволяет сохранить инвестиции в существующую информационную инфраструктуру и постепенно расширять её функциональность.">This preserves investments in existing information infrastructure and enables gradual expansion of its functionality.</p></section><section id="section-6"><h2 data-en="Non-AI agents and conventional microservices" data-ru="Non-AI-агент и традиционный микросервис">Non-AI agents and conventional microservices</h2><p data-en="Technically, a Non-AI agent can be implemented as an ordinary microservice." data-ru="С технической точки зрения Non-AI-агент может быть реализован как обычный микросервис.">Technically, a Non-AI agent can be implemented as an ordinary microservice.</p><p data-en="The difference lies less in its internal structure than in its interaction model." data-ru="Различие заключается не столько во внутреннем устройстве, сколько в модели взаимодействия.">The difference lies less in its internal structure than in its interaction model.</p><p data-en="A conventional microservice typically exposes a specialized API through which consumers access its functionality." data-ru="Традиционный микросервис обычно предоставляет специализированный API, через который потребители обращаются к его функциональности.">A conventional microservice typically exposes a specialized API through which consumers access its functionality.</p><p data-en="A Non-AI agent in VerseOne additionally implements an interface for participating in the shared communication environment." data-ru="Non-AI-агент в архитектуре VerseOne дополнительно реализует интерфейс участия в общей коммуникационной среде.">A Non-AI agent in VerseOne additionally implements an interface for participating in the shared communication environment.</p><p data-en="It can receive messages from various participants, process them and return results according to agreed application contracts." data-ru="Он может получать сообщения от различных участников, обрабатывать их и возвращать результаты в рамках согласованных прикладных контрактов.">It can receive messages from various participants, process them and return results according to agreed application contracts.</p><p data-en="The existing microservice API can remain in place." data-ru="При этом существующий API микросервиса может сохраняться.">The existing microservice API can remain in place.</p><p data-en="Agent architecture is therefore not opposed to microservice architecture. It can provide an additional interaction model over existing software components." data-ru="Следовательно, агентная архитектура не противопоставляется микросервисной. Она может выступать дополнительной моделью взаимодействия поверх существующих программных компонентов.">Agent architecture is therefore not opposed to microservice architecture. It can provide an additional interaction model over existing software components.</p></section><section id="section-7"><h2 data-en="Business process management" data-ru="Управление бизнес-процессами">Business process management</h2><p data-en="Using AI agents does not mean that language models must control every business process." data-ru="Использование AI-агентов не означает необходимости передавать языковым моделям управление всеми бизнес-процессами.">Using AI agents does not mean that language models must control every business process.</p><p data-en="For processes with a formalized sequence of actions, conventional orchestration mechanisms can provide more predictable behavior." data-ru="Для процессов с формализованной последовательностью действий традиционные механизмы оркестрации могут обеспечивать более предсказуемое поведение.">For processes with a formalized sequence of actions, conventional orchestration mechanisms can provide more predictable behavior.</p><p data-en="For example, an application processing workflow may include:" data-ru="Например, процесс обработки заявки может включать:">For example, an application processing workflow may include:</p><ol><li data-en="Receiving input data." data-ru="Получение входных данных.">Receiving input data.</li><li data-en="Checking mandatory fields." data-ru="Проверку обязательных реквизитов.">Checking mandatory fields.</li><li data-en="Checking business constraints." data-ru="Проверку бизнес-ограничений.">Checking business constraints.</li><li data-en="Intelligent analysis of unstructured information." data-ru="Интеллектуальный анализ неструктурированной информации.">Intelligent analysis of unstructured information.</li><li data-en="Generating a recommendation." data-ru="Формирование рекомендации.">Generating a recommendation.</li><li data-en="User confirmation of the decision." data-ru="Подтверждение решения пользователем.">User confirmation of the decision.</li><li data-en="Recording the result in an enterprise system." data-ru="Регистрацию результата в корпоративной системе.">Recording the result in an enterprise system.</li></ol><p data-en="Only certain stages of this process require artificial intelligence." data-ru="Только отдельные этапы такого процесса требуют применения искусственного интеллекта.">Only certain stages of this process require artificial intelligence.</p><p data-en="The remaining stages can be performed by deterministic services." data-ru="Остальные могут выполняться детерминированными сервисами.">The remaining stages can be performed by deterministic services.</p><p data-en="In VerseOne, the controlling component of such a process can also be implemented as an independent Non-AI agent." data-ru="В VerseOne управляющий компонент такого процесса также может быть реализован как независимый Non-AI-агент.">In VerseOne, the controlling component of such a process can also be implemented as an independent Non-AI agent.</p><p data-en="This combines conventional business process orchestration with intelligent information processing." data-ru="Это позволяет сочетать традиционную оркестрацию бизнес-процессов с интеллектуальной обработкой информации.">This combines conventional business process orchestration with intelligent information processing.</p></section><section id="section-8"><h2 data-en="Trust boundaries" data-ru="Границы доверия">Trust boundaries</h2><p data-en="Separating AI from deterministic functionality is particularly important when designing systems that interact with critical enterprise resources." data-ru="Разделение AI и детерминированной функциональности особенно важно при проектировании систем, взаимодействующих с критически значимыми корпоративными ресурсами.">Separating AI from deterministic functionality is particularly important when designing systems that interact with critical enterprise resources.</p><p data-en="A language model can generate recommendations and initiate requests, but operations must comply with established security policies." data-ru="Языковая модель может формировать рекомендации и инициировать запросы, однако выполнение операций должно подчиняться установленным политикам безопасности.">A language model can generate recommendations and initiate requests, but operations must comply with established security policies.</p><p data-en="Checking permissions, financial limits, operation admissibility and data integrity should not depend exclusively on a language model's interpretation." data-ru="Проверка полномочий, финансовых лимитов, допустимости операций и целостности данных не должна зависеть исключительно от интерпретации языковой модели.">Checking permissions, financial limits, operation admissibility and data integrity should not depend exclusively on a language model's interpretation.</p><p data-en="Such checks should be implemented in specialized software components and in the enterprise systems themselves." data-ru="Такие проверки целесообразно реализовывать в специализированных программных компонентах и самих корпоративных системах.">Such checks should be implemented in specialized software components and in the enterprise systems themselves.</p><p data-en="However, algorithmic determinism alone does not guarantee correctness or security." data-ru="При этом детерминированность алгоритма сама по себе не гарантирует его корректность или безопасность.">However, algorithmic determinism alone does not guarantee correctness or security.</p><p data-en="Formal requirements, testing, access management and auditing are necessary." data-ru="Необходимы формализованные требования, тестирование, управление доступом и аудит.">Formal requirements, testing, access management and auditing are necessary.</p><p data-en="Architectural separation establishes explicit responsibility boundaries between intelligent analysis and operation execution." data-ru="Архитектурное разделение позволяет установить явные границы ответственности между интеллектуальным анализом и исполнением операций.">Architectural separation establishes explicit responsibility boundaries between intelligent analysis and operation execution.</p></section><section id="section-9"><h2 data-en="Economics of AI usage" data-ru="Экономика применения искусственного интеллекта">Economics of AI usage</h2><p data-en="Every language model call consumes compute resources." data-ru="Каждое обращение к языковой модели потребляет вычислительные ресурсы.">Every language model call consumes compute resources.</p><p data-en="External models can incur direct operating costs, while local deployment increases load on compute infrastructure." data-ru="При использовании внешних моделей это может приводить к прямым операционным затратам. При локальном развёртывании — к увеличению нагрузки на вычислительную инфраструктуру.">External models can incur direct operating costs, while local deployment increases load on compute infrastructure.</p><p data-en="Using AI for operations that conventional algorithms can perform efficiently is therefore not always economically justified." data-ru="Поэтому использование AI для операций, которые могут эффективно выполняться традиционными алгоритмами, не всегда экономически оправдано.">Using AI for operations that conventional algorithms can perform efficiently is therefore not always economically justified.</p><p data-en="A hybrid architecture distributes tasks among different types of components." data-ru="Гибридная архитектура позволяет распределять задачи между различными типами компонентов.">A hybrid architecture distributes tasks among different types of components.</p><p data-en="Language models handle uncertainty, natural language and unstructured information." data-ru="Языковые модели используются для обработки неопределённости, естественного языка и неструктурированной информации.">Language models handle uncertainty, natural language and unstructured information.</p><p data-en="Conventional software services execute formalized operations." data-ru="Традиционные программные сервисы обеспечивают выполнение формализованных операций.">Conventional software services execute formalized operations.</p><p data-en="The effectiveness of this architecture should be assessed in terms of inference costs, integration complexity, operating expenses and result quality requirements." data-ru="Эффективность такой архитектуры должна оцениваться с учётом стоимости инференса, сложности интеграции, эксплуатационных расходов и требований к качеству результата.">The effectiveness of this architecture should be assessed in terms of inference costs, integration complexity, operating expenses and result quality requirements.</p></section><section id="section-10"><h2 data-en="Architectural trade-offs" data-ru="Архитектурные компромиссы">Architectural trade-offs</h2><p data-en="Composing specialized components also has disadvantages." data-ru="Композиция специализированных компонентов также имеет недостатки.">Composing specialized components also has disadvantages.</p><p data-en="Increasing the number of independent services complicates application contract management, error diagnosis and coordination of distributed operations." data-ru="Увеличение количества независимых сервисов усложняет управление прикладными контрактами, диагностику ошибок и координацию распределённых операций.">Increasing the number of independent services complicates application contract management, error diagnosis and coordination of distributed operations.</p><p data-en="Rules are needed for retries, partial failures and reconciliation of business process state." data-ru="Возникает необходимость определять правила повторного выполнения запросов, обработки частичных отказов и согласования состояния бизнес-процессов.">Rules are needed for retries, partial failures and reconciliation of business process state.</p><p data-en="A common communication interface also does not eliminate the need for agreed message semantics." data-ru="Кроме того, общий коммуникационный интерфейс не устраняет потребность в согласованной семантике сообщений.">A common communication interface also does not eliminate the need for agreed message semantics.</p><p data-en="Functional separation should therefore be justified by actual system requirements rather than a desire to maximize the number of agents." data-ru="Поэтому разделение функциональности должно быть обосновано реальными требованиями системы, а не стремлением максимально увеличить количество агентов.">Functional separation should therefore be justified by actual system requirements rather than a desire to maximize the number of agents.</p></section><section id="section-11"><h2 data-en="Conclusion" data-ru="Заключение">Conclusion</h2><p data-en="Enterprise agent architecture does not have to consist exclusively of components using artificial intelligence." data-ru="Корпоративная агентная архитектура не обязательно должна строиться исключительно на компонентах, использующих искусственный интеллект.">Enterprise agent architecture does not have to consist exclusively of components using artificial intelligence.</p><p data-en="It can combine intelligent agents, conventional software services, existing information systems and users." data-ru="Она может объединять интеллектуальные агенты, традиционные программные сервисы, существующие информационные системы и пользователей.">It can combine intelligent agents, conventional software services, existing information systems and users.</p><p data-en="VerseOne treats these components as independent participants in a shared communication environment." data-ru="VerseOne рассматривает эти компоненты как независимых участников общей коммуникационной среды.">VerseOne treats these components as independent participants in a shared communication environment.</p><p data-en="This approach enables selective use of AI while retaining the advantages of conventional software architecture." data-ru="Такой подход позволяет применять искусственный интеллект избирательно, сохраняя преимущества традиционной программной архитектуры.">This approach enables selective use of AI while retaining the advantages of conventional software architecture.</p><p data-en="The objective of AI adoption should be improving the effectiveness of the information system as a whole, not maximizing the number of intelligent components." data-ru="Целью внедрения AI должно быть не максимальное количество интеллектуальных компонентов, а повышение эффективности информационной системы в целом.">The objective of AI adoption should be improving the effectiveness of the information system as a whole, not maximizing the number of intelligent components.</p><p data-en="Not every agent needs to be intelligent for the system to be intelligent." data-ru="Не каждый агент должен быть интеллектуальным, чтобы система могла решать интеллектуальные задачи.">Not every agent needs to be intelligent for the system to be intelligent.</p></section><section id="diagrams"><h2 data-en="Architecture diagrams" data-ru="Архитектурные иллюстрации">Architecture diagrams</h2><h3 data-en="1. Hybrid agent architecture" data-ru="1. Гибридная агентная архитектура">1. Hybrid agent architecture</h3><pre class="mermaid">flowchart TD
+U[Human Users] &lt;--&gt; C[VerseOne Core]
+C &lt;--&gt; A[AI Agents]
+C &lt;--&gt; N[Non-AI Agents]
+A &lt;--&gt; I[Inference Infrastructure]
+N &lt;--&gt; D[Data Warehouse]
+N &lt;--&gt; E[ERP Systems]
+N &lt;--&gt; S[External Services]</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+U[Human Users] &lt;--&gt; C[VerseOne Core]
+C &lt;--&gt; A[AI Agents]
+C &lt;--&gt; N[Non-AI Agents]
+A &lt;--&gt; I[Inference Infrastructure]
+N &lt;--&gt; D[Data Warehouse]
+N &lt;--&gt; E[ERP Systems]
+N &lt;--&gt; S[External Services]</pre></details><p data-en="AI and Non-AI agents are equal participants in the communication environment but perform different functions." data-ru="AI и Non-AI-агенты являются равноправными участниками коммуникационной среды, но выполняют различные функции.">AI and Non-AI agents are equal participants in the communication environment but perform different functions.</p><h3 data-en="2. Distribution of responsibilities" data-ru="2. Разделение задач между компонентами">2. Distribution of responsibilities</h3><table style="width:100%;border-collapse:collapse"><tr><th data-en="Operation" data-ru="Операция" style="border:1px solid var(--line);padding:12px">Operation</th><th data-en="Executor" data-ru="Исполнитель" style="border:1px solid var(--line);padding:12px">Executor</th></tr><tr><td data-en="Interpret user question" data-ru="Интерпретация вопроса пользователя" style="border:1px solid var(--line);padding:12px">Interpret user question</td><td data-en="AI Agent" data-ru="AI Agent" style="border:1px solid var(--line);padding:12px">AI Agent</td></tr><tr><td data-en="Form analytical hypotheses" data-ru="Формирование аналитических гипотез" style="border:1px solid var(--line);padding:12px">Form analytical hypotheses</td><td data-en="AI Agent" data-ru="AI Agent" style="border:1px solid var(--line);padding:12px">AI Agent</td></tr><tr><td data-en="Execute SQL" data-ru="Выполнение SQL" style="border:1px solid var(--line);padding:12px">Execute SQL</td><td data-en="SQL Gateway" data-ru="SQL Gateway" style="border:1px solid var(--line);padding:12px">SQL Gateway</td></tr><tr><td data-en="Calculate financial metrics" data-ru="Расчёт финансовых показателей" style="border:1px solid var(--line);padding:12px">Calculate financial metrics</td><td data-en="Calculation Service" data-ru="Calculation Service" style="border:1px solid var(--line);padding:12px">Calculation Service</td></tr><tr><td data-en="Validate business rules" data-ru="Проверка бизнес-правил" style="border:1px solid var(--line);padding:12px">Validate business rules</td><td data-en="Validation Service" data-ru="Validation Service" style="border:1px solid var(--line);padding:12px">Validation Service</td></tr><tr><td data-en="Interpret results" data-ru="Интерпретация результатов" style="border:1px solid var(--line);padding:12px">Interpret results</td><td data-en="AI Agent" data-ru="AI Agent" style="border:1px solid var(--line);padding:12px">AI Agent</td></tr><tr><td data-en="Generate Excel or PDF" data-ru="Формирование Excel или PDF" style="border:1px solid var(--line);padding:12px">Generate Excel or PDF</td><td data-en="Reporting Service" data-ru="Reporting Service" style="border:1px solid var(--line);padding:12px">Reporting Service</td></tr><tr><td data-en="Approve critical decision" data-ru="Подтверждение критического решения" style="border:1px solid var(--line);padding:12px">Approve critical decision</td><td data-en="Human User" data-ru="Human User" style="border:1px solid var(--line);padding:12px">Human User</td></tr><tr><td data-en="Record operation in ERP" data-ru="Регистрация операции в ERP" style="border:1px solid var(--line);padding:12px">Record operation in ERP</td><td data-en="ERP Gateway" data-ru="ERP Gateway" style="border:1px solid var(--line);padding:12px">ERP Gateway</td></tr></table><p data-en="This is an example of responsibility allocation, not a list of implemented standard VerseOne agents." data-ru="Это пример распределения ответственности, а не перечень уже реализованных стандартных агентов VerseOne.">This is an example of responsibility allocation, not a list of implemented standard VerseOne agents.</p><h3 data-en="3. Business case: enterprise profitability analysis" data-ru="3. Практический бизнес-кейс: анализ прибыльности предприятия">3. Business case: enterprise profitability analysis</h3><pre class="mermaid">flowchart TD
+U[Financial Director: Why did margins decline?] &lt;--&gt; C[VerseOne Core]
+C &lt;--&gt; A[AI Analyst: hypotheses and analysis plan]
+C &lt;--&gt; S[SQL Gateway: sales and cost data]
+C &lt;--&gt; M[Calculation Service: margin calculation]
+C &lt;--&gt; V[Validation Service: metric validation]
+C &lt;--&gt; R[Reporting Service: report generation]</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+U[Financial Director: Why did margins decline?] &lt;--&gt; C[VerseOne Core]
+C &lt;--&gt; A[AI Analyst: hypotheses and analysis plan]
+C &lt;--&gt; S[SQL Gateway: sales and cost data]
+C &lt;--&gt; M[Calculation Service: margin calculation]
+C &lt;--&gt; V[Validation Service: metric validation]
+C &lt;--&gt; R[Reporting Service: report generation]</pre></details><p data-en="Suppose the CFO wants to identify the causes of declining margins for a product group. Conceptual scenario. All agents exchange messages through Core." data-ru="Предположим, финансовый директор хочет выяснить причины снижения маржинальности по группе товаров. Концептуальный сценарий. Все агенты обмениваются сообщениями через Core.">Suppose the CFO wants to identify the causes of declining margins for a product group. Conceptual scenario. All agents exchange messages through Core.</p><h3 data-en="4. AI-driven and rule-driven orchestration" data-ru="4. AI-оркестрация и детерминированная оркестрация">4. AI-driven and rule-driven orchestration</h3><pre class="mermaid">flowchart TD
+subgraph A[AI-driven orchestration]
+AC[AI Coordinator] &lt;--&gt; C1[VerseOne Core]
+C1 &lt;--&gt; S1[Specialized Agents]
+end
+subgraph B[Rule-driven orchestration]
+W[Workflow Service] &lt;--&gt; C2[VerseOne Core]
+C2 &lt;--&gt; S2[AI and Non-AI Agents]
+end</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+subgraph A[AI-driven orchestration]
+AC[AI Coordinator] &lt;--&gt; C1[VerseOne Core]
+C1 &lt;--&gt; S1[Specialized Agents]
+end
+subgraph B[Rule-driven orchestration]
+W[Workflow Service] &lt;--&gt; C2[VerseOne Core]
+C2 &lt;--&gt; S2[AI and Non-AI Agents]
+end</pre></details><p data-en="AI orchestration dynamically determines the sequence of actions. Rule-driven orchestration executes a formalized business process. Both models can coexist within the same communication infrastructure." data-ru="AI-оркестрация динамически определяет последовательность действий. Детерминированная оркестрация выполняет формализованный бизнес-процесс. Обе модели могут сосуществовать в рамках одной коммуникационной инфраструктуры.">AI orchestration dynamically determines the sequence of actions. Rule-driven orchestration executes a formalized business process. Both models can coexist within the same communication infrastructure.</p></section><section id="simulator"><h2 data-en="Economics" data-ru="Экономический аспект">Economics</h2><h3 data-en="Selective AI Usage — Cost Simulator" data-ru="Selective AI Usage — Cost Simulator">Selective AI Usage — Cost Simulator</h3><p><label data-en="Monthly operations" data-ru="Операций в месяц" for="ops">Monthly operations</label><br/><input id="ops" max="10000000" min="0" step="1" style="background:var(--surface);color:var(--text);border:1px solid var(--line);padding:10px;width:100%;max-width:300px;border-radius:6px" type="number" value="100000"/></p><p><label data-en="Operations requiring LLM (%)" data-ru="Доля операций, требующих LLM (%)" for="share">Operations requiring LLM (%)</label><br/><input id="share" max="100" min="0" step="1" style="background:var(--surface);color:var(--text);border:1px solid var(--line);padding:10px;width:100%;max-width:300px;border-radius:6px" type="number" value="25"/></p><p><label data-en="Cost per LLM call ($)" data-ru="Стоимость одного вызова LLM ($)" for="cost">Cost per LLM call ($)</label><br/><input id="cost" max="100" min="0" step="0.001" style="background:var(--surface);color:var(--text);border:1px solid var(--line);padding:10px;width:100%;max-width:300px;border-radius:6px" type="number" value="0.02"/></p><p><span data-en="LLM for every operation" data-ru="LLM для каждой операции">LLM for every operation</span> — <strong id="all"></strong></p><p><span data-en="Selective LLM usage" data-ru="Избирательное использование LLM">Selective LLM usage</span> — <strong id="selective"></strong></p><p><span data-en="Potential monthly inference savings" data-ru="Потенциальное сокращение расходов на инференс в месяц">Potential monthly inference savings</span> — <strong id="saving"></strong></p><p><span data-en="Percentage savings" data-ru="Доля сокращения расходов">Percentage savings</span> — <strong id="pct"></strong></p><p class="notice" data-en="Illustrative model: one LLM call per intelligent operation. Excludes conventional service costs, integration, operations and differences in result quality. Not a VerseOne TCO calculation." data-ru="Условная модель: один вызов LLM на интеллектуальную операцию. Не учитывает стоимость традиционных сервисов, интеграции, эксплуатации и различия в качестве результатов. Не является расчётом TCO VerseOne.">Illustrative model: one LLM call per intelligent operation. Excludes conventional service costs, integration, operations and differences in result quality. Not a VerseOne TCO calculation.</p><h2 data-en="Not every agent needs to be intelligent for the system to be intelligent." data-ru="Не каждый агент должен быть интеллектуальным, чтобы система могла решать интеллектуальные задачи.">Not every agent needs to be intelligent for the system to be intelligent.</h2></section><nav class="article-nav"><a data-en="← 04 / Inference" data-ru="← 04 / Инференс" href="inference.html">← 04 / Inference</a><a data-en="All notes" data-ru="Все статьи" href="../index.html#engineering">All notes</a><a data-en="06 / Asynchronous communication →" data-ru="06 / Асинхронные коммуникации →" href="async.html">06 / Asynchronous communication →</a></nav></main><script>function lang(l){document.documentElement.lang=l;document.title=(l==='ru'?'За пределами AI: неинтеллектуальные агенты в корпоративной архитектуре':'Beyond AI: Non-AI Agents in Enterprise Architecture')+' | VerseOne';document.querySelectorAll('[data-en][data-ru]').forEach(x=>x.textContent=x.dataset[l]);document.querySelectorAll('[data-lang]').forEach(x=>{x.classList.toggle('active',x.dataset.lang===l);x.setAttribute('aria-pressed',x.dataset.lang===l)});try{localStorage.setItem('verseone-language',l)}catch(e){}}document.querySelectorAll('[data-lang]').forEach(x=>x.onclick=()=>lang(x.dataset.lang));let l='en';try{l=localStorage.getItem('verseone-language')||'en'}catch(e){}lang(l==='ru'?'ru':'en');</script><script>function update(){const read=(id,max)=>Math.max(0,Math.min(max,Number(document.getElementById(id).value)||0));const a=read('ops',10000000)*read('cost',100),b=a*read('share',100)/100;const fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});for(const [id,v] of [['all',a],['selective',b],['saving',a-b]])document.getElementById(id).textContent=fmt.format(v);document.getElementById('pct').textContent=(a?((a-b)/a*100).toFixed(1):'0')+'%';}['ops','share','cost'].forEach(id=>document.getElementById(id).addEventListener('input',update));update();</script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"dark",securityLevel:"strict"});</script></body></html>

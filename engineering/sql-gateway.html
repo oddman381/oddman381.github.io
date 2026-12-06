@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>SQL Gateway: Connecting AI to Enterprise Data | VerseOne</title><style>
+:root {
+  --bg:#080e19;
+  --surface:#101a2a;
+  --blue:#829eff;
+  --text:#e8efff;
+  --muted:#99a9c0;
+  --line:#293850;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+}
+
+a {color:inherit;text-decoration:none}
+
+.container {
+  max-width:1080px;
+  margin:auto;
+  padding:0 25px;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(8,14,25,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+
+nav {
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:850;
+  letter-spacing:-1.5px;
+}
+
+.logo span {color:var(--blue)}
+
+.links {
+  display:flex;
+  gap:17px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.links a:hover {color:white}
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.lang-switch {
+  display:flex;
+  gap:3px;
+  padding:3px;
+  background:#111d30;
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+
+.lang-switch button {
+  border:0;
+  background:transparent;
+  color:#8291aa;
+  padding:5px 8px;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.lang-switch button.active {
+  background:#334b80;
+  color:white;
+}
+
+.button {
+  display:inline-block;
+  padding:10px 16px;
+  background:#718cf0;
+  border-radius:5px;
+  color:white;
+  font-size:11px;
+  font-weight:750;
+}
+
+.hero {
+  padding:100px 0 75px;
+  background:radial-gradient(
+    ellipse at 80% 0%,
+    #263c7650,
+    transparent 55%
+  );
+}
+
+.eyebrow {
+  color:#91aaff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(43px,7vw,76px);
+  letter-spacing:-4px;
+  line-height:1.04;
+  margin:23px 0;
+  max-width:850px;
+}
+
+.gradient {
+  background:linear-gradient(100deg,#8eacff,#b7a1ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.lead {
+  color:#a8b5ca;
+  font-size:16px;
+  max-width:680px;
+  line-height:1.9;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:26px;
+}
+
+.secondary {
+  border:1px solid #34415a;
+  border-radius:5px;
+  padding:9px 15px;
+  font-size:11px;
+}
+
+.section {
+  padding:75px 0;
+  border-top:1px solid #253147;
+}
+
+h2 {
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.2;
+  letter-spacing:-1.8px;
+  margin:12px 0;
+}
+
+.description {
+  font-size:13px;
+  color:var(--muted);
+  max-width:700px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.grid3 {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin-top:30px;
+}
+
+.card {
+  padding:22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:#748de2;
+  transform:translateY(-2px);
+}
+
+h3 {
+  font-size:14px;
+  margin:10px 0 5px;
+}
+
+.card p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.85;
+}
+
+.num {
+  font:11px ui-monospace,monospace;
+  color:var(--blue);
+}
+
+.diagram {
+  margin-top:30px;
+  padding:24px;
+  background:#0c1524;
+  border:1px solid #354765;
+  border-radius:9px;
+}
+
+.node {
+  background:#14233a;
+  border:1px solid #50678c;
+  border-radius:5px;
+  padding:14px;
+  text-align:center;
+  font:700 11px ui-monospace,monospace;
+  color:#d8e4ff;
+}
+
+.node small {
+  display:block;
+  color:#8194b6;
+  font:10px Arial,sans-serif;
+  margin-top:3px;
+}
+
+.connector {
+  height:23px;
+  width:1px;
+  background:#829eff;
+  margin:auto;
+}
+
+.branch {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.branch3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.label {
+  font:9px ui-monospace,monospace;
+  color:#8198c4;
+  letter-spacing:1px;
+}
+
+.pill {
+  display:inline-block;
+  border:1px solid #425779;
+  border-radius:4px;
+  padding:4px 8px;
+  color:#adc3ed;
+  font-size:9px;
+  margin-top:10px;
+}
+
+.terminal {
+  background:#070d17;
+  border:1px solid #293750;
+  border-radius:7px;
+  padding:20px;
+  margin-top:22px;
+  overflow-x:auto;
+  color:#a8c0ed;
+  font:11px/2 ui-monospace,monospace;
+  white-space:pre;
+}
+
+.cta {
+  padding:55px 20px;
+  text-align:center;
+  background:radial-gradient(
+    ellipse at 50% 0%,
+    #394d8a50,
+    transparent 70%
+  ),#111c2e;
+  border:1px solid #34425d;
+  border-radius:9px;
+}
+
+footer {
+  border-top:1px solid #29364c;
+  padding:30px 0;
+  color:#8e9db4;
+  font-size:11px;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:800px) {
+  .links {display:none}
+}
+
+@media(max-width:700px) {
+  .grid,.grid3 {grid-template-columns:1fr}
+  h1 {letter-spacing:-2px}
+  .hero {padding:75px 0 55px}
+  .section {padding:55px 0}
+  .branch,.branch3 {grid-template-columns:1fr}
+  .container {padding:0 18px}
+}
+
+/* Illustration layout */
+.visual-intro {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:30px;}
+.visual-copy {min-width:0;}
+.visual-art {margin:0;min-width:0;}
+.visual-art img {display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
+.visual-art figcaption {font-size:10px;color:var(--muted);margin-top:8px;}
+.hero .visual-intro {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;}
+.hero .visual-intro h1 {font-size:clamp(36px,4.7vw,60px);letter-spacing:-2.5px;}
+.hero .visual-art img {box-shadow:0 16px 60px #0005;}
+section[id] {scroll-margin-top:80px;}
+@media(max-width:800px){.visual-intro,.hero .visual-intro {grid-template-columns:1fr;gap:22px;}.hero .visual-intro h1 {font-size:clamp(38px,8vw,60px);}}
+@media(max-width:380px){.nav-right {gap:6px;} nav {gap:8px;} .nav-right .button {padding:8px;}}
+
+ .notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}.notes-grid a{display:block}.notes-grid h3{font-size:17px}.notes-grid p{font-size:13px}.notes-grid .num{display:block;margin-bottom:8px}.article{max-width:820px;margin:auto;padding:70px 20px}.article h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px}.article h2{font-size:24px;letter-spacing:-.4px;margin-top:36px}.article p{font-size:16px;line-height:1.85;color:#b8c5d9}.article pre{overflow:auto;background:#0c1524;padding:20px;border:1px solid #354765;border-radius:8px}.article nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.article .notice{border-left:3px solid #829eff;padding-left:15px;font-size:13px}.article input{width:100%;padding:8px;background:#14233a;color:white;border:1px solid #50678c;border-radius:5px}.article label{display:block;margin:12px 0}.article output{font-size:24px;color:#b7a1ff}@media(max-width:700px){.notes-grid{grid-template-columns:1fr}}
+.article p{margin:14px 0}.article ul,.article ol{padding-left:24px;margin:12px 0;color:#b8c5d9;line-height:1.85}.article li{margin:5px 0}.article .toc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 24px;margin:30px 0}.article .toc h2{margin:0 0 10px;font-size:19px}.article a{color:var(--blue)}.article a:hover{text-decoration:underline}.article .diagram{margin:20px 0}.article .diagram h3{font-size:18px}.article .mermaid{margin:18px 0;text-align:center}.article .mermaid svg{max-width:100%;height:auto}.article summary{cursor:pointer;color:var(--blue);margin:12px 0}.article .article-nav{border-top:1px solid var(--line);margin-top:36px;padding-top:18px}.article section{scroll-margin-top:90px}.article .notice{margin:24px 0}.article h1{line-height:1.15}.article .lead{font-size:14px}</style></head><body><header><nav class="container"><a class="logo" href="../index.html">verse<span>one</span></a><div class="lang-switch"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div></nav></header><main class="article"><div class="eyebrow">ENGINEERING NOTE / 03</div><h1 data-en="SQL Gateway: Connecting AI to Enterprise Data" data-ru="SQL Gateway: интеграция искусственного интеллекта с корпоративными платформами данных">SQL Gateway: Connecting AI to Enterprise Data</h1><p class="lead" data-en="Engineering note · Data architecture" data-ru="Архитектурная статья · Архитектура данных">Engineering note · Data architecture</p><p class="notice" data-en="Workload management, security, DBMS adapters and SQL Gateway internals are target architecture, not confirmed current implementation." data-ru="Управление нагрузкой, безопасность, адаптеры СУБД и внутреннее устройство SQL Gateway рассматриваются как целевая архитектура, а не подтверждённая текущая реализация.">Workload management, security, DBMS adapters and SQL Gateway internals are target architecture, not confirmed current implementation.</p><aside class="toc"><h2 data-en="Contents" data-ru="Содержание">Contents</h2><ol><li><a data-en="The challenge of accessing enterprise data" data-ru="Проблема доступа к корпоративным данным" href="#section-1">The challenge of accessing enterprise data</a></li><li><a data-en="SQL Gateway as an architectural component" data-ru="SQL Gateway как архитектурный компонент" href="#section-2">SQL Gateway as an architectural component</a></li><li><a data-en="AI as a new data consumer" data-ru="AI как новый потребитель данных" href="#section-3">AI as a new data consumer</a></li><li><a data-en="Universal access" data-ru="Универсальность доступа" href="#section-4">Universal access</a></li><li><a data-en="Asynchronous query execution" data-ru="Асинхронное выполнение запросов" href="#section-5">Asynchronous query execution</a></li><li><a data-en="Query results as artifacts" data-ru="Результаты запросов как артефакты" href="#section-6">Query results as artifacts</a></li><li><a data-en="Integration with different data platforms" data-ru="Интеграция с различными платформами данных" href="#section-7">Integration with different data platforms</a></li><li><a data-en="Workload management" data-ru="Управление вычислительной нагрузкой" href="#section-8">Workload management</a></li><li><a data-en="Access security" data-ru="Безопасность доступа" href="#section-9">Access security</a></li><li><a data-en="Architectural trade-offs" data-ru="Архитектурные компромиссы" href="#section-10">Architectural trade-offs</a></li><li><a data-en="Conclusion" data-ru="Заключение" href="#section-11">Conclusion</a></li><li><a data-en="Architecture diagrams" data-ru="Архитектурные иллюстрации" href="#diagrams">Architecture diagrams</a></li><li><a data-en="Difference from Text-to-SQL" data-ru="Отличие от Text-to-SQL" href="#comparison">Difference from Text-to-SQL</a></li></ol></aside><section id="section-1"><h2 data-en="The challenge of accessing enterprise data" data-ru="Проблема доступа к корпоративным данным">The challenge of accessing enterprise data</h2><p data-en="Modern enterprises have sophisticated data storage and processing infrastructure, including enterprise data warehouses, Data Lakes, Lakehouses, operational databases and distributed analytical systems." data-ru="Современные предприятия располагают развитой инфраструктурой хранения и обработки данных. Она включает корпоративные хранилища, Data Lake, Lakehouse, операционные базы данных и распределённые аналитические системы.">Modern enterprises have sophisticated data storage and processing infrastructure, including enterprise data warehouses, Data Lakes, Lakehouses, operational databases and distributed analytical systems.</p><p data-en="These platforms were built primarily for traditional consumers: analysts, BI systems, applications and integration processes." data-ru="Эти платформы создавались преимущественно для традиционных потребителей: аналитиков, BI-систем, прикладных программ и интеграционных процессов.">These platforms were built primarily for traditional consumers: analysts, BI systems, applications and integration processes.</p><p data-en="The emergence of AI agents creates a new class of enterprise data consumers." data-ru="Появление AI-агентов формирует новый класс потребителей корпоративных данных.">The emergence of AI agents creates a new class of enterprise data consumers.</p><p data-en="However, giving agents direct database access introduces several architectural challenges:" data-ru="Однако предоставление агентам непосредственного доступа к базам данных создаёт ряд архитектурных проблем:">However, giving agents direct database access introduces several architectural challenges:</p><ul><li data-en="Managing credentials and permissions." data-ru="Управление учётными данными и полномочиями.">Managing credentials and permissions.</li><li data-en="Controlling executed queries." data-ru="Контроль выполняемых запросов.">Controlling executed queries.</li><li data-en="Managing computational workloads." data-ru="Управление вычислительной нагрузкой.">Managing computational workloads.</li><li data-en="Handling large result sets." data-ru="Обработка больших объёмов результатов.">Handling large result sets.</li><li data-en="Auditing data access." data-ru="Аудит обращений к данным.">Auditing data access.</li><li data-en="Agent dependence on specific DBMS characteristics." data-ru="Зависимость агентов от особенностей конкретных СУБД.">Agent dependence on specific DBMS characteristics.</li></ul><p data-en="An intermediary service is needed to separate data consumers from access mechanisms." data-ru="Возникает необходимость в промежуточном сервисе, отделяющем потребителей данных от механизмов доступа к ним.">An intermediary service is needed to separate data consumers from access mechanisms.</p></section><section id="section-2"><h2 data-en="SQL Gateway as an architectural component" data-ru="SQL Gateway как архитектурный компонент">SQL Gateway as an architectural component</h2><p data-en="In VerseOne architecture, SQL Gateway is an independent software service providing access to data platforms through the communication infrastructure." data-ru="В архитектуре VerseOne SQL Gateway рассматривается как независимый программный сервис, предоставляющий доступ к платформам данных через коммуникационную инфраструктуру.">In VerseOne architecture, SQL Gateway is an independent software service providing access to data platforms through the communication infrastructure.</p><p data-en="Its basic functionality is to receive a message containing a SQL query, execute it and return the result to the sender." data-ru="Его базовая функциональность заключается в получении сообщения с SQL-запросом, выполнении запроса и возвращении результата отправителю.">Its basic functionality is to receive a message containing a SQL query, execute it and return the result to the sender.</p><p data-en="SQL Gateway does not need to use artificial intelligence. Its logic can be entirely deterministic." data-ru="SQL Gateway не обязан использовать искусственный интеллект. Его логика может быть полностью детерминированной.">SQL Gateway does not need to use artificial intelligence. Its logic can be entirely deterministic.</p><p data-en="Query formulation, interpretation of results and decision-making remain the responsibility of the data consumer." data-ru="Формирование SQL-запроса, интерпретация результатов и принятие решений остаются ответственностью потребителя данных.">Query formulation, interpretation of results and decision-making remain the responsibility of the data consumer.</p><p data-en="This separates three functional areas:" data-ru="Таким образом, разделяются три функциональные области:">This separates three functional areas:</p><ul><li data-en="Query formulation." data-ru="Формирование запроса.">Query formulation.</li><li data-en="Query execution." data-ru="Выполнение запроса.">Query execution.</li><li data-en="Result interpretation." data-ru="Интерпретация результата.">Result interpretation.</li></ul><p data-en="Each can be implemented by an independent component." data-ru="Каждая из них может быть реализована независимым компонентом.">Each can be implemented by an independent component.</p></section><section id="section-3"><h2 data-en="AI as a new data consumer" data-ru="AI как новый потребитель данных">AI as a new data consumer</h2><p data-en="In traditional enterprise warehouse architecture, BI systems, analytical applications and users act as data consumers." data-ru="В традиционной архитектуре корпоративного хранилища BI-системы, аналитические приложения и пользователи выступают потребителями данных.">In traditional enterprise warehouse architecture, BI systems, analytical applications and users act as data consumers.</p><p data-en="An AI agent becomes another consumer." data-ru="AI-агент становится ещё одним потребителем.">An AI agent becomes another consumer.</p><p data-en="From this perspective, adopting artificial intelligence does not require a fundamental change to data storage architecture." data-ru="С этой точки зрения внедрение искусственного интеллекта не требует фундаментального изменения архитектуры хранения данных.">From this perspective, adopting artificial intelligence does not require a fundamental change to data storage architecture.</p><p data-en="A new way to interact with existing infrastructure is needed." data-ru="Необходимо обеспечить новый способ взаимодействия с существующей инфраструктурой.">A new way to interact with existing infrastructure is needed.</p><p data-en="SQL Gateway enables integration of AI agents with enterprise data platforms without requiring data to be moved into specialized AI stores or separate copies to be created for every agent." data-ru="SQL Gateway позволяет интегрировать AI-агентов с корпоративными платформами данных без обязательного переноса данных в специализированные AI-хранилища или создания отдельных копий для каждого агента.">SQL Gateway enables integration of AI agents with enterprise data platforms without requiring data to be moved into specialized AI stores or separate copies to be created for every agent.</p><p data-en="Existing data management, security and computing resource controls can still be used." data-ru="При этом сохраняется возможность использования существующих механизмов управления данными, безопасности и вычислительными ресурсами.">Existing data management, security and computing resource controls can still be used.</p></section><section id="section-4"><h2 data-en="Universal access" data-ru="Универсальность доступа">Universal access</h2><p data-en="A fundamental feature of VerseOne is that AI mediation is not mandatory." data-ru="Принципиальной особенностью VerseOne является отсутствие обязательного посредничества искусственного интеллекта.">A fundamental feature of VerseOne is that AI mediation is not mandatory.</p><p data-en="A user can formulate a SQL query independently and send it directly to SQL Gateway." data-ru="Пользователь может самостоятельно сформировать SQL-запрос и отправить его непосредственно SQL Gateway.">A user can formulate a SQL query independently and send it directly to SQL Gateway.</p><p data-en="An AI agent can use the same service to obtain data needed for an analytical task." data-ru="AI-агент может использовать тот же сервис для получения данных, необходимых для выполнения аналитической задачи.">An AI agent can use the same service to obtain data needed for an analytical task.</p><p data-en="Another software service can access SQL Gateway as part of an automated business process." data-ru="Другой программный сервис может обращаться к SQL Gateway в рамках автоматизированного бизнес-процесса.">Another software service can access SQL Gateway as part of an automated business process.</p><p data-en="All these cases use the same communication infrastructure." data-ru="Во всех случаях используется одна коммуникационная инфраструктура.">All these cases use the same communication infrastructure.</p><p data-en="SQL Gateway is therefore not a specialized tool for a particular language model or agent framework. It is an independent data access service." data-ru="Таким образом, SQL Gateway не является специализированным инструментом конкретной языковой модели или агентного фреймворка. Он представляет собой самостоятельный сервис доступа к данным.">SQL Gateway is therefore not a specialized tool for a particular language model or agent framework. It is an independent data access service.</p></section><section id="section-5"><h2 data-en="Asynchronous query execution" data-ru="Асинхронное выполнение запросов">Asynchronous query execution</h2><p data-en="Enterprise analytical queries can take anywhere from seconds to hours." data-ru="Корпоративные аналитические запросы могут выполняться от нескольких секунд до нескольких часов.">Enterprise analytical queries can take anywhere from seconds to hours.</p><p data-en="Their duration depends on data volume, computational complexity, available resources and current platform load." data-ru="Их продолжительность зависит от объёма обрабатываемых данных, сложности вычислений, доступных ресурсов и текущей нагрузки на платформу.">Their duration depends on data volume, computational complexity, available resources and current platform load.</p><p data-en="Synchronous interaction does not always suit such operations." data-ru="Синхронная модель взаимодействия не всегда соответствует характеру таких операций.">Synchronous interaction does not always suit such operations.</p><p data-en="VerseOne communication architecture makes an asynchronous model possible:" data-ru="Коммуникационная архитектура VerseOne позволяет построить асинхронную модель:">VerseOne communication architecture makes an asynchronous model possible:</p><ol><li data-en="The consumer sends a message containing the query." data-ru="Потребитель отправляет сообщение с запросом.">The consumer sends a message containing the query.</li><li data-en="SQL Gateway accepts the query for processing." data-ru="SQL Gateway принимает запрос к обработке.">SQL Gateway accepts the query for processing.</li><li data-en="The data platform performs the required computations." data-ru="Платформа данных выполняет необходимые вычисления.">The data platform performs the required computations.</li><li data-en="SQL Gateway prepares the result." data-ru="SQL Gateway формирует результат.">SQL Gateway prepares the result.</li><li data-en="The result is returned in a separate message." data-ru="Результат возвращается отдельным сообщением.">The result is returned in a separate message.</li></ol><p data-en="With an appropriate query processing protocol, the consumer does not need to maintain an active database connection throughout the operation." data-ru="При соответствующей реализации протокола обработки запросов потребителю не требуется поддерживать активное соединение с базой данных на протяжении всей операции.">With an appropriate query processing protocol, the consumer does not need to maintain an active database connection throughout the operation.</p><p data-en="Asynchrony also enables queue management, concurrency limits and independent component scaling." data-ru="Асинхронность также создаёт предпосылки для управления очередями, ограничения параллелизма и независимого масштабирования компонентов.">Asynchrony also enables queue management, concurrency limits and independent component scaling.</p></section><section id="section-6"><h2 data-en="Query results as artifacts" data-ru="Результаты запросов как артефакты">Query results as artifacts</h2><p data-en="An analytical query result may contain a substantial volume of data." data-ru="Результат аналитического запроса может содержать значительный объём данных.">An analytical query result may contain a substantial volume of data.</p><p data-en="Transmitting it solely as message text or inserting it directly into a language model context is not always a rational choice." data-ru="Передача такого результата исключительно в виде текста сообщения или непосредственное включение его в контекст языковой модели не всегда является рациональным решением.">Transmitting it solely as message text or inserting it directly into a language model context is not always a rational choice.</p><p data-en="In VerseOne, query results can be transferred as files." data-ru="В VerseOne результаты запросов могут передаваться в виде файлов.">In VerseOne, query results can be transferred as files.</p><p data-en="This separates communication from processing the retrieved data." data-ru="Это позволяет разделить коммуникацию и обработку полученных данных.">This separates communication from processing the retrieved data.</p><p data-en="A file can be delivered to a user, processed by a specialized computing service or used by an AI agent for further analysis." data-ru="Файл может быть передан пользователю, обработан специализированным вычислительным сервисом или использован AI-агентом для дальнейшего анализа.">A file can be delivered to a user, processed by a specialized computing service or used by an AI agent for further analysis.</p><p data-en="Depending on requirements, different result formats can be used, such as CSV, JSON or Parquet." data-ru="В зависимости от требований могут применяться различные форматы представления результатов, например CSV, JSON или Parquet.">Depending on requirements, different result formats can be used, such as CSV, JSON or Parquet.</p><p data-en="The format, volume and processing method must be defined by the application contract between participants." data-ru="При этом формат, объём и способ обработки результата должны определяться прикладным контрактом между участниками системы.">The format, volume and processing method must be defined by the application contract between participants.</p><p data-en="A language model should not become a universal mechanism for processing all enterprise data." data-ru="Языковая модель не должна становиться универсальным механизмом обработки всех корпоративных данных.">A language model should not become a universal mechanism for processing all enterprise data.</p><p data-en="Aggregation, filtering and bulk computations are best performed by specialized data platforms, leaving interpretation, planning and drawing conclusions to the language model." data-ru="Для агрегации, фильтрации и массовых вычислений целесообразно использовать специализированные платформы обработки данных, оставляя языковой модели задачи интерпретации, планирования и формирования выводов.">Aggregation, filtering and bulk computations are best performed by specialized data platforms, leaving interpretation, planning and drawing conclusions to the language model.</p></section><section id="section-7"><h2 data-en="Integration with different data platforms" data-ru="Интеграция с различными платформами данных">Integration with different data platforms</h2><p data-en="SQL Gateway does not mandate a particular data storage architecture." data-ru="SQL Gateway не предполагает обязательного использования конкретной архитектуры хранения данных.">SQL Gateway does not mandate a particular data storage architecture.</p><p data-en="Potential target systems include:" data-ru="В качестве целевых систем могут рассматриваться:">Potential target systems include:</p><ul><li data-en="Relational DBMSs." data-ru="Реляционные СУБД.">Relational DBMSs.</li><li data-en="MPP data warehouses." data-ru="MPP-хранилища.">MPP data warehouses.</li><li data-en="Columnar analytical databases." data-ru="Колоночные аналитические СУБД.">Columnar analytical databases.</li><li data-en="Distributed SQL engines." data-ru="Распределённые SQL-движки.">Distributed SQL engines.</li><li data-en="Lakehouse platforms." data-ru="Lakehouse-платформы.">Lakehouse platforms.</li></ul><p data-en="Potential integrations include PostgreSQL, Greenplum, ClickHouse and Trino working with Apache Iceberg tables." data-ru="Например, потенциальными вариантами интеграции являются PostgreSQL, Greenplum, ClickHouse и Trino, работающий с таблицами Apache Iceberg.">Potential integrations include PostgreSQL, Greenplum, ClickHouse and Trino working with Apache Iceberg tables.</p><p data-en="A specialized adapter can be implemented for each platform, accounting for connection details, SQL dialect, resource management and result processing." data-ru="Для каждой платформы может быть реализован специализированный адаптер, учитывающий особенности подключения, SQL-диалекта, управления ресурсами и обработки результатов.">A specialized adapter can be implemented for each platform, accounting for connection details, SQL dialect, resource management and result processing.</p><p data-en="A unified communication interface does not imply complete uniformity of data platform capabilities." data-ru="Унификация коммуникационного интерфейса не означает полной унификации возможностей различных платформ данных.">A unified communication interface does not imply complete uniformity of data platform capabilities.</p></section><section id="section-8"><h2 data-en="Workload management" data-ru="Управление вычислительной нагрузкой">Workload management</h2><p data-en="Widespread adoption of AI agents in enterprise infrastructure may change the nature of data platform workloads." data-ru="Массовое появление AI-агентов в корпоративной инфраструктуре способно изменить характер нагрузки на платформы данных.">Widespread adoption of AI agents in enterprise infrastructure may change the nature of data platform workloads.</p><p data-en="Unlike a traditional user, an agent can automatically generate sequences of queries, repeat operations and initiate additional computations based on intermediate results." data-ru="В отличие от традиционного пользователя, агент может автоматически формировать последовательности запросов, повторять операции и инициировать дополнительные вычисления на основании промежуточных результатов.">Unlike a traditional user, an agent can automatically generate sequences of queries, repeat operations and initiate additional computations based on intermediate results.</p><p data-en="This creates a risk of uncontrolled resource consumption." data-ru="Это создаёт риск неконтролируемого потребления ресурсов.">This creates a risk of uncontrolled resource consumption.</p><p data-en="SQL Gateway can become one enforcement point for workload management policies:" data-ru="SQL Gateway может стать одной из точек реализации политик управления нагрузкой:">SQL Gateway can become one enforcement point for workload management policies:</p><ul><li data-en="Limiting concurrent queries." data-ru="Ограничение количества параллельных запросов.">Limiting concurrent queries.</li><li data-en="Setting maximum execution time." data-ru="Установка максимального времени выполнения.">Setting maximum execution time.</li><li data-en="Limiting returned data volume." data-ru="Ограничение объёма возвращаемых данных.">Limiting returned data volume.</li><li data-en="Managing query priorities." data-ru="Управление приоритетами запросов.">Managing query priorities.</li><li data-en="Rate limiting individual consumers." data-ru="Ограничение интенсивности обращений отдельных потребителей.">Rate limiting individual consumers.</li><li data-en="Routing queries to appropriate computing resources." data-ru="Маршрутизация запросов к соответствующим вычислительным ресурсам.">Routing queries to appropriate computing resources.</li></ul><p data-en="SQL Gateway should not replace native resource management mechanisms of the data platform." data-ru="При этом SQL Gateway не должен заменять встроенные механизмы управления ресурсами платформы данных.">SQL Gateway should not replace native resource management mechanisms of the data platform.</p><p data-en="Its role is to complement them with policies tailored to this new class of consumers." data-ru="Его задача — дополнить их политиками, учитывающими специфику нового класса потребителей.">Its role is to complement them with policies tailored to this new class of consumers.</p></section><section id="section-9"><h2 data-en="Access security" data-ru="Безопасность доступа">Access security</h2><p data-en="SQL Gateway introduces an additional architectural control point for enterprise data access." data-ru="SQL Gateway создаёт дополнительную архитектурную точку контроля доступа к корпоративным данным.">SQL Gateway introduces an additional architectural control point for enterprise data access.</p><p data-en="However, the mere presence of an intermediary service does not guarantee security." data-ru="Однако само наличие промежуточного сервиса не гарантирует безопасность.">However, the mere presence of an intermediary service does not guarantee security.</p><p data-en="Production use requires identification of the request initiator, permission checks, restrictions on allowed operations, auditing and protection of results." data-ru="Для промышленного применения необходимо предусмотреть идентификацию инициатора запроса, проверку полномочий, ограничение допустимых операций, аудит и защиту результатов.">Production use requires identification of the request initiator, permission checks, restrictions on allowed operations, auditing and protection of results.</p><p data-en="Preserving authorization context across interactions between multiple agents is particularly important." data-ru="Особое значение имеет сохранение контекста полномочий при взаимодействии нескольких агентов.">Preserving authorization context across interactions between multiple agents is particularly important.</p><p data-en="If a user initiates a task and an AI agent formulates the SQL query, the agent must not automatically obtain broader permissions than those allowed for the operation." data-ru="Если пользователь инициирует задачу, а AI-агент формирует SQL-запрос, агент не должен автоматически получать более широкие полномочия, чем предусмотрено для соответствующей операции.">If a user initiates a task and an AI agent formulates the SQL query, the agent must not automatically obtain broader permissions than those allowed for the operation.</p><p data-en="Controls must remain deterministic and must not depend solely on language model decisions." data-ru="Механизмы контроля должны оставаться детерминированными и не зависеть исключительно от решений языковой модели.">Controls must remain deterministic and must not depend solely on language model decisions.</p><p data-en="Final data access restrictions must also be enforced by the data platform itself." data-ru="Окончательное разграничение доступа к данным должно обеспечиваться также средствами самой платформы данных.">Final data access restrictions must also be enforced by the data platform itself.</p></section><section id="section-10"><h2 data-en="Architectural trade-offs" data-ru="Архитектурные компромиссы">Architectural trade-offs</h2><p data-en="Introducing SQL Gateway adds another infrastructure component." data-ru="Введение SQL Gateway создаёт дополнительный инфраструктурный компонент.">Introducing SQL Gateway adds another infrastructure component.</p><p data-en="This increases network interactions, complicates operations and introduces additional availability, performance and security requirements." data-ru="Это увеличивает количество сетевых взаимодействий, усложняет эксплуатацию и предъявляет дополнительные требования к доступности, производительности и безопасности.">This increases network interactions, complicates operations and introduces additional availability, performance and security requirements.</p><p data-en="Transferring large results through the communication infrastructure may place substantial load on the network and file storage subsystem." data-ru="Передача больших результатов через коммуникационную инфраструктуру может создавать существенную нагрузку на сеть и подсистему хранения файлов.">Transferring large results through the communication infrastructure may place substantial load on the network and file storage subsystem.</p><p data-en="Furthermore, a universal access interface does not eliminate differences between SQL dialects, security models and individual DBMS capabilities." data-ru="Кроме того, универсальный интерфейс доступа не устраняет различия между SQL-диалектами, моделями безопасности и возможностями отдельных СУБД.">Furthermore, a universal access interface does not eliminate differences between SQL dialects, security models and individual DBMS capabilities.</p><p data-en="SQL Gateway should therefore be regarded not as a mandatory replacement for existing data access mechanisms, but as an additional integration interface for distributed agent systems." data-ru="Поэтому SQL Gateway целесообразно рассматривать не как обязательную замену существующих механизмов доступа к данным, а как дополнительный интеграционный интерфейс для распределённых агентных систем.">SQL Gateway should therefore be regarded not as a mandatory replacement for existing data access mechanisms, but as an additional integration interface for distributed agent systems.</p></section><section id="section-11"><h2 data-en="Conclusion" data-ru="Заключение">Conclusion</h2><p data-en="Integrating artificial intelligence with enterprise data is not only an AI application development challenge but also a data architecture challenge." data-ru="Интеграция искусственного интеллекта с корпоративными данными представляет собой не только задачу разработки AI-приложений, но и задачу архитектуры данных.">Integrating artificial intelligence with enterprise data is not only an AI application development challenge but also a data architecture challenge.</p><p data-en="New consumers require reconsidering access mechanisms, workload management, security and result transfer." data-ru="Появление новых потребителей требует пересмотра механизмов доступа, управления вычислительной нагрузкой, безопасности и передачи результатов.">New consumers require reconsidering access mechanisms, workload management, security and result transfer.</p><p data-en="SQL Gateway in VerseOne architecture separates intelligent processing from query execution and enables existing data platforms to be used in a distributed interaction environment." data-ru="SQL Gateway в архитектуре VerseOne позволяет отделить интеллектуальную обработку от выполнения запросов и использовать существующие платформы данных в распределённой среде взаимодействия.">SQL Gateway in VerseOne architecture separates intelligent processing from query execution and enables existing data platforms to be used in a distributed interaction environment.</p><p data-en="Enterprise data remains in specialized storage and processing systems." data-ru="Корпоративные данные остаются в специализированных системах хранения и обработки.">Enterprise data remains in specialized storage and processing systems.</p><p data-en="Computations take place where they are most efficient." data-ru="Вычисления выполняются там, где это наиболее эффективно.">Computations take place where they are most efficient.</p><p data-en="Artificial intelligence becomes one consumer of enterprise infrastructure rather than its replacement." data-ru="Искусственный интеллект становится одним из потребителей корпоративной инфраструктуры, а не её заменой.">Artificial intelligence becomes one consumer of enterprise infrastructure rather than its replacement.</p></section><section id="diagrams"><h2 data-en="Architecture diagrams" data-ru="Архитектурные иллюстрации">Architecture diagrams</h2><h3 data-en="1. AI as a new class of data consumers" data-ru="1. AI как новый класс потребителей данных">1. AI as a new class of data consumers</h3><p data-en="Traditional consumers continue using the data platform. VerseOne adds a new communication access interface." data-ru="Традиционные потребители продолжают работать с платформой данных. VerseOne добавляет новый коммуникационный интерфейс доступа.">Traditional consumers continue using the data platform. VerseOne adds a new communication access interface.</p><pre class="mermaid">flowchart TD
+ BI[BI Systems] &lt;--&gt; D[Enterprise Data Platform]
+ APP[Applications] &lt;--&gt; D
+ AN[Analysts] &lt;--&gt; D
+ D &lt;--&gt; G[SQL Gateway]
+ G &lt;--&gt; C[VerseOne Core]
+ C &lt;--&gt; A[AI Agents]
+ C &lt;--&gt; U[Human Users]
+ C &lt;--&gt; N[Non-AI Agents]</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+ BI[BI Systems] &lt;--&gt; D[Enterprise Data Platform]
+ APP[Applications] &lt;--&gt; D
+ AN[Analysts] &lt;--&gt; D
+ D &lt;--&gt; G[SQL Gateway]
+ G &lt;--&gt; C[VerseOne Core]
+ C &lt;--&gt; A[AI Agents]
+ C &lt;--&gt; U[Human Users]
+ C &lt;--&gt; N[Non-AI Agents]</pre></details><h3 data-en="2. Separating intelligent processing and computation" data-ru="2. Разделение интеллектуальной обработки и вычислений">2. Separating intelligent processing and computation</h3><p data-en="The LLM formulates the analytical task. The data platform performs bulk computations." data-ru="LLM формирует аналитическую задачу. Платформа данных выполняет массовые вычисления.">The LLM formulates the analytical task. The data platform performs bulk computations.</p><pre class="mermaid">flowchart TD
+ A[AI Agent] &lt;--&gt; I[LLM Inference]
+ A &lt;--&gt;|SQL and result file| C[VerseOne Core]
+ C &lt;--&gt; G[SQL Gateway]
+ G &lt;--&gt; D[Data Platform]
+ D --&gt; F[Filtering / aggregation / joins]</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+ A[AI Agent] &lt;--&gt; I[LLM Inference]
+ A &lt;--&gt;|SQL and result file| C[VerseOne Core]
+ C &lt;--&gt; G[SQL Gateway]
+ G &lt;--&gt; D[Data Platform]
+ D --&gt; F[Filtering / aggregation / joins]</pre></details><h3 data-en="3. Asynchronous query execution" data-ru="3. Асинхронный сценарий выполнения запроса">3. Asynchronous query execution</h3><p data-en="The result is returned in a separate message." data-ru="Результат возвращается отдельным сообщением.">The result is returned in a separate message.</p><pre class="mermaid">sequenceDiagram
+ participant U as User / Agent
+ participant C as VerseOne Core
+ participant G as SQL Gateway
+ participant D as Data Platform
+ U-&gt;&gt;C: SQL request message
+ C-&gt;&gt;G: Deliver request
+ G-&gt;&gt;D: Execute SQL
+ Note over D: Query processing
+ D--&gt;&gt;G: Result set
+ Note over G: Generate result file
+ G-&gt;&gt;C: Result message + file
+ C-&gt;&gt;U: Deliver result</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>sequenceDiagram
+ participant U as User / Agent
+ participant C as VerseOne Core
+ participant G as SQL Gateway
+ participant D as Data Platform
+ U-&gt;&gt;C: SQL request message
+ C-&gt;&gt;G: Deliver request
+ G-&gt;&gt;D: Execute SQL
+ Note over D: Query processing
+ D--&gt;&gt;G: Result set
+ Note over G: Generate result file
+ G-&gt;&gt;C: Result message + file
+ C-&gt;&gt;U: Deliver result</pre></details><h3 data-en="4. Target SQL Gateway architecture" data-ru="4. Целевая архитектура SQL Gateway">4. Target SQL Gateway architecture</h3><p data-en="Proposed component architecture for a production SQL Gateway, not a confirmed implementation diagram." data-ru="Предлагаемая компонентная архитектура промышленного SQL Gateway, а не схема подтверждённой текущей реализации.">Proposed component architecture for a production SQL Gateway, not a confirmed implementation diagram.</p><pre class="mermaid">flowchart TD
+ C[VerseOne Core] &lt;--&gt; A[Communication Adapter]
+ subgraph G[SQL Gateway - target architecture]
+ A --&gt; P[Identity and Policy]
+ P --&gt; Q[Query Management]
+ Q &lt;--&gt; B[Database Adapter]
+ Q --&gt; F[Result File Handler]
+ F --&gt; A
+ P --&gt; L[Audit and Monitoring]
+ Q --&gt; L
+ end
+ B &lt;--&gt; D[Enterprise Data Platform]</pre><details><summary data-en="Mermaid source" data-ru="Исходный код Mermaid">Mermaid source</summary><pre>flowchart TD
+ C[VerseOne Core] &lt;--&gt; A[Communication Adapter]
+ subgraph G[SQL Gateway - target architecture]
+ A --&gt; P[Identity and Policy]
+ P --&gt; Q[Query Management]
+ Q &lt;--&gt; B[Database Adapter]
+ Q --&gt; F[Result File Handler]
+ F --&gt; A
+ P --&gt; L[Audit and Monitoring]
+ Q --&gt; L
+ end
+ B &lt;--&gt; D[Enterprise Data Platform]</pre></details></section><section id="comparison"><h2 data-en="The fundamental difference from Text-to-SQL" data-ru="Принципиальное отличие от Text-to-SQL">The fundamental difference from Text-to-SQL</h2><table style="width:100%;border-collapse:collapse"><tr><th data-en="Text-to-SQL" data-ru="Text-to-SQL" style="border:1px solid var(--line);padding:12px;text-align:left">Text-to-SQL</th><th data-en="VerseOne SQL Gateway" data-ru="VerseOne SQL Gateway" style="border:1px solid var(--line);padding:12px;text-align:left">VerseOne SQL Gateway</th></tr><tr><td data-en="Converts natural language to SQL" data-ru="Преобразование естественного языка в SQL" style="border:1px solid var(--line);padding:12px;text-align:left">Converts natural language to SQL</td><td data-en="Provides a data access service" data-ru="Предоставление сервиса доступа к данным" style="border:1px solid var(--line);padding:12px;text-align:left">Provides a data access service</td></tr><tr><td data-en="Requires a SQL generation mechanism" data-ru="Требует механизма генерации SQL" style="border:1px solid var(--line);padding:12px;text-align:left">Requires a SQL generation mechanism</td><td data-en="Does not require AI" data-ru="Не требует AI" style="border:1px solid var(--line);padding:12px;text-align:left">Does not require AI</td></tr><tr><td data-en="Focuses on interpreting requests" data-ru="Ориентирован на интерпретацию запроса" style="border:1px solid var(--line);padding:12px;text-align:left">Focuses on interpreting requests</td><td data-en="Focuses on executing queries" data-ru="Ориентирован на выполнение запроса" style="border:1px solid var(--line);padding:12px;text-align:left">Focuses on executing queries</td></tr><tr><td data-en="Usually part of an AI application" data-ru="Обычно является частью AI-приложения" style="border:1px solid var(--line);padding:12px;text-align:left">Usually part of an AI application</td><td data-en="Independent infrastructure service" data-ru="Независимый инфраструктурный сервис" style="border:1px solid var(--line);padding:12px;text-align:left">Independent infrastructure service</td></tr><tr><td data-en="Addresses SQL formulation" data-ru="Решает задачу формирования SQL" style="border:1px solid var(--line);padding:12px;text-align:left">Addresses SQL formulation</td><td data-en="Addresses data consumer integration" data-ru="Решает задачу интеграции потребителей данных" style="border:1px solid var(--line);padding:12px;text-align:left">Addresses data consumer integration</td></tr><tr><td data-en="Can use SQL Gateway" data-ru="Может использовать SQL Gateway" style="border:1px solid var(--line);padding:12px;text-align:left">Can use SQL Gateway</td><td data-en="Can serve Text-to-SQL and other consumers" data-ru="Может обслуживать Text-to-SQL и других потребителей" style="border:1px solid var(--line);padding:12px;text-align:left">Can serve Text-to-SQL and other consumers</td></tr></table><p data-en="These are not competing technologies, but components with different responsibilities." data-ru="Это не конкурирующие технологии, а компоненты с разными областями ответственности.">These are not competing technologies, but components with different responsibilities.</p></section><section><h2 data-en="AI is a new consumer of enterprise data, not a replacement for enterprise data platforms." data-ru="AI — новый потребитель корпоративных данных, а не замена корпоративных платформ данных.">AI is a new consumer of enterprise data, not a replacement for enterprise data platforms.</h2></section><nav class="article-nav"><a data-en="← 02 / Agents" data-ru="← 02 / Агенты" href="agents.html">← 02 / Agents</a><a data-en="All notes" data-ru="Все статьи" href="../index.html#engineering">All notes</a><a data-en="04 / Inference →" data-ru="04 / Инференс →" href="inference.html">04 / Inference →</a></nav></main><script>function lang(l){document.documentElement.lang=l;document.title=(l==='ru'?'SQL Gateway: интеграция AI с корпоративными данными':'SQL Gateway: Connecting AI to Enterprise Data')+' | VerseOne';document.querySelectorAll('[data-en][data-ru]').forEach(x=>x.textContent=x.dataset[l]);document.querySelectorAll('[data-lang]').forEach(x=>{x.classList.toggle('active',x.dataset.lang===l);x.setAttribute('aria-pressed',x.dataset.lang===l)});try{localStorage.setItem('verseone-language',l)}catch(e){}}document.querySelectorAll('[data-lang]').forEach(x=>x.onclick=()=>lang(x.dataset.lang));let l='en';try{l=localStorage.getItem('verseone-language')||'en'}catch(e){}lang(l==='ru'?'ru':'en');</script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"dark",securityLevel:"strict"});</script></body></html>
